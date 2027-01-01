@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FAMILYPOINTS // OS</title>
+  <title>FAMILYPOINTS // GTA HUD</title>
   <link rel="manifest" href="manifest.json">
-  <meta id="themeColorMeta" name="theme-color" content="#07080f">
+  <meta id="themeColorMeta" name="theme-color" content="#08090d">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 
   <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
   <script>eruda.init();</script>
@@ -29,15 +29,15 @@
       const isDark = html.classList.toggle('dark');
       localStorage.setItem('familypoints_theme', isDark ? 'dark' : 'light');
       const themeIcon = document.getElementById('themeIcon');
-      if (themeIcon) themeIcon.textContent = isDark ? '⚡' : '☀️';
+      if (themeIcon) themeIcon.textContent = isDark ? '🌙' : '☀️';
       const metaTheme = document.getElementById('themeColorMeta');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#07080f' : '#e4e4e7');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#08090d' : '#e4e4e7');
       playSfx('click');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       const themeIcon = document.getElementById('themeIcon');
-      if (themeIcon) themeIcon.textContent = document.documentElement.classList.contains('dark') ? '⚡' : '☀️';
+      if (themeIcon) themeIcon.textContent = document.documentElement.classList.contains('dark') ? '🌙' : '☀️';
     });
   </script>
 
@@ -50,19 +50,18 @@
       theme: {
         extend: {
           fontFamily: {
-            hud: ['"Chakra Petch"', 'sans-serif'],
-            title: ['"Orbitron"', 'sans-serif']
+            gta: ['"Bebas Neue"', 'sans-serif'],
+            hud: ['"Chakra Petch"', 'sans-serif']
           },
           colors: {
-            os: {
-              bg: '#07080f',
-              panel: '#0e1222',
-              panel2: '#151b33',
-              neon: '#00f5d4',
-              pink: '#ff2a85',
-              gold: '#ffd166',
-              violet: '#8338ec',
-              danger: '#ff4d6d'
+            gta: {
+              bg: '#08090d',
+              surface: '#11141c',
+              surface2: '#181d29',
+              gold: '#eab308',
+              money: '#22c55e',
+              accent: '#38bdf8',
+              danger: '#ef4444'
             }
           }
         }
@@ -74,252 +73,268 @@
     body {
       font-family: 'Chakra Petch', sans-serif;
       background:
-        linear-gradient(180deg, rgba(7, 8, 15, 0.94) 0%, rgba(11, 14, 28, 0.98) 100%),
-        repeating-linear-gradient(
-          0deg,
-          rgba(0, 245, 212, 0.03) 0px,
-          rgba(0, 245, 212, 0.03) 1px,
-          transparent 1px,
-          transparent 4px
-        );
+        radial-gradient(circle at 80% 0%, rgba(234, 179, 8, 0.08), transparent 45%),
+        linear-gradient(180deg, #08090d 0%, #0c0f16 100%);
       background-attachment: fixed;
     }
 
-    /* Cortes de menú de consola */
-    .cut-card {
-      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    .gta-panel {
+      background: rgba(17, 20, 28, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
-    .cut-btn {
-      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+
+    .gta-accent-left {
+      border-left: 4px solid #eab308;
+    }
+
+    .gta-btn {
       transition: transform 0.12s ease, filter 0.12s ease;
     }
-    .cut-btn:active {
+    .gta-btn:active {
       transform: scale(0.97);
-    }
-
-    .hud-border {
-      border: 1px solid rgba(0, 245, 212, 0.28);
-      box-shadow: inset 0 0 24px rgba(0, 245, 212, 0.05), 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .hud-border-pink {
-      border: 1px solid rgba(255, 42, 133, 0.45);
-      box-shadow: inset 0 0 24px rgba(255, 42, 133, 0.08), 0 10px 30px rgba(0, 0, 0, 0.5);
     }
 
     .avatar-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 4px;
     }
 
     .tab-content {
-      animation: fadeSlide 0.22s ease-out;
+      animation: fadeTab 0.18s ease-out;
     }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .event-banner-halloween { background: linear-gradient(90deg, #2b1005, #7c2d12); border-left: 4px solid #fb923c; }
-    .event-banner-christmas { background: linear-gradient(90deg, #052e16, #7f1d1d); border-left: 4px solid #4ade80; }
-    .event-banner-easter    { background: linear-gradient(90deg, #2e1065, #9d174d); border-left: 4px solid #f472b6; }
-    .event-banner-birthday  { background: linear-gradient(90deg, #172554, #4c1d95); border-left: 4px solid #38bdf8; }
-    .event-banner-newyear   { background: linear-gradient(90deg, #090d16, #713f12); border-left: 4px solid #facc15; }
+    .event-banner-halloween { background: linear-gradient(90deg, #271107, #431407); border-left: 4px solid #f97316; }
+    .event-banner-christmas { background: linear-gradient(90deg, #052e16, #450a0a); border-left: 4px solid #22c55e; }
+    .event-banner-easter    { background: linear-gradient(90deg, #2e1065, #500724); border-left: 4px solid #ec4899; }
+    .event-banner-birthday  { background: linear-gradient(90deg, #082f49, #3b0764); border-left: 4px solid #38bdf8; }
+    .event-banner-newyear   { background: linear-gradient(90deg, #111827, #422006); border-left: 4px solid #eab308; }
   </style>
 </head>
-<body class="bg-zinc-200 dark:bg-os-bg text-zinc-900 dark:text-slate-100 min-h-screen pb-28 antialiased">
+<body class="bg-zinc-200 dark:bg-gta-bg text-zinc-900 dark:text-zinc-100 min-h-screen pb-24 antialiased">
 
-  <!-- TOP HUD BAR -->
-  <header class="sticky top-0 z-40 bg-white/90 dark:bg-os-bg/90 backdrop-blur-xl border-b border-os-neon/30">
-    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-2">
+  <!-- CABECERA ESTILO MENÚ DE PAUSA GTA -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-gta-bg/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 cut-card bg-gradient-to-br from-os-neon to-os-violet flex items-center justify-center text-black font-title font-black text-xs shrink-0">
-          FP
-        </div>
+        <div class="w-1 h-8 bg-gta-gold shrink-0"></div>
         <div class="truncate">
-          <div class="flex items-center gap-1.5">
-            <h1 class="font-title font-black text-sm tracking-wider uppercase truncate">FamilyPoints</h1>
-            <span id="syncIndicator" title="Estado de Sincronización" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <div class="flex items-center gap-2">
+            <h1 class="font-gta text-2xl tracking-wider leading-none uppercase text-white">FamilyPoints</h1>
+            <span id="syncIndicator" title="Sincronización" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
           </div>
-          <p id="familyHeaderTitle" class="text-[10px] uppercase tracking-widest text-os-neon font-bold truncate">
+          <p id="familyHeaderTitle" class="text-[10px] uppercase tracking-[0.18em] text-zinc-400 truncate">
             Familia Navarro Potenciano
           </p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="soundToggleBtn" onclick="toggleSound()" class="px-2 py-1.5 rounded bg-zinc-200 dark:bg-os-panel text-[10px] font-black uppercase border border-white/10" title="Sonido HUD">
-          🔊
-        </button>
-        <button onclick="toggleTheme()" class="px-2 py-1.5 rounded bg-zinc-200 dark:bg-os-panel text-[10px] font-black uppercase border border-white/10" title="Tema">
-          <span id="themeIcon">⚡</span>
-        </button>
-        <div class="flex items-center gap-1.5 bg-zinc-200 dark:bg-os-panel px-2 py-1 rounded border border-os-neon/40">
+        <button id="soundToggleBtn" onclick="toggleSound()" class="w-8 h-8 rounded bg-gta-surface2 border border-white/10 text-xs flex items-center justify-center" title="Sonido">🔊</button>
+        <button onclick="toggleTheme()" class="w-8 h-8 rounded bg-gta-surface2 border border-white/10 text-xs flex items-center justify-center" title="Tema"><span id="themeIcon">🌙</span></button>
+        <div class="flex items-center gap-1.5 bg-gta-surface2 px-2 py-1 rounded border border-white/10">
           <div id="currentAvatar" class="avatar-box w-6 h-6 flex items-center justify-center text-sm overflow-hidden">👦</div>
-          <select id="userSelect" onchange="handleUserSelectChange(this); syncConsoleHud();" class="bg-transparent text-[11px] font-bold uppercase outline-none cursor-pointer max-w-[84px]"></select>
+          <select id="userSelect" onchange="handleUserSelectChange(this); syncHud();" class="bg-transparent text-xs font-bold uppercase outline-none cursor-pointer max-w-[82px] text-white"></select>
         </div>
       </div>
     </div>
 
-    <!-- Sub-barra de estado tipo consola -->
-    <div class="max-w-md mx-auto px-4 pb-2 flex items-center justify-between text-[10px] uppercase tracking-widest text-slate-400">
-      <span>MODO: <strong id="hudModeLabel" class="text-os-neon">ONLINE</strong></span>
-      <span>PTS: <strong id="hudPointsTop" class="text-os-gold font-title">0</strong></span>
-      <span>PASES: <strong id="vipPassesCount" class="text-os-pink">0 Pases</strong></span>
+    <!-- Franja única de estado (estilo dinero/estrellas HUD) -->
+    <div class="max-w-md mx-auto px-4 py-1.5 border-t border-white/5 flex items-center justify-between text-[11px] uppercase tracking-wider">
+      <span id="hudStars" class="text-gta-gold tracking-widest">★☆☆☆☆</span>
+      <span class="font-gta text-lg leading-none text-gta-money" id="hudMoneyTop">$0 PTS</span>
+      <span class="text-zinc-400 text-[10px]" id="vipPassesCount">0 Pases</span>
     </div>
   </header>
 
-  <!-- BANNERS DE EVENTOS 24H -->
-  <div id="activeEventsContainer" class="max-w-md mx-auto px-4 pt-3 space-y-2"></div>
+  <!-- Banners de eventos activos (solo si app.js inyecta alguno) -->
+  <div id="activeEventsContainer" class="max-w-md mx-auto px-4 pt-2 space-y-1.5"></div>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="max-w-md mx-auto px-4 pt-4 space-y-5">
+  <main class="max-w-md mx-auto px-4 pt-4 space-y-4">
 
-    <!-- 1. INICIO (DASHBOARD DE CONSOLA) -->
+    <!-- 1. INICIO (LIMPIO, SOBRIO Y ESTILO GTA) -->
     <section id="tab-home" class="space-y-4 tab-content">
 
-      <!-- Banner de Evento VIP -->
-      <div id="vipEventsWidget" onclick="openEventDetails()" class="cut-card hud-border-pink bg-gradient-to-r from-os-panel2 via-[#23103a] to-os-panel p-4 cursor-pointer flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <span id="eventBannerIcon" class="text-3xl shrink-0">⚡</span>
+      <!-- Tarjeta principal: Misión / Evento compacto + X2 en una sola fila -->
+      <div class="gta-panel gta-accent-left rounded-lg p-4 space-y-3">
+        <div id="vipEventsWidget" onclick="openEventDetails()" class="flex items-center justify-between gap-3 cursor-pointer">
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span id="eventModeBadge" class="text-[9px] font-black uppercase px-1.5 py-0.5 bg-os-pink text-white">EVENTO</span>
-              <span id="eventStatusIndicator" class="text-[9px] font-mono uppercase text-emerald-300">● LIVE</span>
+            <div class="flex items-center gap-2">
+              <span id="eventModeBadge" class="text-[9px] font-bold uppercase px-1.5 py-0.5 bg-gta-gold text-black rounded-sm">EVENTO</span>
+              <span id="eventStatusIndicator" class="text-[9px] uppercase text-emerald-400 font-mono">● ACTIVO</span>
             </div>
-            <h2 id="eventBannerTitle" class="font-title font-black text-xs uppercase text-white truncate mt-0.5">Hora Feliz 2X</h2>
-            <p id="eventBannerDesc" class="text-[11px] text-slate-300 truncate">Doble puntuación en misiones activas.</p>
+            <h2 id="eventBannerTitle" class="font-gta text-xl tracking-wide uppercase text-white truncate mt-1">Hora Feliz 2X Puntos</h2>
+            <p id="eventBannerDesc" class="text-xs text-zinc-400 truncate">Todas las tareas suman el doble.</p>
           </div>
+          <span id="eventBannerIcon" class="text-2xl shrink-0">⚡</span>
         </div>
-        <span id="eventActionButton" class="cut-btn bg-os-gold text-black text-[10px] font-black px-3 py-1.5 shrink-0">INFO</span>
-      </div>
 
-      <!-- Multiplicador 24h -->
-      <button id="activate-multiplier-btn" onclick="togglePointMultiplier24h && togglePointMultiplier24h()" class="w-full cut-btn py-3 bg-gradient-to-r from-os-neon via-cyan-400 to-blue-500 text-black font-title font-black text-xs uppercase tracking-wider">
-        ⚡ Overdrive X2 (24H)
-      </button>
-
-      <!-- IA Coach -->
-      <div class="cut-card hud-border bg-white/90 dark:bg-os-panel p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-[9px] uppercase tracking-[0.2em] text-os-neon font-bold">Telemetría IA</p>
-            <h3 class="font-title font-black text-sm uppercase">Evaluación de Rendimiento</h3>
-          </div>
-          <button onclick="playSfx('click'); runAiEvaluation();" class="cut-btn bg-os-pink text-white text-[10px] font-black px-3 py-1.5">
-            ESCANEAR
+        <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+          <span id="eventActionButton" class="text-[10px] uppercase tracking-wider text-zinc-400">Toca el evento para ver detalles</span>
+          <button id="activate-multiplier-btn" onclick="togglePointMultiplier24h && togglePointMultiplier24h()" class="gta-btn px-3 py-1.5 rounded bg-gta-gold text-black text-[11px] font-bold uppercase shrink-0">
+            ⚡ X2 (24h)
           </button>
         </div>
-
-        <div class="bg-black/40 border border-white/10 p-3 space-y-2">
-          <div class="flex items-center justify-between text-xs">
-            <span id="aiRankBadge" class="font-title font-bold text-os-gold uppercase">RECLUTA</span>
-            <span id="aiStarsBar" class="text-os-neon tracking-widest">★☆☆☆☆</span>
-          </div>
-          <p id="aiFeedbackText" class="text-xs text-slate-200 leading-relaxed">
-            Selecciona un jugador y pulsa ESCANEAR para analizar su puntuación y ritmo.
-          </p>
-        </div>
       </div>
 
-      <!-- Ranking -->
-      <div class="cut-card hud-border bg-white/90 dark:bg-os-panel p-4 space-y-3">
+      <!-- Evaluación IA -->
+      <div class="gta-panel rounded-lg p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h3 class="font-title font-black text-xs uppercase tracking-wider text-os-neon">🏆 Clasificación Mensual</h3>
-          <span class="text-[10px] text-slate-400 uppercase">Top Squad</span>
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-gta-accent">Informe IA</p>
+            <h3 id="aiRankBadge" class="font-gta text-2xl tracking-wide uppercase text-white leading-none">RECLUTA</h3>
+          </div>
+          <button onclick="playSfx('click'); runAiEvaluation();" class="gta-btn px-3 py-1.5 rounded bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold uppercase">
+            Evaluar
+          </button>
+        </div>
+        <div id="aiStarsBar" class="text-xs text-gta-gold tracking-widest">★☆☆☆☆</div>
+        <p id="aiFeedbackText" class="text-xs text-zinc-300 leading-relaxed">
+          Pulsa Evaluar para revisar la puntuación y racha del jugador seleccionado.
+        </p>
+      </div>
+
+      <!-- Clasificación -->
+      <div class="gta-panel rounded-lg p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-gta text-xl tracking-wide uppercase text-white">Clasificación Mensual</h3>
+          <span class="text-[10px] uppercase text-zinc-400">Ranking</span>
         </div>
         <div id="leaderboardList" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
       </div>
 
       <!-- Podio -->
-      <div class="cut-card bg-white/90 dark:bg-os-panel border border-os-gold/30 p-4 space-y-2">
-        <div class="flex items-center justify-between">
-          <h3 class="font-title font-black text-xs uppercase text-os-gold">🏛️ Podio de Temporada</h3>
-          <span class="text-[9px] uppercase px-2 py-0.5 bg-os-gold/15 text-os-gold">Mensual</span>
-        </div>
-        <div id="podiumList" class="flex justify-center items-end gap-3 pt-2"></div>
+      <div class="gta-panel rounded-lg p-4 space-y-2">
+        <h3 class="font-gta text-lg tracking-wide uppercase text-gta-gold">Podio del Mes</h3>
+        <div id="podiumList" class="flex justify-center items-end gap-3 pt-1"></div>
       </div>
 
-      <!-- Stats + Actividad -->
-      <div class="cut-card hud-border bg-white/90 dark:bg-os-panel p-4 space-y-3">
+      <!-- Estadísticas & Actividad -->
+      <div class="gta-panel rounded-lg p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h3 class="font-title font-black text-xs uppercase">📊 Estadísticas</h3>
-          <span id="statsUserName" class="text-xs font-bold text-os-neon uppercase"></span>
+          <h3 class="font-gta text-lg tracking-wide uppercase text-white">Estadísticas</h3>
+          <span id="statsUserName" class="text-xs font-bold text-gta-accent uppercase"></span>
         </div>
         <div id="userStatsGrid" class="grid grid-cols-2 gap-2 text-xs"></div>
       </div>
 
-      <div class="cut-card hud-border bg-white/90 dark:bg-os-panel p-4 space-y-2">
+      <div class="gta-panel rounded-lg p-4 space-y-2">
         <div class="flex items-center justify-between">
-          <h3 class="font-title font-black text-xs uppercase">🛰️ Log de Actividad</h3>
-          <span id="activityCount" class="text-[10px] font-mono bg-white/10 px-2 py-0.5">0</span>
+          <h3 class="font-gta text-lg tracking-wide uppercase text-white">Actividad Reciente</h3>
+          <span id="activityCount" class="text-[11px] font-mono text-zinc-400">0</span>
         </div>
-        <div id="activityList" class="space-y-2 text-xs text-slate-400 text-center py-3">Sin registros este mes.</div>
+        <div id="activityList" class="space-y-2 text-xs text-zinc-400 text-center py-2">Sin movimientos este mes.</div>
       </div>
     </section>
 
-    <!-- 2. ARCADE (MINIJUEGOS JUGABLES REALES) -->
+    <!-- 2. ARCADE (6 MINIJUEGOS CON PUNTOS BIEN VISIBLES) -->
     <section id="tab-arcade" class="space-y-4 tab-content hidden">
-      <div class="cut-card hud-border bg-white/90 dark:bg-os-panel p-4 space-y-4">
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+      <div class="gta-panel gta-accent-left rounded-lg p-4 space-y-3">
+        <div class="flex items-center justify-between">
           <div>
-            <p class="text-[9px] uppercase tracking-[0.2em] text-os-pink font-bold">Cabinet Select</p>
-            <h2 class="font-title font-black text-base uppercase">Minijuegos Jugables</h2>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-400">Sala de Juegos</p>
+            <h2 class="font-gta text-2xl tracking-wide uppercase text-white leading-none">Minijuegos</h2>
           </div>
-          <span id="userPointsArcadeTab" class="font-title font-black text-xs bg-os-gold text-black px-3 py-1">0 Pts</span>
+          <span id="userPointsArcadeTab" class="font-gta text-xl text-gta-gold bg-black/40 px-3 py-1 rounded border border-gta-gold/40">0 PTS</span>
         </div>
 
-        <div id="resultado-juego" class="hidden p-3 text-center text-xs font-bold uppercase border border-os-neon bg-os-neon/10 text-os-neon"></div>
+        <div id="resultado-juego" class="hidden p-2.5 rounded text-center text-xs font-bold uppercase bg-emerald-500/15 border border-emerald-400/40 text-emerald-300"></div>
 
-        <div class="grid grid-cols-1 gap-3">
-          <!-- Juego 1: Reflejos Neon -->
-          <button onclick="launchGame('reflex')" class="cut-card bg-os-panel2 hover:border-os-neon border border-white/10 p-4 flex items-center justify-between text-left transition">
+        <div class="grid grid-cols-1 gap-2.5">
+          <!-- 1 -->
+          <button onclick="launchGame('reflex')" class="gta-btn bg-gta-surface2 hover:bg-white/10 border border-white/10 rounded-lg p-3.5 flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="text-3xl">🎯</span>
+              <span class="text-2xl">🎯</span>
               <div>
-                <h3 class="font-title font-black text-xs uppercase text-os-neon">Reflejos Neon</h3>
-                <p class="text-[11px] text-slate-300">Pulsa 5 objetivos antes de que expire el reloj.</p>
+                <h3 class="font-bold text-sm text-white">Reflejos</h3>
+                <p class="text-[11px] text-zinc-400">Toca 5 objetivos antes de 8s</p>
               </div>
             </div>
-            <span class="text-[10px] font-mono text-os-gold uppercase">Coste: 10</span>
+            <div class="text-right shrink-0">
+              <span class="block font-gta text-lg leading-none text-gta-money">+10 a +35</span>
+              <span class="text-[10px] text-zinc-400">Coste 10</span>
+            </div>
           </button>
 
-          <!-- Juego 2: Código de Caja Fuerte -->
-          <button onclick="launchGame('vault')" class="cut-card bg-os-panel2 hover:border-os-pink border border-white/10 p-4 flex items-center justify-between text-left transition">
+          <!-- 2 -->
+          <button onclick="launchGame('timing')" class="gta-btn bg-gta-surface2 hover:bg-white/10 border border-white/10 rounded-lg p-3.5 flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="text-3xl">🔐</span>
+              <span class="text-2xl">📊</span>
               <div>
-                <h3 class="font-title font-black text-xs uppercase text-os-pink">Hackeo de Caja</h3>
-                <p class="text-[11px] text-slate-300">Adivina la combinación de 3 dígitos con pistas.</p>
+                <h3 class="font-bold text-sm text-white">Barra Crítica</h3>
+                <p class="text-[11px] text-zinc-400">Frena el cursor en el centro dorado</p>
               </div>
             </div>
-            <span class="text-[10px] font-mono text-os-gold uppercase">Coste: 15</span>
+            <div class="text-right shrink-0">
+              <span class="block font-gta text-lg leading-none text-gta-money">+15 a +60</span>
+              <span class="text-[10px] text-zinc-400">Coste 20</span>
+            </div>
           </button>
 
-          <!-- Juego 3: Escalada de Precisión -->
-          <button onclick="launchGame('timing')" class="cut-card bg-os-panel2 hover:border-os-gold border border-white/10 p-4 flex items-center justify-between text-left transition">
+          <!-- 3 -->
+          <button onclick="launchGame('vault')" class="gta-btn bg-gta-surface2 hover:bg-white/10 border border-white/10 rounded-lg p-3.5 flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="text-3xl">📊</span>
+              <span class="text-2xl">🔐</span>
               <div>
-                <h3 class="font-title font-black text-xs uppercase text-os-gold">Barra Crítica</h3>
-                <p class="text-[11px] text-slate-300">Detén la barra en la zona dorada para multiplicar.</p>
+                <h3 class="font-bold text-sm text-white">Caja Fuerte</h3>
+                <p class="text-[11px] text-zinc-400">Adivina el código de 3 cifras</p>
               </div>
             </div>
-            <span class="text-[10px] font-mono text-os-gold uppercase">Coste: 20</span>
+            <div class="text-right shrink-0">
+              <span class="block font-gta text-lg leading-none text-gta-money">+10 a +55</span>
+              <span class="text-[10px] text-zinc-400">Coste 15</span>
+            </div>
           </button>
 
-          <!-- Juego 4: Memoria de Secuencia -->
-          <button onclick="launchGame('memory')" class="cut-card bg-os-panel2 hover:border-purple-400 border border-white/10 p-4 flex items-center justify-between text-left transition">
+          <!-- 4 -->
+          <button onclick="launchGame('memory')" class="gta-btn bg-gta-surface2 hover:bg-white/10 border border-white/10 rounded-lg p-3.5 flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="text-3xl">🧠</span>
+              <span class="text-2xl">🧠</span>
               <div>
-                <h3 class="font-title font-black text-xs uppercase text-purple-300">Secuencia Synth</h3>
-                <p class="text-[11px] text-slate-300">Repite el patrón de luces de 4 pasos.</p>
+                <h3 class="font-bold text-sm text-white">Memoria</h3>
+                <p class="text-[11px] text-zinc-400">Repite la secuencia de 4 luces</p>
               </div>
             </div>
-            <span class="text-[10px] font-mono text-os-gold uppercase">Coste: 25</span>
+            <div class="text-right shrink-0">
+              <span class="block font-gta text-lg leading-none text-gta-money">+10 a +50</span>
+              <span class="text-[10px] text-zinc-400">Coste 25</span>
+            </div>
+          </button>
+
+          <!-- 5 NUEVO -->
+          <button onclick="launchGame('targets')" class="gta-btn bg-gta-surface2 hover:bg-white/10 border border-white/10 rounded-lg p-3.5 flex items-center justify-between text-left">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🔫</span>
+              <div>
+                <h3 class="font-bold text-sm text-white">Galería de Tiro</h3>
+                <p class="text-[11px] text-zinc-400">Acierta blancos dorados en 6s</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="block font-gta text-lg leading-none text-gta-money">+5 a +45</span>
+              <span class="text-[10px] text-zinc-400">Coste 10</span>
+            </div>
+          </button>
+
+          <!-- 6 NUEVO -->
+          <button onclick="launchGame('lanes')" class="gta-btn bg-gta-surface2 hover:bg-white/10 border border-white/10 rounded-lg p-3.5 flex items-center justify-between text-left">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🚗</span>
+              <div>
+                <h3 class="font-bold text-sm text-white">Esquiva en Carretera</h3>
+                <p class="text-[11px] text-zinc-400">Cambia de carril y esquiva 5 oleadas</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="block font-gta text-lg leading-none text-gta-money">+10 a +65</span>
+              <span class="text-[10px] text-zinc-400">Coste 20</span>
+            </div>
           </button>
         </div>
       </div>
@@ -327,13 +342,13 @@
 
     <!-- 3. MISIONES -->
     <section id="tab-tasks" class="space-y-4 tab-content hidden">
-      <div id="tasksDoublePointsBadge" class="hidden bg-os-gold text-black px-3 py-2 text-xs font-title font-black uppercase flex justify-between">
-        <span>⚡ OVERDRIVE X2 ACTIVO</span>
+      <div id="tasksDoublePointsBadge" class="hidden bg-gta-gold text-black px-3 py-2 rounded text-xs font-bold uppercase flex justify-between">
+        <span>⚡ Multiplicador X2 activo</span>
         <span>X2</span>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <button id="btnTaskPositive" onclick="toggleTaskType('positive')" class="cut-btn py-3 bg-emerald-400 text-black font-title font-black text-xs uppercase">✨ Misiones (+)</button>
-        <button id="btnTaskNegative" onclick="toggleTaskType('negative')" class="cut-btn py-3 bg-os-panel2 text-slate-300 font-title font-black text-xs uppercase">⚠️ Penalizaciones (-)</button>
+        <button id="btnTaskPositive" onclick="toggleTaskType('positive')" class="gta-btn py-2.5 rounded bg-emerald-500 text-black text-xs font-bold uppercase">✨ Sumar (+)</button>
+        <button id="btnTaskNegative" onclick="toggleTaskType('negative')" class="gta-btn py-2.5 rounded bg-gta-surface2 text-zinc-300 border border-white/10 text-xs font-bold uppercase">⚠️ Penalizar (-)</button>
       </div>
       <div id="tasksGrid" class="grid grid-cols-2 gap-3"></div>
     </section>
@@ -341,128 +356,115 @@
     <!-- 4. TIENDA -->
     <section id="tab-rewards" class="space-y-4 tab-content hidden">
       <div class="flex items-center justify-between">
-        <h2 class="font-title font-black text-sm uppercase">Tienda de Recompensas</h2>
-        <span id="userPointsRewardTab" class="font-title font-black text-xs bg-os-gold text-black px-3 py-1">0 ⭐</span>
+        <h2 class="font-gta text-2xl uppercase text-white">Premios</h2>
+        <span id="userPointsRewardTab" class="font-gta text-lg text-gta-gold">0 PTS</span>
       </div>
-
-      <div class="cut-card bg-gradient-to-r from-emerald-950 to-os-panel border border-emerald-400/40 p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="font-title font-black text-xs uppercase text-emerald-300">💵 Canje Dinero Real</span>
-          <span class="text-[9px] uppercase bg-emerald-400 text-black px-2 py-0.5 font-black">VIP</span>
-        </div>
+      <div class="gta-panel rounded-lg p-4 space-y-3">
+        <p class="text-xs font-bold uppercase text-emerald-400">💵 Dinero Real</p>
         <div class="grid grid-cols-2 gap-2.5">
-          <div class="bg-black/40 p-3 border border-os-gold/40 flex flex-col justify-between">
-            <div>
-              <p class="font-title font-black text-xs text-white">Vale 5€</p>
-              <p class="text-[10px] text-slate-400">3.500 Pts</p>
-            </div>
-            <button onclick="canjearPremio('premio_5euro', 3500, 'Vale 5€ Dinero Real')" class="mt-2 cut-btn bg-os-gold text-black text-[10px] font-black py-1.5">Canjear</button>
+          <div class="bg-black/40 p-3 rounded border border-gta-gold/40 space-y-2">
+            <p class="font-bold text-sm">Vale 5€</p>
+            <p class="text-[11px] text-zinc-400">3.500 Pts</p>
+            <button onclick="canjearPremio('premio_5euro', 3500, 'Vale 5€ Dinero Real')" class="w-full gta-btn bg-gta-gold text-black text-xs font-bold py-1.5 rounded">Canjear</button>
           </div>
-          <div class="bg-black/40 p-3 border border-emerald-400/50 flex flex-col justify-between">
-            <div>
-              <p class="font-title font-black text-xs text-white">Vale 10€</p>
-              <p class="text-[10px] text-slate-400">7.000 Pts</p>
-            </div>
-            <button onclick="canjearPremio('premio_10euro', 7000, 'Súper Vale 10€ Dinero Real')" class="mt-2 cut-btn bg-emerald-400 text-black text-[10px] font-black py-1.5">Canjear</button>
+          <div class="bg-black/40 p-3 rounded border border-emerald-400/40 space-y-2">
+            <p class="font-bold text-sm">Vale 10€</p>
+            <p class="text-[11px] text-zinc-400">7.000 Pts</p>
+            <button onclick="canjearPremio('premio_10euro', 7000, 'Súper Vale 10€ Dinero Real')" class="w-full gta-btn bg-emerald-400 text-black text-xs font-bold py-1.5 rounded">Canjear</button>
           </div>
         </div>
       </div>
-
       <div id="rewardsGrid" class="grid grid-cols-2 gap-3"></div>
     </section>
 
     <!-- 5. GESTOR -->
     <section id="tab-manager" class="space-y-4 tab-content hidden">
-      <div id="pinLockScreen" class="cut-card hud-border bg-white/90 dark:bg-os-panel p-6 text-center space-y-4">
-        <div class="text-4xl">🔒</div>
-        <h3 class="font-title font-black text-sm uppercase">Acceso Padres</h3>
-        <input id="pinInput" type="password" maxlength="4" placeholder="••••" class="w-36 mx-auto block bg-black/40 border border-os-neon/50 text-center font-mono text-2xl tracking-widest py-2 rounded">
-        <button onclick="unlockManager()" class="w-full cut-btn py-3 bg-os-neon text-black font-title font-black text-xs uppercase">Desbloquear</button>
+      <div id="pinLockScreen" class="gta-panel rounded-lg p-6 text-center space-y-3">
+        <div class="text-3xl">🔒</div>
+        <h3 class="font-gta text-xl uppercase">PIN de Padres</h3>
+        <input id="pinInput" type="password" maxlength="4" placeholder="••••" class="w-36 mx-auto block bg-black/50 border border-white/15 text-center font-mono text-2xl tracking-widest py-2 rounded">
+        <button onclick="unlockManager()" class="w-full gta-btn py-2.5 bg-gta-gold text-black font-bold text-xs uppercase rounded">Desbloquear</button>
       </div>
 
       <div id="pinUnlockedContent" class="space-y-4 hidden">
         <div class="flex items-center justify-between">
-          <h2 class="font-title font-black text-sm uppercase">Panel de Control</h2>
-          <button onclick="lockManager()" class="cut-btn bg-white/10 text-xs px-3 py-1.5">Bloquear</button>
+          <h2 class="font-gta text-2xl uppercase">Gestor</h2>
+          <button onclick="lockManager()" class="gta-btn bg-white/10 text-xs px-3 py-1.5 rounded">Bloquear</button>
         </div>
 
-        <div class="cut-card hud-border bg-os-panel p-4 space-y-2">
-          <h3 class="font-title font-black text-xs uppercase text-os-neon">Eventos 24H</h3>
+        <div class="gta-panel rounded-lg p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase text-gta-gold">Eventos 24h</h3>
           <div id="eventsManagerGrid" class="grid grid-cols-2 gap-2">
-            <button onclick="triggerEvent24h('halloween')" class="p-2 bg-black/40 border border-orange-500/40 text-xs font-bold">🎃 Halloween</button>
-            <button onclick="triggerEvent24h('christmas')" class="p-2 bg-black/40 border border-red-500/40 text-xs font-bold">🎄 Navidad</button>
-            <button onclick="triggerEvent24h('easter')" class="p-2 bg-black/40 border border-pink-500/40 text-xs font-bold">🐰 Pascua</button>
-            <button onclick="triggerEvent24h('birthday')" class="p-2 bg-black/40 border border-sky-500/40 text-xs font-bold">🎂 Cumpleaños</button>
-            <button onclick="triggerEvent24h('newyear')" class="p-2 bg-black/40 border border-amber-500/40 text-xs font-bold col-span-2">🎆 Fin de Año</button>
+            <button onclick="triggerEvent24h('halloween')" class="p-2 bg-black/40 border border-white/10 rounded text-xs">🎃 Halloween</button>
+            <button onclick="triggerEvent24h('christmas')" class="p-2 bg-black/40 border border-white/10 rounded text-xs">🎄 Navidad</button>
+            <button onclick="triggerEvent24h('easter')" class="p-2 bg-black/40 border border-white/10 rounded text-xs">🐰 Pascua</button>
+            <button onclick="triggerEvent24h('birthday')" class="p-2 bg-black/40 border border-white/10 rounded text-xs">🎂 Cumpleaños</button>
+            <button onclick="triggerEvent24h('newyear')" class="p-2 bg-black/40 border border-white/10 rounded text-xs col-span-2">🎆 Fin de Año</button>
           </div>
         </div>
 
-        <div class="cut-card hud-border bg-os-panel p-4 space-y-2">
-          <h3 class="font-title font-black text-xs uppercase text-os-gold">Modo VIP</h3>
-          <select id="eventModeSelect" class="w-full bg-black/50 border border-white/15 p-2 text-xs font-bold">
-            <option value="double">⚡ Hora Feliz (2X Puntos)</option>
-            <option value="vip_rain">🎟️ Lluvia de Pases VIP</option>
-            <option value="cash_boost">💰 Bonus Recompensas</option>
+        <div class="gta-panel rounded-lg p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase text-gta-gold">Modo VIP</h3>
+          <select id="eventModeSelect" class="w-full bg-black/50 border border-white/15 p-2 rounded text-xs">
+            <option value="double">⚡ Hora Feliz (2X)</option>
+            <option value="vip_rain">🎟️ Lluvia de Pases</option>
+            <option value="cash_boost">💰 Bonus</option>
           </select>
-          <button onclick="toggleDoublePointsMode()" id="btnToggleEventStatus" class="w-full cut-btn py-2.5 bg-os-gold text-black text-xs font-black">Activar Evento</button>
+          <button onclick="toggleDoublePointsMode()" id="btnToggleEventStatus" class="w-full gta-btn py-2 bg-gta-gold text-black text-xs font-bold rounded">Activar Evento</button>
         </div>
 
-        <div class="cut-card hud-border bg-os-panel p-4 space-y-2">
-          <div class="flex justify-between"><h3 class="font-title font-black text-xs uppercase text-os-gold">Canjes</h3><span id="redemptionsCount" class="text-xs">0</span></div>
+        <div class="gta-panel rounded-lg p-4 space-y-2">
+          <div class="flex justify-between text-xs font-bold"><span>Canjes</span><span id="redemptionsCount">0</span></div>
           <div id="redemptionsList" class="space-y-2 max-h-40 overflow-y-auto"></div>
         </div>
-
-        <div class="cut-card hud-border bg-os-panel p-4 space-y-2">
-          <h3 class="font-title font-black text-xs uppercase">Avatares</h3>
+        <div class="gta-panel rounded-lg p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase">Avatares</h3>
           <div id="avatarCustomizerList" class="space-y-2"></div>
         </div>
-
-        <div class="cut-card hud-border bg-os-panel p-4 space-y-2">
-          <h3 class="font-title font-black text-xs uppercase">Puntos Manuales</h3>
+        <div class="gta-panel rounded-lg p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase">Puntos Manuales</h3>
           <div id="manualPointsControl" class="space-y-2"></div>
         </div>
-
-        <div class="cut-card hud-border bg-os-panel p-4 space-y-2">
-          <h3 class="font-title font-black text-xs uppercase text-os-gold">Premios</h3>
+        <div class="gta-panel rounded-lg p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase text-gta-gold">Premios</h3>
           <div id="manageRewardsList" class="space-y-2 max-h-48 overflow-y-auto"></div>
-          <input id="newRewardTitle" type="text" placeholder="Nombre del premio" class="w-full bg-black/40 border border-white/15 p-2 text-xs">
+          <input id="newRewardTitle" type="text" placeholder="Nombre" class="w-full bg-black/40 border border-white/15 p-2 rounded text-xs">
           <div class="flex gap-2">
-            <input id="newRewardIcon" type="text" placeholder="Emoji" class="w-1/2 bg-black/40 border border-white/15 p-2 text-xs">
-            <input id="newRewardCost" type="number" placeholder="Coste" class="w-1/2 bg-black/40 border border-white/15 p-2 text-xs">
+            <input id="newRewardIcon" type="text" placeholder="Emoji" class="w-1/2 bg-black/40 border border-white/15 p-2 rounded text-xs">
+            <input id="newRewardCost" type="number" placeholder="Coste" class="w-1/2 bg-black/40 border border-white/15 p-2 rounded text-xs">
           </div>
-          <button onclick="addNewReward()" class="w-full cut-btn py-2 bg-os-gold text-black text-xs font-black">+ Añadir Premio</button>
+          <button onclick="addNewReward()" class="w-full gta-btn py-2 bg-gta-gold text-black text-xs font-bold rounded">+ Añadir</button>
         </div>
-
-        <div class="cut-card hud-border bg-os-panel p-4 space-y-2">
-          <h3 class="font-title font-black text-xs uppercase text-os-neon">Tareas</h3>
+        <div class="gta-panel rounded-lg p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase text-gta-accent">Tareas</h3>
           <div id="manageActionsList" class="space-y-2 max-h-48 overflow-y-auto"></div>
-          <input id="newActionTitle" type="text" placeholder="Nombre de tarea" class="w-full bg-black/40 border border-white/15 p-2 text-xs">
+          <input id="newActionTitle" type="text" placeholder="Título" class="w-full bg-black/40 border border-white/15 p-2 rounded text-xs">
           <div class="flex gap-2">
-            <input id="newActionIcon" type="text" placeholder="Emoji" class="w-1/3 bg-black/40 border border-white/15 p-2 text-xs">
-            <input id="newActionPoints" type="number" placeholder="Pts" class="w-1/3 bg-black/40 border border-white/15 p-2 text-xs">
-            <select id="newActionType" class="w-1/3 bg-black/40 border border-white/15 p-2 text-xs">
+            <input id="newActionIcon" type="text" placeholder="Emoji" class="w-1/3 bg-black/40 border border-white/15 p-2 rounded text-xs">
+            <input id="newActionPoints" type="number" placeholder="Pts" class="w-1/3 bg-black/40 border border-white/15 p-2 rounded text-xs">
+            <select id="newActionType" class="w-1/3 bg-black/40 border border-white/15 p-2 rounded text-xs">
               <option value="positive">+</option>
               <option value="negative">-</option>
             </select>
           </div>
-          <button onclick="addNewAction()" class="w-full cut-btn py-2 bg-os-neon text-black text-xs font-black">+ Guardar Tarea</button>
+          <button onclick="addNewAction()" class="w-full gta-btn py-2 bg-gta-accent text-black text-xs font-bold rounded">+ Guardar</button>
         </div>
       </div>
     </section>
 
     <!-- 6. AJUSTES -->
     <section id="tab-settings" class="space-y-4 tab-content hidden">
-      <div class="cut-card hud-border bg-os-panel p-4 space-y-3 text-xs">
-        <h2 class="font-title font-black text-sm uppercase">Ajustes del Sistema</h2>
+      <div class="gta-panel rounded-lg p-4 space-y-3 text-xs">
+        <h2 class="font-gta text-2xl uppercase">Ajustes</h2>
         <div class="flex justify-between py-2 border-b border-white/10">
           <span>PIN de Padres</span>
-          <button onclick="changePinPrompt()" class="text-os-neon font-bold">Cambiar PIN</button>
+          <button onclick="changePinPrompt()" class="text-gta-accent font-bold">Cambiar</button>
         </div>
         <div class="flex justify-between py-2 border-b border-white/10">
           <span>Ciclo</span>
-          <span class="text-os-gold font-bold">Mensual</span>
+          <span class="text-gta-gold font-bold">Mensual</span>
         </div>
-        <button onclick="resetMonthlyPoints()" class="w-full cut-btn py-3 bg-os-danger text-white font-title font-black uppercase">
+        <button onclick="resetMonthlyPoints()" class="w-full gta-btn py-2.5 bg-red-600 text-white font-bold uppercase rounded">
           Reiniciar Puntos Mensuales
         </button>
       </div>
@@ -471,53 +473,53 @@
   </main>
 
   <!-- MODAL EVENTO -->
-  <div id="eventDetailsModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="cut-card hud-border bg-os-panel p-5 max-w-sm w-full space-y-3">
+  <div id="eventDetailsModal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+    <div class="gta-panel rounded-lg p-5 max-w-sm w-full space-y-3">
       <div class="flex justify-between items-center">
-        <h3 class="font-title font-black text-sm uppercase text-os-gold">Detalles de Evento</h3>
-        <button onclick="closeEventDetails()" class="text-slate-400 font-bold">✕</button>
+        <h3 class="font-gta text-xl uppercase text-gta-gold">Detalles del Evento</h3>
+        <button onclick="closeEventDetails()" class="text-zinc-400 font-bold">✕</button>
       </div>
-      <div id="modalEventContent" class="text-xs text-slate-300 space-y-2">
-        <p>Las misiones activas aplican el multiplicador vigente durante el evento.</p>
+      <div id="modalEventContent" class="text-xs text-zinc-300 space-y-2">
+        <p>Las misiones completadas aplican el multiplicador activo durante el evento.</p>
       </div>
-      <button onclick="closeEventDetails()" class="w-full cut-btn py-2.5 bg-os-gold text-black text-xs font-black">OK</button>
+      <button onclick="closeEventDetails()" class="w-full gta-btn py-2 bg-gta-gold text-black text-xs font-bold uppercase rounded">Cerrar</button>
     </div>
   </div>
 
-  <!-- MODAL CABINA DE MINIJUEGOS JUGABLES -->
-  <div id="gameCabinetModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-    <div class="cut-card hud-border-pink bg-os-panel p-5 max-w-sm w-full space-y-4">
-      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+  <!-- CABINA DE MINIJUEGOS -->
+  <div id="gameCabinetModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4">
+    <div class="gta-panel gta-accent-left rounded-lg p-5 max-w-sm w-full space-y-3">
+      <div class="flex items-start justify-between border-b border-white/10 pb-2">
         <div>
-          <p class="text-[9px] font-mono uppercase text-os-neon">ARCADE RUNTIME</p>
-          <h3 id="cabinetTitle" class="font-title font-black text-sm uppercase">Minijuego</h3>
+          <h3 id="cabinetTitle" class="font-gta text-2xl uppercase leading-none text-white">Minijuego</h3>
+          <p id="cabinetRewardRange" class="text-xs font-bold text-gta-money mt-1">Premio: +0 pts</p>
         </div>
-        <button onclick="stopGameCabinet()" class="px-2.5 py-1 bg-white/10 text-xs font-bold">SALIR</button>
+        <button onclick="stopGameCabinet()" class="px-2.5 py-1 bg-white/10 rounded text-xs font-bold">SALIR</button>
       </div>
-      <div id="cabinetBody" class="min-h-[240px] flex flex-col items-center justify-center gap-3"></div>
-      <p id="cabinetStatus" class="text-center text-xs font-bold text-os-gold min-h-[18px]"></p>
+      <div id="cabinetBody" class="min-h-[225px] flex flex-col items-center justify-center gap-3"></div>
+      <p id="cabinetStatus" class="text-center text-xs font-bold text-gta-gold min-h-[18px]"></p>
     </div>
   </div>
 
-  <!-- DOCK INFERIOR ESTILO CONSOLA -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-os-bg/95 backdrop-blur-xl border-t border-os-neon/30 py-1.5">
+  <!-- NAV INFERIOR -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-gta-bg/95 backdrop-blur-md border-t border-white/10 py-1">
     <div class="max-w-md mx-auto grid grid-cols-6 text-center">
-      <button onclick="setActiveTab('home'); playSfx('click');" id="nav-home" class="py-1 text-os-neon font-bold flex flex-col items-center">
+      <button onclick="setActiveTab('home'); playSfx('click');" id="nav-home" class="py-1 text-gta-gold font-bold flex flex-col items-center">
         <span class="text-base">🏠</span><span class="text-[9px] uppercase">Inicio</span>
       </button>
-      <button onclick="setActiveTab('arcade'); playSfx('click');" id="nav-arcade" class="py-1 text-slate-400 flex flex-col items-center">
+      <button onclick="setActiveTab('arcade'); playSfx('click');" id="nav-arcade" class="py-1 text-zinc-400 flex flex-col items-center">
         <span class="text-base">🕹️</span><span class="text-[9px] uppercase">Arcade</span>
       </button>
-      <button onclick="setActiveTab('tasks'); playSfx('click');" id="nav-tasks" class="py-1 text-slate-400 flex flex-col items-center">
+      <button onclick="setActiveTab('tasks'); playSfx('click');" id="nav-tasks" class="py-1 text-zinc-400 flex flex-col items-center">
         <span class="text-base">📋</span><span class="text-[9px] uppercase">Misiones</span>
       </button>
-      <button onclick="setActiveTab('rewards'); playSfx('click');" id="nav-rewards" class="py-1 text-slate-400 flex flex-col items-center">
-        <span class="text-base">🎁</span><span class="text-[9px] uppercase">Tienda</span>
+      <button onclick="setActiveTab('rewards'); playSfx('click');" id="nav-rewards" class="py-1 text-zinc-400 flex flex-col items-center">
+        <span class="text-base">🎁</span><span class="text-[9px] uppercase">Premios</span>
       </button>
-      <button onclick="setActiveTab('manager'); playSfx('click');" id="nav-manager" class="py-1 text-slate-400 flex flex-col items-center">
+      <button onclick="setActiveTab('manager'); playSfx('click');" id="nav-manager" class="py-1 text-zinc-400 flex flex-col items-center">
         <span class="text-base">🎛️</span><span class="text-[9px] uppercase">Gestor</span>
       </button>
-      <button onclick="setActiveTab('settings'); playSfx('click');" id="nav-settings" class="py-1 text-slate-400 flex flex-col items-center">
+      <button onclick="setActiveTab('settings'); playSfx('click');" id="nav-settings" class="py-1 text-zinc-400 flex flex-col items-center">
         <span class="text-base">⚙️</span><span class="text-[9px] uppercase">Ajustes</span>
       </button>
     </div>
@@ -553,8 +555,8 @@
           osc.type = 'sine';
           osc.frequency.setValueAtTime(kind === 'hit' ? 880 : 420, now);
           gain.gain.setValueAtTime(0.05, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-          osc.start(now); osc.stop(now + 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.08);
         }
       } catch (_) {}
     }
@@ -562,11 +564,11 @@
     function openEventDetails() { document.getElementById('eventDetailsModal')?.classList.remove('hidden'); }
     function closeEventDetails() { document.getElementById('eventDetailsModal')?.classList.add('hidden'); }
 
-    function syncConsoleHud() {
-      const ptsRaw = document.getElementById('userPointsArcadeTab')?.textContent || document.getElementById('userPointsRewardTab')?.textContent || '0';
-      const pts = parseInt(ptsRaw.replace(/\D/g, ''), 10) || 0;
-      const topEl = document.getElementById('hudPointsTop');
-      if (topEl) topEl.textContent = pts.toLocaleString('es-ES');
+    function syncHud() {
+      const raw = document.getElementById('userPointsArcadeTab')?.textContent || document.getElementById('userPointsRewardTab')?.textContent || '0';
+      const pts = parseInt(raw.replace(/\D/g, ''), 10) || 0;
+      const top = document.getElementById('hudMoneyTop');
+      if (top) top.textContent = `${pts.toLocaleString('es-ES')} PTS`;
       runAiEvaluation(pts);
     }
 
@@ -580,29 +582,29 @@
       let rank = 'RECLUTA', stars = '★☆☆☆☆', msg = '';
       if (pts >= 3500) {
         rank = 'LEYENDA'; stars = '★★★★★';
-        msg = `${name} lidera con ${pts} pts. Margen ideal para canjes mayores o mantener el primer puesto.`;
+        msg = `${name} lidera con ${pts} pts. Nivel máximo para canjes grandes o mantener el trono.`;
       } else if (pts >= 1500) {
-        rank = 'COMANDANTE'; stars = '★★★★☆';
-        msg = `${name} suma ${pts} pts. Buen ritmo; aprovechar Overdrive X2 acelera el salto de tier.`;
+        rank = 'VETERANO'; stars = '★★★★☆';
+        msg = `${name} suma ${pts} pts. Buen ritmo; el X2 acelera el salto hacia premios mayores.`;
       } else if (pts >= 500) {
         rank = 'OPERADOR'; stars = '★★★☆☆';
-        msg = `${name} tiene ${pts} pts. Constancia sólida; prioriza misiones diarias para ganar ventaja.`;
+        msg = `${name} tiene ${pts} pts. Constancia sólida; conviene asegurar misiones diarias.`;
       } else if (pts >= 100) {
-        rank = 'CADETE'; stars = '★★☆☆☆';
+        rank = 'CALLEJERO'; stars = '★★☆☆☆';
         msg = `${name} acumula ${pts} pts. Evita penalizaciones y encadena tareas cortas.`;
       } else {
         rank = 'RECLUTA'; stars = '★☆☆☆☆';
-        msg = `${name} empieza con ${pts} pts. Completa una misión para desbloquear margen en el Arcade.`;
+        msg = `${name} empieza con ${pts} pts. Suma una misión para entrar con margen en el Arcade.`;
       }
 
       document.getElementById('aiRankBadge').textContent = rank;
       document.getElementById('aiStarsBar').textContent = stars;
+      document.getElementById('hudStars').textContent = stars;
       document.getElementById('aiFeedbackText').textContent = msg;
     }
 
     function stopGameCabinet() {
-      activeTimers.forEach(id => clearInterval(id));
-      activeTimers.forEach(id => clearTimeout(id));
+      activeTimers.forEach(id => { clearInterval(id); clearTimeout(id); });
       activeTimers = [];
       document.getElementById('gameCabinetModal')?.classList.add('hidden');
     }
@@ -612,16 +614,16 @@
       const banner = document.getElementById('resultado-juego');
       if (banner) {
         banner.classList.remove('hidden');
-        banner.textContent = `${label}: +${points} PTS`;
+        banner.textContent = `${label} · Ganaste +${points} PTS`;
       }
-      document.getElementById('cabinetStatus').textContent = `¡Completado! +${points} puntos otorgados.`;
+      document.getElementById('cabinetStatus').textContent = `¡Has ganado +${points} puntos!`;
       if (typeof jugar === 'function') {
         try { jugar('custom_' + points); } catch (_) {}
       }
       setTimeout(() => {
-        syncConsoleHud();
+        syncHud();
         stopGameCabinet();
-      }, 1200);
+      }, 1250);
     }
 
     function launchGame(type) {
@@ -629,98 +631,67 @@
       playSfx('click');
       const modal = document.getElementById('gameCabinetModal');
       const title = document.getElementById('cabinetTitle');
+      const range = document.getElementById('cabinetRewardRange');
       const body = document.getElementById('cabinetBody');
       const status = document.getElementById('cabinetStatus');
       modal.classList.remove('hidden');
       status.textContent = '';
 
       if (type === 'reflex') {
-        title.textContent = '🎯 Reflejos Neon';
-        let hits = 0, timeLeft = 8;
+        title.textContent = '🎯 Reflejos';
+        range.textContent = 'Premio: +10 (parcial) · +35 (5/5)';
+        let hits = 0, t = 8;
         body.innerHTML = `
-          <div class="w-full flex justify-between text-xs font-mono text-os-neon">
-            <span>OBJETIVOS: <strong id="refHits">0/5</strong></span>
-            <span>TIEMPO: <strong id="refTime">8.0s</strong></span>
+          <div class="w-full flex justify-between text-xs font-mono text-zinc-300">
+            <span>OBJETIVOS: <strong id="refHits" class="text-gta-gold">0/5</strong></span>
+            <span>TIEMPO: <strong id="refTime" class="text-gta-accent">8.0s</strong></span>
           </div>
-          <div id="refArena" class="relative w-full h-44 bg-black/60 border border-os-neon/40 overflow-hidden"></div>
+          <div id="refArena" class="relative w-full h-44 bg-black/60 border border-white/10 rounded overflow-hidden"></div>
         `;
         const arena = document.getElementById('refArena');
-        const spawnTarget = () => {
+        const spawn = () => {
           arena.innerHTML = '';
-          const btn = document.createElement('button');
-          btn.textContent = '⚡';
-          btn.className = 'absolute w-11 h-11 rounded-full bg-os-pink text-white font-black shadow-[0_0_16px_#ff2a85]';
-          btn.style.left = Math.random() * 78 + '%';
-          btn.style.top = Math.random() * 72 + '%';
-          btn.onclick = () => {
+          const b = document.createElement('button');
+          b.textContent = '⚡';
+          b.className = 'absolute w-11 h-11 rounded-full bg-gta-gold text-black font-bold';
+          b.style.left = Math.random() * 78 + '%';
+          b.style.top = Math.random() * 72 + '%';
+          b.onclick = () => {
             playSfx('hit');
             hits++;
             document.getElementById('refHits').textContent = `${hits}/5`;
-            if (hits >= 5) {
-              stopGameCabinet();
-              rewardFromGame(35, 'Reflejos Neon');
-            } else {
-              spawnTarget();
-            }
+            if (hits >= 5) { stopGameCabinet(); rewardFromGame(35, 'Reflejos 5/5'); }
+            else spawn();
           };
-          arena.appendChild(btn);
+          arena.appendChild(b);
         };
-        spawnTarget();
+        spawn();
         const iv = setInterval(() => {
-          timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
+          t = Math.max(0, +(t - 0.1).toFixed(1));
           const el = document.getElementById('refTime');
-          if (el) el.textContent = `${timeLeft.toFixed(1)}s`;
-          if (timeLeft <= 0) {
+          if (el) el.textContent = `${t.toFixed(1)}s`;
+          if (t <= 0) {
             clearInterval(iv);
-            status.textContent = hits > 0 ? `Tiempo agotado (${hits}/5). +${hits * 5} pts.` : 'Sin aciertos esta ronda.';
-            if (hits > 0) setTimeout(() => rewardFromGame(hits * 5, 'Reflejos parciales'), 900);
+            const pts = hits > 0 ? hits * 5 : 10;
+            rewardFromGame(pts, `Reflejos (${hits}/5)`);
           }
         }, 100);
         activeTimers.push(iv);
       }
 
-      if (type === 'vault') {
-        title.textContent = '🔐 Hackeo de Caja';
-        const secret = [1, 2, 3, 4, 5].sort(() => Math.random() - 0.5).slice(0, 3);
-        let attempts = 4;
-        body.innerHTML = `
-          <p class="text-[11px] text-slate-300 text-center">Usa 3 números distintos del 1 al 5. Intentos: <strong id="vaultTries" class="text-os-gold">4</strong></p>
-          <div class="grid grid-cols-3 gap-2 w-full">
-            <input id="v1" type="number" min="1" max="5" value="1" class="bg-black/60 border border-os-pink p-2 text-center font-title text-lg">
-            <input id="v2" type="number" min="1" max="5" value="2" class="bg-black/60 border border-os-pink p-2 text-center font-title text-lg">
-            <input id="v3" type="number" min="1" max="5" value="3" class="bg-black/60 border border-os-pink p-2 text-center font-title text-lg">
-          </div>
-          <button id="vCheck" class="w-full cut-btn py-2.5 bg-os-pink text-white font-title font-black text-xs">COMPROBAR CÓDIGO</button>
-        `;
-        document.getElementById('vCheck').onclick = () => {
-          const guess = [1, 2, 3].map(i => Number(document.getElementById('v' + i).value));
-          const exact = guess.filter((n, idx) => n === secret[idx]).length;
-          if (exact === 3) {
-            rewardFromGame(50, 'Caja Hackeada');
-          } else {
-            attempts--;
-            document.getElementById('vaultTries').textContent = attempts;
-            status.textContent = `${exact}/3 en posición exacta.`;
-            if (attempts <= 0) {
-              status.textContent = `Código era ${secret.join('-')}. +10 pts de consuelo.`;
-              setTimeout(() => rewardFromGame(10, 'Intento de Hackeo'), 1000);
-            }
-          }
-        };
-      }
-
       if (type === 'timing') {
         title.textContent = '📊 Barra Crítica';
+        range.textContent = 'Premio: +15 · +35 · +60 (centro)';
         let pos = 0, dir = 1;
         body.innerHTML = `
-          <div class="relative w-full h-8 bg-black/70 border border-white/20 overflow-hidden">
-            <div class="absolute inset-y-0 left-[40%] w-[20%] bg-os-gold/40 border-x border-os-gold"></div>
-            <div id="timingCursor" class="absolute inset-y-0 w-2 bg-os-neon shadow-[0_0_12px_#00f5d4]" style="left:0%"></div>
+          <div class="relative w-full h-9 bg-black/70 border border-white/15 rounded overflow-hidden">
+            <div class="absolute inset-y-0 left-[40%] w-[20%] bg-gta-gold/35 border-x border-gta-gold"></div>
+            <div id="timingCursor" class="absolute inset-y-0 w-2 bg-white" style="left:0%"></div>
           </div>
-          <button id="timingStop" class="w-full cut-btn py-3 bg-os-gold text-black font-title font-black text-xs">DETENER</button>
+          <button id="timingStop" class="w-full gta-btn py-2.5 bg-gta-gold text-black font-bold text-xs uppercase rounded">Detener</button>
         `;
         const iv = setInterval(() => {
-          pos += dir * 3.2;
+          pos += dir * 3.4;
           if (pos >= 96 || pos <= 0) dir *= -1;
           const cur = document.getElementById('timingCursor');
           if (cur) cur.style.left = pos + '%';
@@ -729,25 +700,56 @@
         document.getElementById('timingStop').onclick = () => {
           clearInterval(iv);
           const diff = Math.abs(pos - 50);
-          const pts = diff <= 10 ? 55 : diff <= 22 ? 30 : 12;
-          rewardFromGame(pts, diff <= 10 ? 'Golpe Crítico' : 'Precisión');
+          const pts = diff <= 10 ? 60 : diff <= 22 ? 35 : 15;
+          rewardFromGame(pts, diff <= 10 ? 'Golpe Crítico' : 'Barra Crítica');
+        };
+      }
+
+      if (type === 'vault') {
+        title.textContent = '🔐 Caja Fuerte';
+        range.textContent = 'Premio: +10 (intento) · +55 (acierto)';
+        const secret = [1, 2, 3, 4, 5].sort(() => Math.random() - 0.5).slice(0, 3);
+        let tries = 4;
+        body.innerHTML = `
+          <p class="text-xs text-zinc-300 text-center">3 dígitos distintos (1–5). Intentos: <strong id="vaultTries" class="text-gta-gold">4</strong></p>
+          <div class="grid grid-cols-3 gap-2 w-full">
+            <input id="v1" type="number" min="1" max="5" value="1" class="bg-black/60 border border-white/15 p-2 text-center font-gta text-2xl rounded">
+            <input id="v2" type="number" min="1" max="5" value="2" class="bg-black/60 border border-white/15 p-2 text-center font-gta text-2xl rounded">
+            <input id="v3" type="number" min="1" max="5" value="3" class="bg-black/60 border border-white/15 p-2 text-center font-gta text-2xl rounded">
+          </div>
+          <button id="vCheck" class="w-full gta-btn py-2.5 bg-gta-gold text-black font-bold text-xs uppercase rounded">Comprobar</button>
+        `;
+        document.getElementById('vCheck').onclick = () => {
+          const guess = [1, 2, 3].map(i => Number(document.getElementById('v' + i).value));
+          const exact = guess.filter((n, i) => n === secret[i]).length;
+          if (exact === 3) rewardFromGame(55, 'Caja Abierta');
+          else {
+            tries--;
+            document.getElementById('vaultTries').textContent = tries;
+            status.textContent = `${exact}/3 en posición exacta.`;
+            if (tries <= 0) {
+              status.textContent = `Era ${secret.join('-')}.`;
+              setTimeout(() => rewardFromGame(10, 'Caja Fuerte'), 900);
+            }
+          }
         };
       }
 
       if (type === 'memory') {
-        title.textContent = '🧠 Secuencia Synth';
-        const colors = ['bg-os-neon', 'bg-os-pink', 'bg-os-gold', 'bg-purple-500'];
+        title.textContent = '🧠 Memoria';
+        range.textContent = 'Premio: +10 (parcial) · +50 (perfecta)';
+        const colors = ['bg-sky-400', 'bg-amber-400', 'bg-emerald-400', 'bg-rose-400'];
         const seq = Array.from({ length: 4 }, () => Math.floor(Math.random() * 4));
         let input = [], locked = true;
         body.innerHTML = `
-          <div id="memGrid" class="grid grid-cols-2 gap-3 w-48">
-            ${colors.map((c, i) => `<button data-i="${i}" class="mem-pad h-20 ${c} opacity-40 border border-white/30 font-title font-black text-black">${i + 1}</button>`).join('')}
+          <div class="grid grid-cols-2 gap-2.5 w-48">
+            ${colors.map((c, i) => `<button data-i="${i}" class="mem-pad h-20 ${c} opacity-35 rounded font-gta text-2xl text-black">${i + 1}</button>`).join('')}
           </div>
         `;
         const pads = [...document.querySelectorAll('.mem-pad')];
         seq.forEach((idx, step) => {
-          const t1 = setTimeout(() => { playSfx('hit'); pads[idx].classList.remove('opacity-40'); }, step * 520);
-          const t2 = setTimeout(() => { pads[idx].classList.add('opacity-40'); if (step === seq.length - 1) locked = false; }, step * 520 + 320);
+          const t1 = setTimeout(() => { playSfx('hit'); pads[idx].classList.remove('opacity-35'); }, step * 500);
+          const t2 = setTimeout(() => { pads[idx].classList.add('opacity-35'); if (step === seq.length - 1) locked = false; }, step * 500 + 300);
           activeTimers.push(t1, t2);
         });
         pads.forEach(p => {
@@ -757,17 +759,97 @@
             playSfx('click');
             input.push(i);
             if (input[input.length - 1] !== seq[input.length - 1]) {
-              status.textContent = 'Patrón fallido. +10 pts de práctica.';
-              setTimeout(() => rewardFromGame(10, 'Secuencia'), 900);
+              rewardFromGame(10, 'Memoria');
               return;
             }
-            if (input.length === seq.length) rewardFromGame(45, 'Secuencia Perfecta');
+            if (input.length === seq.length) rewardFromGame(50, 'Memoria Perfecta');
           };
         });
       }
+
+      if (type === 'targets') {
+        title.textContent = '🔫 Galería de Tiro';
+        range.textContent = 'Premio: +5 por acierto (hasta +45)';
+        let score = 0, t = 6;
+        body.innerHTML = `
+          <div class="w-full flex justify-between text-xs font-mono">
+            <span>PUNTOS: <strong id="tScore" class="text-gta-money">+0</strong></span>
+            <span>TIEMPO: <strong id="tTime" class="text-gta-gold">6.0s</strong></span>
+          </div>
+          <div id="tArena" class="relative w-full h-44 bg-black/60 border border-white/10 rounded overflow-hidden"></div>
+        `;
+        const arena = document.getElementById('tArena');
+        const spawnTarget = () => {
+          arena.innerHTML = '';
+          const b = document.createElement('button');
+          b.textContent = '🎯';
+          b.className = 'absolute w-12 h-12 rounded-full bg-white/10 border border-gta-gold text-2xl';
+          b.style.left = Math.random() * 76 + '%';
+          b.style.top = Math.random() * 70 + '%';
+          b.onclick = () => {
+            playSfx('hit');
+            score += 5;
+            document.getElementById('tScore').textContent = `+${score}`;
+            spawnTarget();
+          };
+          arena.appendChild(b);
+        };
+        spawnTarget();
+        const iv = setInterval(() => {
+          t = Math.max(0, +(t - 0.1).toFixed(1));
+          const el = document.getElementById('tTime');
+          if (el) el.textContent = `${t.toFixed(1)}s`;
+          if (t <= 0) {
+            clearInterval(iv);
+            rewardFromGame(Math.max(5, Math.min(45, score)), 'Galería de Tiro');
+          }
+        }, 100);
+        activeTimers.push(iv);
+      }
+
+      if (type === 'lanes') {
+        title.textContent = '🚗 Esquiva en Carretera';
+        range.textContent = 'Premio: +10 base · +11 por oleada (hasta +65)';
+        let lane = 1, wave = 0, danger = Math.floor(Math.random() * 3), pts = 10;
+        const renderLanes = () => {
+          body.innerHTML = `
+            <div class="w-full flex justify-between text-xs font-mono">
+              <span>OLEADA: <strong class="text-gta-gold">${wave}/5</strong></span>
+              <span>GANANCIA: <strong class="text-gta-money">+${pts}</strong></span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 w-full h-36 bg-black/60 border border-white/10 rounded p-2 items-end">
+              ${[0, 1, 2].map(i => `
+                <div class="h-full flex flex-col justify-between items-center border-x border-dashed border-white/10 py-1">
+                  <span class="text-xl">${danger === i ? '🚓' : ''}</span>
+                  <span class="text-2xl">${lane === i ? '🚗' : ''}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-3 gap-2 w-full">
+              <button onclick="moveLane(0)" class="gta-btn py-2 bg-white/10 rounded text-xs font-bold">◀ Izq</button>
+              <button onclick="moveLane(1)" class="gta-btn py-2 bg-white/10 rounded text-xs font-bold">Centro</button>
+              <button onclick="moveLane(2)" class="gta-btn py-2 bg-white/10 rounded text-xs font-bold">Der ▶</button>
+            </div>
+          `;
+        };
+        window.moveLane = (nextLane) => {
+          playSfx('click');
+          lane = nextLane;
+          wave++;
+          if (lane === danger) {
+            rewardFromGame(pts, `Choque en oleada ${wave}`);
+            return;
+          }
+          pts = Math.min(65, 10 + wave * 11);
+          danger = Math.floor(Math.random() * 3);
+          if (wave >= 5) rewardFromGame(65, 'Ruta Limpia');
+          else renderLanes();
+        };
+        renderLanes();
+      }
     }
 
-    window.addEventListener('load', () => setTimeout(syncConsoleHud, 1200));
+    window.addEventListener('load', () => setTimeout(syncHud, 1200));
   </script>
 
   <script src="app.js"></script>
