@@ -558,8 +558,12 @@
   </nav>
 
   <script>
-    const EMOJI_STRIP_RE = /[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu;
+    const EMOJI_STRIP_RE = (() => {
+      try { return new RegExp('[\\p{Emoji_Presentation}\\p{Extended_Pictographic}]', 'gu'); }
+      catch (_) { return /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu; }
+    })();
     function stripEmojis(str) { return String(str || '').replace(EMOJI_STRIP_RE, '').replace(/\s{2,}/g, ' ').trim(); }
+    function hasEmojiText(str) { return EMOJI_STRIP_RE.test(String(str || '')); }
 
     // ---------- ICONO DE WEBAPP ESTILO GTA ----------
     function makeAppIconSvg() {
@@ -642,14 +646,18 @@
       return makePlayerPortraitSvg(playerId, val || (playerId + '_gta'));
     }
 
+    let isSanitizingSelect = false;
     function sanitizePlayerSelect() {
       const sel = document.getElementById('userSelect');
-      if (!sel) return;
+      if (!sel || isSanitizingSelect) return;
+      isSanitizingSelect = true;
       Array.from(sel.options).forEach(opt => {
         const p = normalizePlayerKey(opt.value || opt.textContent);
         const meta = PLAYERS_META[p];
-        opt.textContent = `${meta.slot} · ${meta.name}`;
+        const nextLabel = `${meta.slot} · ${meta.name}`;
+        if (opt.textContent !== nextLabel) opt.textContent = nextLabel;
       });
+      isSanitizingSelect = false;
     }
 
     function syncUserAvatar() {
@@ -800,13 +808,14 @@
     function makePosterSvg(artKey) { return makeRewardIllustrationSvg(artKey); }
 
     function applySectionPosters() {
-      document.getElementById('posterBossImg').src = makePosterSvg('boss');
-      document.getElementById('posterArcadeBannerImg').src = makePosterSvg('arcade');
-      document.getElementById('posterDailyImg').src = makePosterSvg('table');
-      document.getElementById('posterArcadeImg').src = makePosterSvg('arcade');
-      document.getElementById('posterGameHighwayImg').src = makePosterSvg('city');
-      document.getElementById('posterGameBreakerImg').src = makePosterSvg('arcade');
-      document.getElementById('posterGameSniperImg').src = makePosterSvg('boss');
+      const setSrc = (id, key) => { const el = document.getElementById(id); if (el) el.src = makePosterSvg(key); };
+      setSrc('posterBossImg', 'boss');
+      setSrc('posterArcadeBannerImg', 'arcade');
+      setSrc('posterDailyImg', 'table');
+      setSrc('posterArcadeImg', 'arcade');
+      setSrc('posterGameHighwayImg', 'city');
+      setSrc('posterGameBreakerImg', 'arcade');
+      setSrc('posterGameSniperImg', 'boss');
     }
 
     // ---------- MISIONES & PREMIOS ----------
@@ -855,10 +864,14 @@
 
     function applyEventBanner() {
       const ev = loadEventState();
-      document.getElementById('eventModeBadge').textContent = ev.badge;
-      document.getElementById('eventBannerTitle').textContent = ev.title;
-      document.getElementById('eventBannerDesc').textContent = ev.desc;
-      document.getElementById('posterEventImg').src = makePosterSvg(ev.art);
+      const b = document.getElementById('eventModeBadge');
+      const t = document.getElementById('eventBannerTitle');
+      const d = document.getElementById('eventBannerDesc');
+      const img = document.getElementById('posterEventImg');
+      if (b) b.textContent = stripEmojis(ev.badge);
+      if (t) t.textContent = stripEmojis(ev.title);
+      if (d) d.textContent = stripEmojis(ev.desc);
+      if (img) img.src = makePosterSvg(ev.art);
     }
 
     function setPresetEvent(preset) {
@@ -873,7 +886,7 @@
     }
 
     function saveCustomEvent() {
-      const title = (document.getElementById('customEventTitle').value || '').trim() || 'Evento Especial';
+      const title = stripEmojis((document.getElementById('customEventTitle').value || '').trim()) || 'Evento Especial';
       const art = document.getElementById('customEventArt').value || 'city';
       const mult = Math.max(1, parseFloat(document.getElementById('customEventMult').value) || 2);
       localStorage.setItem('fp_event_v2', JSON.stringify({ badge: `EVENTO TEMPORAL · ${mult}X`, title, desc: `Multiplicador ${mult}X activo en misiones verificadas.`, mult, art }));
@@ -881,27 +894,30 @@
     }
 
     function renderMissions() {
+      const grid = document.getElementById('posterMissionsGrid');
+      if (!grid) return;
       const ev = loadEventState();
       const missions = loadMissions();
-      document.getElementById('posterMissionsGrid').innerHTML = missions.map(m => {
+      grid.innerHTML = missions.map(m => {
         const p = ART_PALETTES[m.art] || ART_PALETTES.city;
         const pts = Math.round(m.points * (ev.mult || 1));
+        const cleanTitle = stripEmojis(m.title);
         return `
           <div class="poster-card rounded-xl h-36 flex flex-col justify-end p-3.5" style="background: linear-gradient(135deg, ${p.c1}, ${p.c2});">
-            <img src="${makePosterSvg(m.art)}" alt="${m.title}" class="poster-img">
+            <img src="${makePosterSvg(m.art)}" alt="${cleanTitle}" class="poster-img">
             <div class="poster-overlay"></div>
             <div class="relative z-10 flex items-end justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 mb-0.5">
                   <span class="px-1.5 py-0.5 bg-black/70 border border-white/15 text-[8px] font-bold tracking-widest text-gta-gold">${p.tag}</span>
-                  <span class="text-[9px] uppercase tracking-[0.16em] text-zinc-200 font-bold truncate">${m.category}</span>
+                  <span class="text-[9px] uppercase tracking-[0.16em] text-zinc-200 font-bold truncate">${stripEmojis(m.category)}</span>
                 </div>
-                <h4 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase truncate">${m.title}</h4>
-                <p class="text-[11px] text-zinc-300 truncate">${m.desc}</p>
+                <h4 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase truncate">${cleanTitle}</h4>
+                <p class="text-[11px] text-zinc-300 truncate">${stripEmojis(m.desc)}</p>
               </div>
               <div class="text-right shrink-0">
                 <span class="block font-gta text-2xl leading-none text-gta-money text-shadow-gta">+$${pts}</span>
-                <button onclick="openAiScanner('${m.title.replace(/'/g, '')}', ${pts})" class="mt-1 px-2.5 py-1 bg-white text-black text-[10px] font-bold uppercase tracking-wider rounded-sm">Foto + IA</button>
+                <button onclick="openAiScanner('${cleanTitle.replace(/'/g, '')}', ${pts})" class="mt-1 px-2.5 py-1 bg-white text-black text-[10px] font-bold uppercase tracking-wider rounded-sm">Foto + IA</button>
               </div>
             </div>
           </div>
@@ -912,7 +928,7 @@
       if (mgr) {
         mgr.innerHTML = missions.map((m, i) => `
           <div class="flex items-center justify-between gap-2 bg-black/40 px-2.5 py-1.5 rounded border border-white/10 text-xs">
-            <span class="truncate text-zinc-200">${m.title}</span>
+            <span class="truncate text-zinc-200">${stripEmojis(m.title)}</span>
             <select onchange="changeMissionArt(${i}, this.value)" class="bg-zinc-900 border border-white/15 rounded px-1.5 py-1 text-[11px]">
               ${Object.keys(ART_PALETTES).map(k => `<option value="${k}" ${m.art === k ? 'selected' : ''}>${k.toUpperCase()}</option>`).join('')}
             </select>
@@ -929,7 +945,7 @@
     }
 
     function addCustomMission() {
-      const title = (document.getElementById('newMissionTitle').value || '').trim();
+      const title = stripEmojis((document.getElementById('newMissionTitle').value || '').trim());
       const pts = Math.max(10, parseInt(document.getElementById('newMissionPts').value || '150', 10));
       const art = document.getElementById('newMissionArt').value || 'city';
       if (!title) { alert('Escribe un título para la misión.'); return; }
@@ -945,42 +961,45 @@
       const grid = document.getElementById('rewardsGrid');
       if (!grid || isRenderingRewards) return;
       isRenderingRewards = true;
-      const rewards = loadRewards();
-      grid.classList.remove('hidden');
-      grid.innerHTML = rewards.map(r => {
-        const p = ART_PALETTES[r.art] || ART_PALETTES.vip;
-        const cleanTitle = stripEmojis(r.title);
-        return `
-          <div class="poster-card rounded-xl p-3.5 flex flex-col justify-between h-44" style="background: linear-gradient(145deg, ${p.c1}, ${p.c2});">
-            <img src="${makeRewardIllustrationSvg(r.art)}" alt="${cleanTitle}" class="poster-img">
-            <div class="poster-overlay"></div>
-            <div class="relative z-10">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[9px] uppercase tracking-widest text-gta-gold font-bold truncate">${r.tag}</span>
-                <span class="px-1 py-0.5 bg-black/70 text-[8px] font-bold text-white">${p.tag}</span>
+      try {
+        const rewards = loadRewards();
+        grid.classList.remove('hidden');
+        grid.innerHTML = rewards.map(r => {
+          const p = ART_PALETTES[r.art] || ART_PALETTES.vip;
+          const cleanTitle = stripEmojis(r.title);
+          return `
+            <div class="poster-card rounded-xl p-3.5 flex flex-col justify-between h-44" style="background: linear-gradient(145deg, ${p.c1}, ${p.c2});">
+              <img src="${makeRewardIllustrationSvg(r.art)}" alt="${cleanTitle}" class="poster-img">
+              <div class="poster-overlay"></div>
+              <div class="relative z-10">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[9px] uppercase tracking-widest text-gta-gold font-bold truncate">${stripEmojis(r.tag)}</span>
+                  <span class="px-1 py-0.5 bg-black/70 text-[8px] font-bold text-white">${p.tag}</span>
+                </div>
+                <h3 class="font-gta text-2xl text-white text-shadow-gta leading-tight mt-1 uppercase">${cleanTitle}</h3>
               </div>
-              <h3 class="font-gta text-2xl text-white text-shadow-gta leading-tight mt-1 uppercase">${cleanTitle}</h3>
+              <div class="relative z-10 space-y-1.5">
+                <span class="block text-xs font-bold text-gta-gold">${Number(r.cost || 0).toLocaleString('es-ES')} PTS</span>
+                <button onclick="redeemReward('${r.id}', ${Number(r.cost || 0)}, '${cleanTitle.replace(/'/g, '')}')" class="w-full py-1.5 bg-gta-gold text-black font-bold text-[11px] uppercase rounded-sm">Canjear</button>
+              </div>
             </div>
-            <div class="relative z-10 space-y-1.5">
-              <span class="block text-xs font-bold text-gta-gold">${Number(r.cost || 0).toLocaleString('es-ES')} PTS</span>
-              <button onclick="redeemReward('${r.id}', ${Number(r.cost || 0)}, '${cleanTitle.replace(/'/g, '')}')" class="w-full py-1.5 bg-gta-gold text-black font-bold text-[11px] uppercase rounded-sm">Canjear</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
 
-      const mgr = document.getElementById('rewardArtManagerList');
-      if (mgr) {
-        mgr.innerHTML = rewards.map((r, i) => `
-          <div class="flex items-center justify-between gap-2 bg-black/40 px-2.5 py-1.5 rounded border border-white/10 text-xs">
-            <span class="truncate text-zinc-200">${stripEmojis(r.title)}</span>
-            <select onchange="changeRewardArt(${i}, this.value)" class="bg-zinc-900 border border-white/15 rounded px-1.5 py-1 text-[11px]">
-              ${Object.keys(ART_PALETTES).map(k => `<option value="${k}" ${r.art === k ? 'selected' : ''}>${k.toUpperCase()}</option>`).join('')}
-            </select>
-          </div>
-        `).join('');
+        const mgr = document.getElementById('rewardArtManagerList');
+        if (mgr) {
+          mgr.innerHTML = rewards.map((r, i) => `
+            <div class="flex items-center justify-between gap-2 bg-black/40 px-2.5 py-1.5 rounded border border-white/10 text-xs">
+              <span class="truncate text-zinc-200">${stripEmojis(r.title)}</span>
+              <select onchange="changeRewardArt(${i}, this.value)" class="bg-zinc-900 border border-white/15 rounded px-1.5 py-1 text-[11px]">
+                ${Object.keys(ART_PALETTES).map(k => `<option value="${k}" ${r.art === k ? 'selected' : ''}>${k.toUpperCase()}</option>`).join('')}
+              </select>
+            </div>
+          `).join('');
+        }
+      } finally {
+        isRenderingRewards = false;
       }
-      isRenderingRewards = false;
     }
 
     function changeRewardArt(index, art) {
@@ -1358,41 +1377,53 @@
       }
     }
 
-    // Observers anti-emoji y anti-vacío para neutralizar sobrescrituras de app.js
+    // Guards sin bucles (debounce + sin subtree en rewardsGrid)
     function installGuards() {
       const grid = document.getElementById('rewardsGrid');
       if (grid && window.MutationObserver) {
+        let timer = null;
         new MutationObserver(() => {
           if (isRenderingRewards) return;
-          const hasEmoji = EMOJI_STRIP_RE.test(grid.textContent || '');
-          const hasPosterImg = !!grid.querySelector('img.poster-img');
-          if (!grid.children.length || hasEmoji || !hasPosterImg) renderRewards();
-        }).observe(grid, { childList: true, subtree: true });
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            const hasPosterImg = !!grid.querySelector('img.poster-img');
+            if (!grid.children.length || hasEmojiText(grid.textContent) || !hasPosterImg) renderRewards();
+          }, 180);
+        }).observe(grid, { childList: true });
       }
       const sel = document.getElementById('userSelect');
       if (sel && window.MutationObserver) {
+        let selTimer = null;
         new MutationObserver(() => {
-          sanitizePlayerSelect();
-          syncUserAvatar();
-        }).observe(sel, { childList: true, characterData: true, subtree: true });
+          if (isSanitizingSelect) return;
+          clearTimeout(selTimer);
+          selTimer = setTimeout(() => {
+            sanitizePlayerSelect();
+            syncUserAvatar();
+          }, 120);
+        }).observe(sel, { childList: true });
       }
     }
 
     window.addEventListener('load', () => {
-      applyAppIcons();
-      syncUserAvatar();
-      applySectionPosters();
-      applyEventBanner();
-      renderMissions();
-      renderRewards();
-      renderAvatarManager();
-      installGuards();
-      const k = localStorage.getItem('fp_gemini_key');
-      if (k) document.getElementById('geminiKeyInput').value = k;
-      syncHud();
+      try {
+        applyAppIcons();
+        syncUserAvatar();
+        applySectionPosters();
+        applyEventBanner();
+        renderMissions();
+        renderRewards();
+        renderAvatarManager();
+        const k = localStorage.getItem('fp_gemini_key');
+        if (k) document.getElementById('geminiKeyInput').value = k;
+        syncHud();
+        setTimeout(installGuards, 400);
+      } catch (err) {
+        console.error('Error inicializando FamilyPoints:', err);
+      }
     });
   </script>
 
-  <script src="app.js"></script>
+  <script src="app.js" onerror="console.warn('app.js no cargó; usando modo local')"></script>
 </body>
 </html>
