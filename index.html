@@ -44,8 +44,8 @@
     body {
       font-family: 'Chakra Petch', sans-serif;
       background:
-        radial-gradient(circle at 85% 0%, rgba(255, 45, 135, 0.14), transparent 38%),
-        radial-gradient(circle at 10% 10%, rgba(245, 184, 0, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 0%, rgba(255, 45, 135, 0.16), transparent 38%),
+        radial-gradient(circle at 10% 10%, rgba(245, 184, 0, 0.14), transparent 35%),
         #07080c;
       color: #f4f4f5;
       overflow-x: hidden;
@@ -55,12 +55,12 @@
       position: relative;
       overflow: hidden;
       background: #141722;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.62);
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
     .poster-card:active { transform: scale(0.98); }
-    .poster-card:hover { border-color: rgba(245, 184, 0, 0.65); }
+    .poster-card:hover { border-color: rgba(245, 184, 0, 0.72); }
 
     .poster-img {
       position: absolute;
@@ -75,7 +75,7 @@
     .poster-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(7,8,12,0.16) 0%, rgba(7,8,12,0.58) 55%, rgba(7,8,12,0.96) 100%);
+      background: linear-gradient(180deg, rgba(7,8,12,0.12) 0%, rgba(7,8,12,0.52) 55%, rgba(7,8,12,0.96) 100%);
     }
 
     .hud-cut {
@@ -83,7 +83,7 @@
     }
 
     .text-shadow-gta {
-      text-shadow: 0 2px 12px rgba(0,0,0,0.9), 2px 2px 0 rgba(0,0,0,0.75);
+      text-shadow: 0 2px 12px rgba(0,0,0,0.92), 2px 2px 0 rgba(0,0,0,0.8);
     }
 
     .gta-nav-btn.active {
@@ -103,8 +103,8 @@
     .scanline {
       background: repeating-linear-gradient(
         0deg,
-        rgba(255,255,255,0.02),
-        rgba(255,255,255,0.02) 1px,
+        rgba(255,255,255,0.025),
+        rgba(255,255,255,0.025) 1px,
         transparent 1px,
         transparent 3px
       );
@@ -147,10 +147,12 @@
         <button id="soundToggleBtn" onclick="toggleSound()" class="w-8 h-8 rounded bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200" title="Audio">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>
         </button>
-        <div class="flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded border border-white/10">
-          <div id="currentAvatar" class="w-6 h-6 rounded bg-gta-gold/20 flex items-center justify-center overflow-hidden text-xs font-bold text-gta-gold">P1</div>
-          <select id="userSelect" onchange="if(window.handleUserSelectChange) handleUserSelectChange(this); syncHud();" class="bg-transparent text-xs font-bold uppercase outline-none cursor-pointer max-w-[82px] text-white">
+        <div class="flex items-center gap-1.5 bg-white/5 px-2 py-1 rounded border border-white/10">
+          <div id="currentAvatar" class="w-7 h-7 rounded border border-gta-gold/50 bg-gta-gold/15 flex items-center justify-center overflow-hidden shrink-0"></div>
+          <select id="userSelect" onchange="if(window.handleUserSelectChange) handleUserSelectChange(this); syncUserAvatar(); syncHud();" class="bg-transparent text-xs font-bold uppercase outline-none cursor-pointer max-w-[82px] text-white">
             <option value="jugador1">Jugador 1</option>
+            <option value="jugador2">Jugador 2</option>
+            <option value="jugador3">Jugador 3</option>
           </select>
         </div>
       </div>
@@ -167,11 +169,11 @@
 
   <main class="max-w-md mx-auto px-4 pt-4 space-y-5">
 
-    <!-- 1. INICIO: PÓSTER EVENTO + MISIONES VISUALES + RANKING -->
+    <!-- 1. INICIO: EVENTO + MISIÓN DIARIA + JEFE FINAL + MISIONES + RANKING -->
     <section id="tab-home" class="space-y-4">
 
       <!-- HERO EVENTO PÓSTER -->
-      <div id="eventHeroCard" class="poster-card rounded-xl h-52 flex flex-col justify-end p-4" style="background: linear-gradient(135deg, #2a1040, #6d1f3a, #b85d19);">
+      <div id="eventHeroCard" class="poster-card rounded-xl h-52 flex flex-col justify-end p-4">
         <img id="posterEventImg" alt="" class="poster-img">
         <div class="poster-overlay"></div>
         <div class="relative z-10 flex items-end justify-between gap-2">
@@ -186,6 +188,49 @@
         </div>
       </div>
 
+      <!-- MISIÓN DIARIA (MISMO FORMATO PÓSTER GTA) -->
+      <div class="poster-card rounded-xl h-40 flex flex-col justify-end p-3.5">
+        <img id="posterDailyImg" alt="Misión diaria" class="poster-img">
+        <div class="poster-overlay"></div>
+        <div class="relative z-10 flex items-end justify-between gap-2">
+          <div class="min-w-0">
+            <span class="inline-block px-1.5 py-0.5 bg-gta-cyan text-black text-[9px] font-bold uppercase tracking-widest mb-1">CONTRATO DIARIO</span>
+            <h3 id="dailyMissionTitle" class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase truncate">Orden Total del Salón</h3>
+            <p class="text-[11px] text-zinc-200 truncate">Cojines alineados, mesa libre y suelo despejado.</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span id="dailyMissionPts" class="block font-gta text-2xl leading-none text-gta-money text-shadow-gta">+$350</span>
+            <button onclick="openAiScanner(document.getElementById('dailyMissionTitle').textContent, 350)" class="mt-1 px-2.5 py-1 bg-gta-gold text-black text-[10px] font-bold uppercase tracking-wider rounded-sm">Foto + IA</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- JEFE FINAL SEMANAL (MISMO FORMATO PÓSTER GTA) -->
+      <div class="poster-card rounded-xl h-44 flex flex-col justify-end p-4 border-gta-pink/40">
+        <img id="posterBossImg" alt="Jefe final" class="poster-img">
+        <div class="poster-overlay"></div>
+        <div class="relative z-10 space-y-2">
+          <div class="flex items-end justify-between gap-2">
+            <div>
+              <span class="inline-block px-1.5 py-0.5 bg-gta-pink text-white text-[9px] font-bold uppercase tracking-widest mb-1">GOLPE SEMANAL · BOSS</span>
+              <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">El Sindicato del Orden</h3>
+              <p class="text-[11px] text-zinc-200">Objetivo: 1.200 PTS acumulados para cobrar el botín.</p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="block font-gta text-2xl leading-none text-gta-gold text-shadow-gta">+$800</span>
+              <button id="bossClaimBtn" onclick="claimBossLoot()" class="mt-1 px-2.5 py-1 bg-gta-money text-black text-[10px] font-bold uppercase tracking-wider rounded-sm">Cobrar Botín</button>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-black/70 rounded-full overflow-hidden border border-white/15">
+            <div id="bossProgressBar" class="h-full bg-gradient-to-r from-gta-pink via-gta-gold to-gta-money transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-between text-[10px] font-mono text-zinc-200">
+            <span id="bossProgressText">0 / 1.200 PTS</span>
+            <span id="bossStatusLabel">EN CURSO</span>
+          </div>
+        </div>
+      </div>
+
       <!-- MISIONES EN FORMATO PÓSTER -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
@@ -196,7 +241,7 @@
         </div>
 
         <div id="posterMissionsGrid" class="grid grid-cols-1 gap-3"></div>
-        <div id="tasksGrid" class="hidden grid grid-cols-2 gap-2.5 pt-2"></div>
+        <div id="tasksGrid" class="hidden grid-cols-2 gap-2.5 pt-2"></div>
       </div>
 
       <!-- RANKING COMPACTO -->
@@ -209,9 +254,9 @@
       </div>
     </section>
 
-    <!-- 2. ARCADE: JUEGOS REALES EN CANVAS -->
+    <!-- 2. ARCADE: JUEGOS REALES EN CANVAS (ESTILO PÓSTER) -->
     <section id="tab-arcade" class="space-y-4 hidden">
-      <div class="poster-card rounded-xl h-40 flex flex-col justify-end p-4" style="background: linear-gradient(135deg, #2b1055, #751f6e);">
+      <div class="poster-card rounded-xl h-44 flex flex-col justify-end p-4">
         <img id="posterArcadeImg" alt="Arcade" class="poster-img">
         <div class="poster-overlay"></div>
         <div class="relative z-10 flex items-end justify-between">
@@ -226,39 +271,45 @@
       <div id="arcadeResultBanner" class="hidden p-2.5 rounded border border-gta-money/50 bg-gta-money/15 text-center text-xs font-bold uppercase text-gta-money"></div>
 
       <div class="grid grid-cols-1 gap-3">
-        <button onclick="openCanvasGame('highway')" class="poster-card rounded-xl p-4 flex items-center justify-between text-left" style="background: linear-gradient(90deg, #1b1629, #3b1d33);">
-          <div>
+        <button onclick="openCanvasGame('highway')" class="poster-card rounded-xl h-32 p-4 flex items-end justify-between text-left">
+          <img id="posterGameHighwayImg" alt="" class="poster-img">
+          <div class="poster-overlay"></div>
+          <div class="relative z-10">
             <span class="text-[9px] uppercase tracking-widest text-gta-gold font-bold">Acción · 3 Carriles</span>
-            <h3 class="font-gta text-3xl leading-none text-white uppercase">Highway Run</h3>
-            <p class="text-[11px] text-zinc-300 mt-0.5">Esquiva el tráfico a toda velocidad y suma puntos.</p>
+            <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Highway Run</h3>
+            <p class="text-[11px] text-zinc-200 mt-0.5">Esquiva el tráfico a toda velocidad y suma puntos.</p>
           </div>
-          <div class="text-right shrink-0">
-            <span class="block font-gta text-2xl text-gta-money">+$15–$80</span>
-            <span class="text-[10px] uppercase text-zinc-400">Jugar</span>
+          <div class="relative z-10 text-right shrink-0">
+            <span class="block font-gta text-2xl text-gta-money text-shadow-gta">+$15–$80</span>
+            <span class="text-[10px] uppercase text-zinc-300">Jugar</span>
           </div>
         </button>
 
-        <button onclick="openCanvasGame('breaker')" class="poster-card rounded-xl p-4 flex items-center justify-between text-left" style="background: linear-gradient(90deg, #0d1b2a, #1d3557);">
-          <div>
+        <button onclick="openCanvasGame('breaker')" class="poster-card rounded-xl h-32 p-4 flex items-end justify-between text-left">
+          <img id="posterGameBreakerImg" alt="" class="poster-img">
+          <div class="poster-overlay"></div>
+          <div class="relative z-10">
             <span class="text-[9px] uppercase tracking-widest text-gta-cyan font-bold">Arcade Clásico</span>
-            <h3 class="font-gta text-3xl leading-none text-white uppercase">Neon Breaker</h3>
-            <p class="text-[11px] text-zinc-300 mt-0.5">Rompe bloques de neón sin dejar caer la bola.</p>
+            <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Neon Breaker</h3>
+            <p class="text-[11px] text-zinc-200 mt-0.5">Rompe bloques de neón sin dejar caer la bola.</p>
           </div>
-          <div class="text-right shrink-0">
-            <span class="block font-gta text-2xl text-gta-money">+$10–$75</span>
-            <span class="text-[10px] uppercase text-zinc-400">Jugar</span>
+          <div class="relative z-10 text-right shrink-0">
+            <span class="block font-gta text-2xl text-gta-money text-shadow-gta">+$10–$75</span>
+            <span class="text-[10px] uppercase text-zinc-300">Jugar</span>
           </div>
         </button>
 
-        <button onclick="openCanvasGame('sniper')" class="poster-card rounded-xl p-4 flex items-center justify-between text-left" style="background: linear-gradient(90deg, #211313, #4a1c1c);">
-          <div>
+        <button onclick="openCanvasGame('sniper')" class="poster-card rounded-xl h-32 p-4 flex items-end justify-between text-left">
+          <img id="posterGameSniperImg" alt="" class="poster-img">
+          <div class="poster-overlay"></div>
+          <div class="relative z-10">
             <span class="text-[9px] uppercase tracking-widest text-gta-pink font-bold">Reflejos · 15 Seg</span>
-            <h3 class="font-gta text-3xl leading-none text-white uppercase">Sniper Range</h3>
-            <p class="text-[11px] text-zinc-300 mt-0.5">Acierta dianas móviles en el centro para bonus x2.</p>
+            <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Sniper Range</h3>
+            <p class="text-[11px] text-zinc-200 mt-0.5">Acierta dianas móviles en el centro para bonus x2.</p>
           </div>
-          <div class="text-right shrink-0">
-            <span class="block font-gta text-2xl text-gta-money">+$10–$70</span>
-            <span class="text-[10px] uppercase text-zinc-400">Jugar</span>
+          <div class="relative z-10 text-right shrink-0">
+            <span class="block font-gta text-2xl text-gta-money text-shadow-gta">+$10–$70</span>
+            <span class="text-[10px] uppercase text-zinc-300">Jugar</span>
           </div>
         </button>
       </div>
@@ -275,7 +326,7 @@
       <div id="rewardsGrid" class="hidden grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- 4. GESTOR DE PADRES (PIN + PUNTOS + MISIONES + ICONOS + EVENTOS + IA) -->
+    <!-- 4. GESTOR DE PADRES -->
     <section id="tab-manager" class="space-y-4 hidden">
       <div id="pinLockScreen" class="bg-gta-card border border-white/10 rounded-xl p-6 text-center space-y-3">
         <p class="text-[10px] uppercase tracking-[0.22em] text-gta-gold font-bold">Acceso Restringido</p>
@@ -288,6 +339,19 @@
         <div class="flex items-center justify-between">
           <h2 class="font-gta text-3xl uppercase text-white">Control de Padres</h2>
           <button onclick="if(window.lockManager) lockManager(); else lockLocalManager();" class="px-3 py-1 bg-white/10 rounded text-xs uppercase">Bloquear</button>
+        </div>
+
+        <!-- Iconos / Retratos GTA por Usuario -->
+        <div class="bg-gta-card border border-gta-cyan/35 rounded-xl p-4 space-y-2.5">
+          <h3 class="font-gta text-xl uppercase text-gta-cyan">Retratos GTA por Usuario</h3>
+          <div id="userAvatarManagerList" class="space-y-2"></div>
+          <div class="pt-2 border-t border-white/10 space-y-1.5">
+            <label class="block text-[10px] uppercase tracking-wider text-zinc-400">Retrato personalizado (URL o data:image)</label>
+            <div class="flex gap-2">
+              <input id="customAvatarUrl" type="text" placeholder="https://... o data:image/..." class="flex-1 bg-black/50 border border-white/15 px-2.5 py-1.5 rounded text-xs">
+              <button onclick="applyCustomAvatarToCurrentUser()" class="px-3 py-1.5 bg-gta-cyan text-black font-bold text-xs uppercase rounded">Asignar</button>
+            </div>
+          </div>
         </div>
 
         <!-- Ajuste rápido de puntos -->
@@ -312,7 +376,7 @@
             <button onclick="setPresetEvent('x2')" class="py-2 bg-white/10 hover:bg-white/15 rounded text-xs font-bold uppercase">Hora Feliz 2X</button>
             <button onclick="setPresetEvent('navidad')" class="py-2 bg-white/10 hover:bg-white/15 rounded text-xs font-bold uppercase">Navidad 2X</button>
             <button onclick="setPresetEvent('halloween')" class="py-2 bg-white/10 hover:bg-white/15 rounded text-xs font-bold uppercase">Halloween 2X</button>
-            <button onclick="setPresetEvent('pascua')" class="py-2 bg-white/10 hover:bg-white/15 rounded text-xs font-bold uppercase">Pascua 2X</button>
+            <button onclick="setPresetEvent('pascua')" class="py-2 bg-white/10 hover:bg-white/15 rounded text-xs font-bold uppercase">Pascua 1.5X</button>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <input id="customEventTitle" type="text" placeholder="Título evento" class="bg-black/50 border border-white/15 px-2.5 py-2 rounded text-xs">
@@ -336,12 +400,13 @@
           <div class="grid grid-cols-2 gap-2">
             <input id="newMissionPts" type="number" value="180" class="bg-black/50 border border-white/15 px-3 py-2 rounded text-xs" placeholder="Puntos">
             <select id="newMissionArt" class="bg-black/50 border border-white/15 px-2.5 py-2 rounded text-xs">
-              <option value="bed">Arte: Cama / Hogar</option>
-              <option value="table">Arte: Mesa / Cocina</option>
+              <option value="bed">Arte: Dormitorio</option>
+              <option value="table">Arte: Comedor</option>
               <option value="room">Arte: Cuarto / Orden</option>
               <option value="study">Arte: Estudios</option>
-              <option value="city">Arte: Ciudad / Calle</option>
+              <option value="city">Arte: Vice City</option>
               <option value="arcade">Arte: Arcade</option>
+              <option value="boss">Arte: Jefe Final</option>
             </select>
           </div>
           <button onclick="addCustomMission()" class="w-full py-2 bg-gta-money text-black font-bold text-xs uppercase rounded">Añadir Misión</button>
@@ -446,6 +511,105 @@
   </nav>
 
   <script>
+    // ---------- RETRATOS GTA POR USUARIO (SIN EMOJIS) ----------
+    const GTA_PORTRAITS = {
+      vice_01: { label: 'VICE-01', bg: '#ff2d87', fg: '#07080c', visor: '#00d4ff' },
+      boss_02: { label: 'BOSS-02', bg: '#f5b800', fg: '#07080c', visor: '#11131b' },
+      turbo_03: { label: 'TURBO-03', bg: '#00d4ff', fg: '#07080c', visor: '#ff2d87' },
+      ace_04: { label: 'ACE-04', bg: '#22c55e', fg: '#07080c', visor: '#f5b800' },
+      star_05: { label: 'STAR-05', bg: '#a855f7', fg: '#ffffff', visor: '#f5b800' }
+    };
+
+    function makePortraitSvg(key) {
+      const p = GTA_PORTRAITS[key] || GTA_PORTRAITS.vice_01;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.bg}"/><stop offset="100%" stop-color="#11131b"/></linearGradient></defs>
+        <rect width="120" height="120" fill="url(#bg)"/>
+        <polygon points="0,120 26,74 94,74 120,120" fill="#090b12"/>
+        <circle cx="60" cy="52" r="24" fill="#f3c6a5" stroke="#090b12" stroke-width="4"/>
+        <path d="M36 46 Q60 18 84 46 Z" fill="#090b12"/>
+        <rect x="41" y="45" width="38" height="11" rx="3" fill="${p.visor}" stroke="#090b12" stroke-width="3"/>
+        <text x="60" y="109" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="18" fill="${p.fg}" letter-spacing="2">${p.label}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function loadUserAvatars() {
+      try {
+        const raw = localStorage.getItem('fp_user_avatars_v1');
+        return raw ? JSON.parse(raw) : {
+          jugador1: 'vice_01',
+          jugador2: 'boss_02',
+          jugador3: 'turbo_03'
+        };
+      } catch (_) {
+        return { jugador1: 'vice_01', jugador2: 'boss_02', jugador3: 'turbo_03' };
+      }
+    }
+
+    function saveUserAvatars(map) {
+      localStorage.setItem('fp_user_avatars_v1', JSON.stringify(map));
+    }
+
+    function getAvatarSrc(val) {
+      if (!val) return makePortraitSvg('vice_01');
+      if (val.startsWith('http://') || val.startsWith('https://') || val.startsWith('data:image/')) return val;
+      return makePortraitSvg(val);
+    }
+
+    function syncUserAvatar() {
+      const sel = document.getElementById('userSelect');
+      const userId = sel?.value || 'jugador1';
+      const map = loadUserAvatars();
+      const src = getAvatarSrc(map[userId] || 'vice_01');
+      const box = document.getElementById('currentAvatar');
+      if (box) box.innerHTML = `<img src="${src}" alt="Avatar" class="w-full h-full object-cover">`;
+    }
+
+    function renderAvatarManager() {
+      const container = document.getElementById('userAvatarManagerList');
+      if (!container) return;
+      const sel = document.getElementById('userSelect');
+      const users = sel ? Array.from(sel.options).map(o => ({ id: o.value, name: o.textContent })) : [
+        { id: 'jugador1', name: 'Jugador 1' },
+        { id: 'jugador2', name: 'Jugador 2' },
+        { id: 'jugador3', name: 'Jugador 3' }
+      ];
+      const map = loadUserAvatars();
+      container.innerHTML = users.map(u => {
+        const cur = map[u.id] || 'vice_01';
+        return `
+          <div class="flex items-center justify-between gap-2 bg-black/40 p-2 rounded border border-white/10">
+            <div class="flex items-center gap-2 min-w-0">
+              <img src="${getAvatarSrc(cur)}" alt="" class="w-8 h-8 rounded object-cover border border-white/20 shrink-0">
+              <span class="text-xs font-bold uppercase truncate">${u.name}</span>
+            </div>
+            <select onchange="setUserAvatar('${u.id}', this.value)" class="bg-zinc-900 border border-white/15 rounded px-2 py-1 text-[11px]">
+              ${Object.entries(GTA_PORTRAITS).map(([k, v]) => `<option value="${k}" ${cur === k ? 'selected' : ''}>${v.label}</option>`).join('')}
+              ${cur.startsWith('http') || cur.startsWith('data:') ? `<option value="${cur}" selected>CUSTOM</option>` : ''}
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setUserAvatar(userId, value) {
+      const map = loadUserAvatars();
+      map[userId] = value;
+      saveUserAvatars(map);
+      syncUserAvatar();
+      renderAvatarManager();
+      playSfx('click');
+    }
+
+    function applyCustomAvatarToCurrentUser() {
+      const url = (document.getElementById('customAvatarUrl').value || '').trim();
+      if (!url) return;
+      const userId = document.getElementById('userSelect')?.value || 'jugador1';
+      setUserAvatar(userId, url);
+      document.getElementById('customAvatarUrl').value = '';
+    }
+
     // ---------- ARTE EMBEDIDO ESTILO PÓSTER GTA (SIN EMOJIS NI CARPETAS) ----------
     const ART_PALETTES = {
       city:      { c1: '#2a1040', c2: '#b85d19', accent: '#ff2d87', tag: 'VICE' },
@@ -454,6 +618,7 @@
       room:      { c1: '#1b2238', c2: '#3d214e', accent: '#ff2d87', tag: 'ROOM' },
       study:     { c1: '#102a2a', c2: '#1d5748', accent: '#22c55e', tag: 'STUDY' },
       arcade:    { c1: '#2b1055', c2: '#751f6e', accent: '#00d4ff', tag: 'ARCADE' },
+      boss:      { c1: '#3b0a1d', c2: '#180c2e', accent: '#ff2d87', tag: 'BOSS' },
       xmas:      { c1: '#0f2e24', c2: '#7c1d2b', accent: '#f5b800', tag: 'XMAS' },
       halloween: { c1: '#1e102e', c2: '#9a3412', accent: '#f97316', tag: 'HORROR' },
       easter:    { c1: '#1d2b4f', c2: '#7e22ce', accent: '#38bdf8', tag: 'SPRING' },
@@ -466,41 +631,58 @@
       let shapes = '';
       if (artKey === 'city' || artKey === 'xmas' || artKey === 'halloween' || artKey === 'easter') {
         shapes = `
-          <circle cx="520" cy="105" r="54" fill="${p.accent}" opacity="0.85"/>
-          <polygon points="60,360 150,150 240,360" fill="#090c14" opacity="0.7"/>
-          <rect x="275" y="135" width="85" height="225" fill="#111625" opacity="0.85"/>
-          <path d="M0 330 L640 285 L640 360 L0 360 Z" fill="${p.accent}" opacity="0.28"/>
+          <circle cx="510" cy="108" r="64" fill="${p.accent}" opacity="0.82"/>
+          <polygon points="0,360 120,165 230,360" fill="#090c14" opacity="0.72"/>
+          <rect x="260" y="130" width="90" height="230" fill="#111625" opacity="0.88"/>
+          <rect x="385" y="175" width="105" height="185" fill="#181f33" opacity="0.82"/>
+          <path d="M0 325 L640 278 L640 360 L0 360 Z" fill="${p.accent}" opacity="0.32"/>
         `;
       } else if (artKey === 'bed') {
         shapes = `
-          <rect x="95" y="175" width="450" height="120" rx="16" fill="#fff" opacity="0.16"/>
-          <rect x="135" y="135" width="150" height="54" rx="10" fill="${p.accent}" opacity="0.45"/>
-          <rect x="330" y="135" width="150" height="54" rx="10" fill="#fff" opacity="0.22"/>
+          <rect x="75" y="170" width="490" height="135" rx="18" fill="#fff" opacity="0.16"/>
+          <rect x="120" y="128" width="165" height="58" rx="12" fill="${p.accent}" opacity="0.45"/>
+          <rect x="335" y="128" width="165" height="58" rx="12" fill="#fff" opacity="0.24"/>
+          <rect x="52" y="155" width="38" height="150" rx="8" fill="#11131b" opacity="0.55"/>
         `;
       } else if (artKey === 'table') {
         shapes = `
-          <ellipse cx="320" cy="235" rx="225" ry="60" fill="#000" opacity="0.35"/>
-          <circle cx="205" cy="230" r="36" fill="none" stroke="${p.accent}" stroke-width="4" opacity="0.75"/>
-          <circle cx="320" cy="230" r="36" fill="none" stroke="#fff" stroke-width="4" opacity="0.5"/>
-          <circle cx="435" cy="230" r="36" fill="none" stroke="${p.accent}" stroke-width="4" opacity="0.75"/>
+          <ellipse cx="320" cy="238" rx="240" ry="68" fill="#000" opacity="0.38"/>
+          <circle cx="195" cy="230" r="38" fill="none" stroke="${p.accent}" stroke-width="5" opacity="0.78"/>
+          <circle cx="320" cy="230" r="38" fill="none" stroke="#fff" stroke-width="5" opacity="0.55"/>
+          <circle cx="445" cy="230" r="38" fill="none" stroke="${p.accent}" stroke-width="5" opacity="0.78"/>
         `;
       } else if (artKey === 'arcade') {
         shapes = `
-          <rect x="115" y="85" width="110" height="190" rx="8" fill="none" stroke="#00d4ff" stroke-width="5" opacity="0.75"/>
-          <rect x="265" y="65" width="110" height="210" rx="8" fill="none" stroke="#ff2d87" stroke-width="5" opacity="0.75"/>
-          <rect x="415" y="90" width="110" height="185" rx="8" fill="none" stroke="#f5b800" stroke-width="5" opacity="0.75"/>
+          <rect x="85" y="80" width="125" height="205" rx="10" fill="none" stroke="#00d4ff" stroke-width="6" opacity="0.8"/>
+          <rect x="255" y="55" width="130" height="230" rx="10" fill="none" stroke="#ff2d87" stroke-width="6" opacity="0.82"/>
+          <rect x="430" y="85" width="125" height="200" rx="10" fill="none" stroke="#f5b800" stroke-width="6" opacity="0.8"/>
+        `;
+      } else if (artKey === 'boss') {
+        shapes = `
+          <polygon points="320,38 560,295 80,295" fill="none" stroke="#ff2d87" stroke-width="6" opacity="0.42"/>
+          <circle cx="320" cy="185" r="78" fill="#07080c" opacity="0.65" stroke="#f5b800" stroke-width="5"/>
+          <polygon points="320,122 356,185 320,248 284,185" fill="#f5b800" opacity="0.75"/>
         `;
       } else {
         shapes = `
-          <polygon points="0,360 320,120 640,360" fill="${p.accent}" opacity="0.2"/>
-          <rect x="145" y="105" width="350" height="14" rx="4" fill="${p.accent}" opacity="0.6"/>
+          <polygon points="0,360 320,115 640,360" fill="${p.accent}" opacity="0.22"/>
+          <rect x="140" y="100" width="360" height="16" rx="4" fill="${p.accent}" opacity="0.65"/>
         `;
       }
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.c1}"/><stop offset="100%" stop-color="${p.c2}"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/>${shapes}</svg>`;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
-    // ---------- ESTADO LOCAL (MISIONES, EVENTOS, PREMIOS) ----------
+    function applySectionPosters() {
+      document.getElementById('posterDailyImg').src = makePosterSvg('table');
+      document.getElementById('posterBossImg').src = makePosterSvg('boss');
+      document.getElementById('posterArcadeImg').src = makePosterSvg('arcade');
+      document.getElementById('posterGameHighwayImg').src = makePosterSvg('city');
+      document.getElementById('posterGameBreakerImg').src = makePosterSvg('arcade');
+      document.getElementById('posterGameSniperImg').src = makePosterSvg('boss');
+    }
+
+    // ---------- ESTADO LOCAL (MISIONES, EVENTOS, PREMIOS, BOSS) ----------
     const DEFAULT_MISSIONS = [
       { id: 'cama', title: 'Hacer la cama', category: 'Hogar · Diario', desc: 'Sábanas estiradas y almohadas listas.', points: 150, art: 'bed' },
       { id: 'mesa', title: 'Poner la mesa', category: 'Comedor · Express', desc: 'Platos, cubiertos, vasos y servilletas.', points: 120, art: 'table' },
@@ -550,7 +732,6 @@
       document.getElementById('eventBannerTitle').textContent = ev.title;
       document.getElementById('eventBannerDesc').textContent = ev.desc;
       document.getElementById('posterEventImg').src = makePosterSvg(ev.art);
-      document.getElementById('posterArcadeImg').src = makePosterSvg('arcade');
     }
 
     function setPresetEvent(preset) {
@@ -668,6 +849,40 @@
       }).join('');
     }
 
+    // ---------- JEFE FINAL SEMANAL ----------
+    const BOSS_GOAL = 1200;
+    function updateBossHud(pts) {
+      const claimed = localStorage.getItem('fp_boss_claimed') === '1';
+      const pct = Math.min(100, Math.round((pts / BOSS_GOAL) * 100));
+      const bar = document.getElementById('bossProgressBar');
+      const txt = document.getElementById('bossProgressText');
+      const lbl = document.getElementById('bossStatusLabel');
+      const btn = document.getElementById('bossClaimBtn');
+      if (bar) bar.style.width = pct + '%';
+      if (txt) txt.textContent = `${Math.min(pts, BOSS_GOAL).toLocaleString('es-ES')} / ${BOSS_GOAL.toLocaleString('es-ES')} PTS`;
+      if (claimed) {
+        if (lbl) lbl.textContent = 'BOTÍN COBRADO';
+        if (btn) { btn.textContent = 'COBRADO'; btn.disabled = true; btn.classList.replace('bg-gta-money', 'bg-zinc-600'); }
+      } else if (pts >= BOSS_GOAL) {
+        if (lbl) lbl.textContent = 'LISTO PARA COBRAR';
+        if (btn) { btn.disabled = false; btn.textContent = 'Cobrar Botín'; }
+      } else {
+        if (lbl) lbl.textContent = 'EN CURSO';
+        if (btn) { btn.disabled = false; btn.textContent = 'Cobrar Botín'; }
+      }
+    }
+
+    function claimBossLoot() {
+      const pts = getCurrentPts();
+      if (localStorage.getItem('fp_boss_claimed') === '1') return;
+      if (pts < BOSS_GOAL) {
+        alert(`Necesitas ${BOSS_GOAL.toLocaleString('es-ES')} PTS para derrotar al jefe final.`);
+        return;
+      }
+      localStorage.setItem('fp_boss_claimed', '1');
+      addLocalPts(800, 'Golpe Semanal: Jefe Final', true);
+    }
+
     // ---------- ANIMACIÓN + AUDIO SFX ----------
     let sfxEnabled = true;
     function toggleSound() {
@@ -678,9 +893,6 @@
       if (!sfxEnabled) return;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain); gain.connect(ctx.destination);
         const now = ctx.currentTime;
         if (type === 'win') {
           [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
@@ -694,6 +906,9 @@
             o.start(now + idx * 0.08); o.stop(now + idx * 0.08 + 0.26);
           });
         } else {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain); gain.connect(ctx.destination);
           osc.type = 'square';
           osc.frequency.setValueAtTime(type === 'hit' ? 760 : 320, now);
           gain.gain.setValueAtTime(0.03, now);
@@ -723,6 +938,7 @@
         document.getElementById('tab-' + t)?.classList.toggle('hidden', t !== tab);
         document.getElementById('nav-' + t)?.classList.toggle('active', t === tab);
       });
+      if (tab === 'manager') renderAvatarManager();
       if (window.setActiveTab) {
         try { setActiveTab(tab); } catch (_) {}
       }
@@ -739,6 +955,11 @@
     // ---------- PUNTOS LOCALES + SYNC CON APP.JS ----------
     function getLocalPts() {
       return parseInt(localStorage.getItem('fp_local_pts') || '0', 10);
+    }
+    function getCurrentPts() {
+      const rawDom = document.getElementById('userPointsArcadeTab')?.textContent || '';
+      const domPts = parseInt(rawDom.replace(/\D/g, ''), 10);
+      return Number.isFinite(domPts) && domPts > 0 ? domPts : getLocalPts();
     }
     function addLocalPts(amount, reason, celebrate = true) {
       const next = Math.max(0, getLocalPts() + amount);
@@ -761,16 +982,14 @@
       document.getElementById('customPtsInput').value = '';
     }
     function syncHud() {
-      const rawDom = document.getElementById('userPointsArcadeTab')?.textContent || '';
-      const domPts = parseInt(rawDom.replace(/\D/g, ''), 10);
-      const pts = Number.isFinite(domPts) && domPts > 0 ? domPts : getLocalPts();
-
+      const pts = getCurrentPts();
       document.getElementById('hudMoneyTop').textContent = `$${pts.toLocaleString('es-ES')} PTS`;
       document.getElementById('userPointsArcadeTab').textContent = `${pts.toLocaleString('es-ES')} PTS`;
       document.getElementById('userPointsRewardTab').textContent = `${pts.toLocaleString('es-ES')} PTS`;
 
       const stars = pts >= 3500 ? '★★★★★' : pts >= 1500 ? '★★★★☆' : pts >= 600 ? '★★★☆☆' : pts >= 150 ? '★★☆☆☆' : '★☆☆☆☆';
       document.getElementById('hudStars').innerHTML = `<span class="text-gta-gold text-sm tracking-widest">${stars}</span>`;
+      updateBossHud(pts);
     }
 
     function redeemReward(id, cost, title) {
@@ -781,7 +1000,6 @@
       const pts = getLocalPts();
       if (pts < cost) { alert(`Te faltan ${cost - pts} PTS para ${title}.`); return; }
       addLocalPts(-cost, `Canje: ${title}`, false);
-      playSfx('win');
       triggerMissionCompleteAnim('PREMIO CANJEADO', -cost);
     }
 
@@ -790,6 +1008,7 @@
       if (pin === (localStorage.getItem('fp_pin') || '1234')) {
         document.getElementById('pinLockScreen').classList.add('hidden');
         document.getElementById('pinUnlockedContent').classList.remove('hidden');
+        renderAvatarManager();
       } else alert('PIN incorrecto (por defecto 1234)');
     }
     function lockLocalManager() {
@@ -1072,9 +1291,12 @@
     }
 
     window.addEventListener('load', () => {
+      syncUserAvatar();
+      applySectionPosters();
       applyEventBanner();
       renderMissions();
       renderRewards();
+      renderAvatarManager();
       const k = localStorage.getItem('fp_gemini_key');
       if (k) document.getElementById('geminiKeyInput').value = k;
       syncHud();
