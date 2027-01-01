@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FAMILYPOINTS // VICE EDITION</title>
+  <link rel="manifest" href="manifest.json">
+  <meta id="themeColorMeta" name="theme-color" content="#07080c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FamilyPoints">
+  <link id="appFaviconLink" rel="icon" type="image/svg+xml" href="">
+  <link id="appAppleIconLink" rel="apple-touch-icon" href="">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            gta: ['"Bebas Neue"', 'sans-serif'],
+            hud: ['"Chakra Petch"', 'sans-serif']
+          },
+          colors: {
+            gta: {
+              bg: '#07080c',
+              card: '#11131b',
+              gold: '#f5b800',
+              money: '#22c55e',
+              pink: '#ff2d87',
+              cyan: '#00d4ff',
+              danger: '#ef4444'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Chakra Petch', sans-serif;
+      background:
+        linear-gradient(180deg, rgba(7, 8, 12, 0.86) 0%, rgba(7, 8, 12, 0.96) 100%),
+        radial-gradient(circle at 85% 0%, rgba(255, 45, 135, 0.24), transparent 42%),
+        radial-gradient(circle at 10% 10%, rgba(0, 212, 255, 0.16), transparent 38%),
+        var(--vice-bg-url, none),
+        #07080c;
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+
+    .poster-card {
+      position: relative;
+      overflow: hidden;
+      background: #141722;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.68);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .poster-card:active { transform: scale(0.98); }
+    .poster-card:hover {
+      border-color: rgba(0, 212, 255, 0.78);
+      box-shadow: 0 0 26px rgba(255, 45, 135, 0.24), 0 18px 40px rgba(0, 0, 0, 0.78);
+    }
+
+    /* Premios: fichas HUD estilo GTA VI / Vice */
+    #rewardsGrid.gta6-rewards-grid,
+    #rewardsGrid.gta-store-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.78rem !important;
+    }
+
+    #rewardsGrid .gta6-reward-card {
+      position: relative !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+      min-height: 15.2rem !important;
+      background: #0a0c14 !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.82) !important;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%) !important;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+    }
+    #rewardsGrid .gta6-reward-card::after {
+      content: '' !important;
+      position: absolute !important;
+      inset: 0 auto 0 0 !important;
+      width: 3px !important;
+      z-index: 4 !important;
+      background: var(--reward-accent, #ff2d87) !important;
+      box-shadow: 0 0 12px var(--reward-accent, #ff2d87) !important;
+    }
+    #rewardsGrid .gta6-reward-card:hover {
+      transform: translateY(-2px) !important;
+      border-color: rgba(0, 212, 255, 0.72) !important;
+      box-shadow: 0 0 24px rgba(255, 45, 135, 0.28), 0 18px 36px rgba(0, 0, 0, 0.88) !important;
+    }
+    #rewardsGrid .gta6-reward-card:active { transform: scale(0.97) !important; }
+
+    #rewardsGrid .gta6-reward-inner {
+      position: relative !important;
+      z-index: 2 !important;
+      flex: 1 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      padding: 0.65rem 0.65rem 0.65rem 0.8rem !important;
+    }
+
+    #rewardsGrid .gta6-reward-bg {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      opacity: 0.78 !important;
+      filter: saturate(1.18) contrast(1.06) !important;
+      z-index: 0 !important;
+    }
+
+    #rewardsGrid .gta6-reward-scrim {
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 1 !important;
+      background:
+        linear-gradient(180deg, rgba(7, 8, 12, 0.14) 0%, rgba(7, 8, 12, 0.34) 48%, rgba(7, 8, 12, 0.97) 100%) !important;
+    }
+
+    .gta6-top-strip { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; }
+    .gta6-vi-tag {
+      padding: 2px 6px;
+      background: rgba(7, 8, 12, 0.88);
+      border: 1px solid rgba(0, 212, 255, 0.45);
+      color: #00d4ff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+    .gta6-age-tag {
+      padding: 2px 6px;
+      background: rgba(7, 8, 12, 0.85);
+      border: 1px solid rgba(255, 45, 135, 0.65);
+      color: #ffd6e9;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    #rewardsGrid .gta6-claim-btn {
+      width: 100% !important;
+      padding: 0.48rem 0.6rem !important;
+      background: linear-gradient(90deg, #ff2d87 0%, #f5b800 100%) !important;
+      color: #07080c !important;
+      font-family: 'Bebas Neue', sans-serif !important;
+      font-size: 17px !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%) !important;
+      cursor: pointer !important;
+    }
+    #rewardsGrid .gta6-claim-btn.locked {
+      background: rgba(7, 8, 12, 0.84) !important;
+      color: #a1a1aa !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      font-family: 'Chakra Petch', sans-serif !important;
+      font-size: 10px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.06em !important;
+      clip-path: none !important;
+      border-radius: 4px !important;
+    }
+
+    .poster-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.86; transition: transform 0.35s ease; }
+    .poster-card:hover .poster-img { transform: scale(1.06); }
+    .poster-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(7,8,12,0.12) 0%, rgba(7,8,12,0.34) 48%, rgba(7,8,12,0.96) 100%); }
+    .hud-cut { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+    .text-shadow-gta { text-shadow: 0 2px 12px rgba(0,0,0,0.98), 2px 2px 0 rgba(0,0,0,0.95); }
+    .gta-nav-btn.active { color: #f5b800; }
+    .gta-nav-btn.active::after { content: ''; position: absolute; top: 0; left: 22%; right: 22%; height: 3px; background: #f5b800; box-shadow: 0 0 10px #f5b800; }
+    .scanline { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.025), rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px); }
+
+    @keyframes missionBannerIn {
+      0% { transform: translateY(-28px) scale(0.92); opacity: 0; }
+      18% { transform: translateY(0) scale(1.02); opacity: 1; }
+      82% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-18px) scale(0.96); opacity: 0; }
+    }
+    .mission-banner-anim { animation: missionBannerIn 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  </style>
+</head>
+<body class="min-h-screen pb-24 antialiased">
+
+  <div id="missionCompleteOverlay" class="fixed inset-x-0 top-20 z-[70] pointer-events-none hidden flex justify-center px-4">
+    <div id="missionCompleteCard" class="hud-cut bg-[#07080c]/95 border-2 border-gta-gold px-6 py-4 text-center shadow-[0_0_40px_rgba(245,184,0,0.45)] max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.32em] text-gta-gold font-bold">RESPECT +</p>
+      <h2 id="missionCompleteTitle" class="font-gta text-4xl tracking-wider text-gta-money leading-none mt-0.5 uppercase">MISIÓN CUMPLIDA</h2>
+      <p id="missionCompleteSub" class="font-gta text-2xl text-white tracking-wide mt-1">+$150 PTS</p>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-[#07080c]/92 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="headerBrandIcon" class="w-9 h-9 rounded-lg border border-gta-gold/60 overflow-hidden shrink-0 shadow-[0_0_14px_rgba(245,184,0,0.25)]"></div>
+        <div class="min-w-0">
+          <h1 class="font-gta text-2xl tracking-wider leading-none text-white">FAMILY<span class="text-gta-gold">POINTS</span></h1>
+          <p id="familyHeaderTitle" class="text-[9px] uppercase tracking-[0.22em] text-zinc-400 truncate">VICE VI</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="soundToggleBtn" onclick="toggleSound()" class="w-8 h-8 rounded bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200" title="Audio">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>
+        </button>
+        <div class="flex items-center gap-1.5 bg-white/5 px-2 py-1 rounded border border-white/10">
+          <div id="currentAvatar" class="w-7 h-7 rounded border border-gta-gold/50 bg-gta-gold/15 flex items-center justify-center overflow-hidden shrink-0"></div>
+          <select id="userSelect" onchange="if(window.handleUserSelectChange) handleUserSelectChange(this); syncUserAvatar(); syncHud(); syncArcadeBadges(); renderRewards();" class="bg-transparent text-xs font-bold uppercase outline-none cursor-pointer max-w-[96px] text-white">
+            <option value="papa">P1 · PAPÁ</option>
+            <option value="mama">P2 · MAMÁ</option>
+            <option value="joan">P3 · JOAN</option>
+            <option value="martina">P4 · MARTINA</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-md mx-auto px-4 py-1.5 border-t border-white/5 flex items-center justify-between">
+      <div class="flex items-center gap-1" id="hudStars" aria-label="Nivel">
+        <span class="text-gta-gold text-sm tracking-widest">★☆☆☆☆</span>
+      </div>
+      <div class="font-gta text-xl tracking-wide leading-none text-gta-money" id="hudMoneyTop">$0 PTS</div>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 pt-4 space-y-5">
+
+    <!-- 1. INICIO -->
+    <section id="tab-home" class="space-y-4">
+      <div class="poster-card rounded-xl h-48 flex flex-col justify-end p-4 border-gta-pink/50">
+        <img id="posterBossImg" alt="Jefe final" class="poster-img">
+        <div class="poster-overlay"></div>
+        <div class="relative z-10 space-y-2">
+          <div class="flex items-end justify-between gap-2">
+            <div>
+              <span class="inline-block px-1.5 py-0.5 bg-gta-pink text-white text-[9px] font-bold uppercase tracking-widest mb-1">JEFE FINAL CO-OP</span>
+              <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">El Dragón del Desorden</h3>
+              <p class="text-[11px] text-zinc-200">Meta familiar: 1.200 PTS para derrotarlo juntos.</p>
+            </div>
+            <div class="text-right shrink-0">
+              <span id="bossHpBadge" class="block font-gta text-xl leading-none text-gta-gold text-shadow-gta">HP 1.200</span>
+              <button id="bossClaimBtn" onclick="claimBossLoot()" class="mt-1 px-2.5 py-1 bg-gta-money text-black text-[10px] font-bold uppercase tracking-wider rounded-sm">Cobrar Botín</button>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-black/75 rounded-full overflow-hidden border border-white/15">
+            <div id="bossProgressBar" class="h-full bg-gradient-to-r from-gta-pink via-gta-gold to-gta-money transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-between text-[10px] font-mono text-zinc-200">
+            <span id="bossProgressText">0 / 1.200 PTS</span>
+            <span id="bossStatusLabel">EN CURSO</span>
+          </div>
+        </div>
+      </div>
+
+      <div onclick="switchTab('arcade')" class="poster-card rounded-xl h-36 p-4 flex items-end justify-between cursor-pointer">
+        <img id="posterArcadeBannerImg" alt="Zona de minijuegos" class="poster-img">
+        <div class="poster-overlay"></div>
+        <div class="relative z-10">
+          <span class="inline-block px-1.5 py-0.5 bg-gta-cyan text-black text-[9px] font-bold uppercase tracking-widest mb-1">VICE ARCADE CLUB</span>
+          <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Zona de Minijuegos</h3>
+          <p class="text-[11px] text-zinc-200">5 minijuegos: 1 cobro de puntos al día y coste por partida.</p>
+        </div>
+        <span class="relative z-10 hud-cut px-3.5 py-2 bg-gta-gold text-black font-gta text-lg tracking-wider uppercase leading-none shrink-0">JUGAR</span>
+      </div>
+
+      <div class="poster-card rounded-xl h-40 flex flex-col justify-end p-4">
+        <img id="posterDailyImg" alt="Misión diaria" class="poster-img">
+        <div class="poster-overlay"></div>
+        <div class="relative z-10 flex items-end justify-between gap-2">
+          <div class="min-w-0">
+            <span class="inline-block px-1.5 py-0.5 bg-white text-black text-[9px] font-bold uppercase tracking-widest mb-1">MISIÓN DIARIA</span>
+            <h3 id="dailyMissionTitle" class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase truncate">Haz al menos 2 tareas hoy</h3>
+            <p class="text-[11px] text-zinc-200 truncate">Sube foto con IA para reclamar el bonus diario.</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span id="dailyMissionPts" class="block font-gta text-2xl leading-none text-gta-money text-shadow-gta">+$350</span>
+            <button onclick="openAiScanner(document.getElementById('dailyMissionTitle').textContent, 350)" class="mt-1 px-2.5 py-1 bg-gta-gold text-black text-[10px] font-bold uppercase tracking-wider rounded-sm">Foto + IA</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="eventHeroCard" class="poster-card rounded-xl h-56 flex flex-col justify-end p-4">
+        <img id="posterEventImg" alt="" class="poster-img">
+        <div class="poster-overlay"></div>
+        <div class="relative z-10 flex items-end justify-between gap-2">
+          <div>
+            <span id="eventModeBadge" class="inline-block px-2 py-0.5 bg-gta-gold text-black text-[10px] font-bold uppercase tracking-widest mb-1.5">EVENTO ACTIVO · 2X</span>
+            <h2 id="eventBannerTitle" class="font-gta text-4xl leading-none tracking-wide text-white text-shadow-gta uppercase">Hora Feliz 2X</h2>
+            <p id="eventBannerDesc" class="text-xs text-zinc-200 mt-0.5">Todas las misiones verificadas pagan el doble hoy.</p>
+          </div>
+          <button onclick="openAiScanner('Misión libre', 100)" class="hud-cut shrink-0 px-3.5 py-2 bg-gta-money text-black font-gta text-lg tracking-wider uppercase leading-none">ESCANEAR IA</button>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-gta text-2xl tracking-wider uppercase text-white">Misiones Activas</h3>
+          <button onclick="toggleTaskFilter();" id="taskFilterBtn" class="text-[10px] uppercase tracking-widest px-2.5 py-1 border border-gta-gold/40 text-gta-gold rounded">Ver Clásicas</button>
+        </div>
+        <div id="posterMissionsGrid" class="grid grid-cols-1 gap-3"></div>
+        <div id="tasksGrid" class="hidden grid-cols-2 gap-2.5 pt-2"></div>
+      </div>
+
+      <div class="bg-gta-card/90 border border-white/10 rounded-xl p-4 space-y-2.5 backdrop-blur-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="font-gta text-xl tracking-wider uppercase text-gta-gold">Players · Ranking</h3>
+          <span id="activityCount" class="text-[10px] font-mono text-zinc-400">SQUAD</span>
+        </div>
+        <div id="leaderboardList" class="grid grid-cols-2 gap-2 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- 2. ARCADE -->
+    <section id="tab-arcade" class="space-y-4 hidden">
+      <div class="poster-card rounded-xl h-48 flex flex-col justify-end p-4">
+        <img id="posterArcadeImg" alt="Arcade" class="poster-img">
+        <div class="poster-overlay"></div>
+        <div class="relative z-10 flex items-end justify-between">
+          <div>
+            <p class="text-[9px] uppercase tracking-[0.22em] text-gta-cyan font-bold">Vice Arcade Club · 1 Cobro / Día</p>
+            <h2 class="font-gta text-4xl leading-none text-white text-shadow-gta uppercase">Minijuegos</h2>
+          </div>
+          <span id="userPointsArcadeTab" class="font-gta text-2xl text-gta-gold text-shadow-gta">0 PTS</span>
+        </div>
+      </div>
+
+      <div id="arcadeResultBanner" class="hidden p-2.5 rounded border border-gta-money/50 bg-gta-money/15 text-center text-xs font-bold uppercase text-gta-money"></div>
+
+      <div class="grid grid-cols-1 gap-3">
+        <button onclick="openCanvasGame('highway')" class="poster-card rounded-xl h-36 p-4 flex items-end justify-between text-left">
+          <img id="posterGameHighwayImg" alt="" class="poster-img">
+          <div class="poster-overlay"></div>
+          <div class="relative z-10">
+            <span class="text-[9px] uppercase tracking-widest text-gta-gold font-bold">Coste: 25 PTS · 3 Carriles</span>
+            <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Highway Run</h3>
+            <p class="text-[11px] text-zinc-200 mt-0.5">Esquiva el tráfico y cobra solo en tu 1.ª partida.</p>
+          </div>
+          <div class="relative z-10 text-right shrink-0">
+            <span id="arcadeBadge-highway" class="block font-gta text-xl text-gta-money text-shadow-gta">1.ª: +$80</span>
+            <span class="text-[10px] uppercase text-amber-300 font-bold">Jugar (-25)</span>
+          </div>
+        </button>
+
+        <button onclick="openCanvasGame('breaker')" class="poster-card rounded-xl h-36 p-4 flex items-end justify-between text-left">
+          <img id="posterGameBreakerImg" alt="" class="poster-img">
+          <div class="poster-overlay"></div>
+          <div class="relative z-10">
+            <span class="text-[9px] uppercase tracking-widest text-gta-cyan font-bold">Coste: 25 PTS · Arcade</span>
+            <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Neon Breaker</h3>
+            <p class="text-[11px] text-zinc-200 mt-0.5">Rompe bloques de neón sin dejar caer la bola.</p>
+          </div>
+          <div class="relative z-10 text-right shrink-0">
+            <span id="arcadeBadge-breaker" class="block font-gta text-xl text-gta-money text-shadow-gta">1.ª: +$75</span>
+            <span class="text-[10px] uppercase text-amber-300 font-bold">Jugar (-25)</span>
+          </div>
+        </button>
+
+        <button onclick="openCanvasGame('sniper')" class="poster-card rounded-xl h-36 p-4 flex items-end justify-between text-left">
+          <img id="posterGameSniperImg" alt="" class="poster-img">
+          <div class="poster-overlay"></div>
+          <div class="relative z-10">
+            <span class="text-[9px] uppercase tracking-widest text-gta-pink font-bold">Coste: 20 PTS · 15 Seg</span>
+            <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Sniper Range</h3>
+            <p class="text-[11px] text-zinc-200 mt-0.5">Acierta dianas móviles antes de que acabe el reloj.</p>
+          </div>
+          <div class="relative z-10 text-right shrink-0">
+            <span id="arcadeBadge-sniper" class="block font-gta text-xl text-gta-money text-shadow-gta">1.ª: +$70</span>
+            <span class="text-[10px] uppercase text-amber-300 font-bold">Jugar (-20)</span>
+          </div>
+        </button>
+
+        <button onclick="openCanvasGame('drift')" class="poster-card rounded-xl h-36 p-4 flex items-end justify-between text-left">
+          <img id="posterGameDriftImg" alt="" class="poster-img">
+          <div class="poster-overlay"></div>
+          <div class="relative z-10">
+            <span class="text-[9px] uppercase tracking-widest text-gta-gold font-bold">Coste: 25 PTS · 15 Seg</span>
+            <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Vice Drift</h3>
+            <p class="text-[11px] text-zinc-200 mt-0.5">Mantén el coche en la zona de neón para subir el combo.</p>
+          </div>
+          <div class="relative z-10 text-right shrink-0">
+            <span id="arcadeBadge-drift" class="block font-gta text-xl text-gta-money text-shadow-gta">1.ª: +$85</span>
+            <span class="text-[10px] uppercase text-amber-300 font-bold">Jugar (-25)</span>
+          </div>
+        </button>
+
+        <button onclick="openCanvasGame('cashdrop')" class="poster-card rounded-xl h-36 p-4 flex items-end justify-between text-left">
+          <img id="posterGameCashImg" alt="" class="poster-img">
+          <div class="poster-overlay"></div>
+          <div class="relative z-10">
+            <span class="text-[9px] uppercase tracking-widest text-gta-money font-bold">Coste: 30 PTS · 15 Seg</span>
+            <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Cash Drop</h3>
+            <p class="text-[11px] text-zinc-200 mt-0.5">Atrapa fajos verdes y esquiva bombas de neón.</p>
+          </div>
+          <div class="relative z-10 text-right shrink-0">
+            <span id="arcadeBadge-cashdrop" class="block font-gta text-xl text-gta-money text-shadow-gta">1.ª: +$90</span>
+            <span class="text-[10px] uppercase text-amber-300 font-bold">Jugar (-30)</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. TIENDA -->
+    <section id="tab-rewards" class="space-y-4 hidden">
+      <div class="poster-card rounded-xl h-32 p-4 flex items-end justify-between">
+        <img id="posterRewardsBannerImg" alt="Tienda VIP" class="poster-img">
+        <div class="poster-overlay"></div>
+        <div class="relative z-10">
+          <p class="text-[9px] uppercase tracking-[0.22em] text-gta-pink font-bold">Vice VI · Family Drop</p>
+          <h2 class="font-gta text-4xl tracking-wider uppercase text-white text-shadow-gta leading-none">Premios</h2>
+        </div>
+        <span id="userPointsRewardTab" class="relative z-10 font-gta text-2xl text-gta-gold text-shadow-gta">0 PTS</span>
+      </div>
+
+      <div id="rewardsGrid" class="gta6-rewards-grid gta-store-grid"></div>
+    </section>
+
+    <!-- 4. GESTOR -->
+    <section id="tab-manager" class="space-y-4 hidden">
+      <div id="pinLockScreen" class="bg-gta-card border border-white/10 rounded-xl p-6 text-center space-y-3">
+        <p class="text-[10px] uppercase tracking-[0.22em] text-gta-gold font-bold">Acceso Restringido</p>
+        <h3 class="font-gta text-3xl uppercase text-white">PIN de Padres</h3>
+        <input id="pinInput" type="password" maxlength="4" placeholder="••••" class="w-36 mx-auto block bg-black/60 border border-white/15 text-center font-mono text-2xl tracking-widest py-2 rounded">
+        <button onclick="if(window.unlockManager) unlockManager(); else unlockLocalManager();" class="w-full py-2.5 bg-gta-gold text-black font-bold text-xs uppercase rounded">Desbloquear</button>
+      </div>
+
+      <div id="pinUnlockedContent" class="space-y-4 hidden">
+        <div class="flex items-center justify-between">
+          <h2 class="font-gta text-3xl uppercase text-white">Control de Padres</h2>
+          <button onclick="if(window.lockManager) lockManager(); else lockLocalManager();" class="px-3 py-1 bg-white/10 rounded text-xs uppercase">Bloquear</button>
+        </div>
+
+        <div class="bg-gta-card border border-gta-gold/35 rounded-xl p-4 space-y-2">
+          <h3 class="font-gta text-xl uppercase text-gta-gold">Arcade · Límites de Hoy</h3>
+          <button onclick="resetArcadeDailyClaimsForCurrentPlayer()" class="w-full py-2 bg-white/10 hover:bg-white/15 border border-white/15 rounded text-xs font-bold uppercase">
+            Reactivar 1.ª partida con puntos (jugador actual)
+          </button>
+        </div>
+
+        <div class="bg-gta-card border border-gta-cyan/35 rounded-xl p-4 space-y-2.5">
+          <h3 class="font-gta text-xl uppercase text-gta-cyan">Players GTA (P1–P4)</h3>
+          <div id="userAvatarManagerList" class="space-y-2"></div>
+          <div class="pt-2 border-t border-white/10 space-y-1.5">
+            <label class="block text-[10px] uppercase tracking-wider text-zinc-400">Retrato personalizado (URL, ./*.jpeg o data:image)</label>
+            <div class="flex gap-2">
+              <input id="customAvatarUrl" type="text" placeholder="./08F2921C-FAC1-4703-906B-C1E2F51ED98B.jpeg" class="flex-1 bg-black/50 border border-white/15 px-2.5 py-1.5 rounded text-xs">
+              <button onclick="applyCustomAvatarToCurrentUser()" class="px-3 py-1.5 bg-gta-cyan text-black font-bold text-xs uppercase rounded">Asignar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gta-card border border-gta-gold/35 rounded-xl p-4 space-y-2.5">
+          <h3 class="font-gta text-xl uppercase text-gta-gold">Ajustar Puntos del Jugador</h3>
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="adjustPoints(-200, 'Penalización padres')" class="py-2 bg-red-500/20 border border-red-500/40 text-red-200 font-bold text-xs rounded">-200</button>
+            <button onclick="adjustPoints(-50, 'Ajuste padres')" class="py-2 bg-red-500/20 border border-red-500/40 text-red-200 font-bold text-xs rounded">-50</button>
+            <button onclick="adjustPoints(50, 'Bonus padres')" class="py-2 bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 font-bold text-xs rounded">+50</button>
+            <button onclick="adjustPoints(200, 'Bonus padres')" class="py-2 bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 font-bold text-xs rounded">+200</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="customPtsInput" type="number" placeholder="Cantidad (+/-)" class="flex-1 bg-black/50 border border-white/15 px-3 py-2 rounded text-xs">
+            <button onclick="applyCustomPoints()" class="px-4 py-2 bg-gta-gold text-black font-bold text-xs uppercase rounded">Aplicar</button>
+          </div>
+        </div>
+
+        <div class="bg-gta-card border border-gta-pink/35 rounded-xl p-4 space-y-2.5">
+          <h3 class="font-gta text-xl uppercase text-gta-pink">Eventos Temporales (Póster)</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="setPresetEvent('x2')" class="py-2 bg-white/10 hover:bg-white/15 rounded text-xs font-bold uppercase">Hora Feliz 2X</button>
+            <button onclick="setPresetEvent('navidad')" class="py-2 bg-white/10 hover:bg-white/15 rounded text-xs font-bold uppercase">Navidad 2X</button>
+            <button onclick="setPresetEvent('halloween')" class="py-2 bg-white/10 hover:bg-white/15 rounded text-xs font-bold uppercase">Halloween 2X</button>
+            <button onclick="setPresetEvent('pascua')" class="py-2 bg-white/10 hover:bg-white/15 rounded text-xs font-bold uppercase">Pascua 1.5X</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="customEventTitle" type="text" placeholder="Título evento" class="bg-black/50 border border-white/15 px-2.5 py-2 rounded text-xs">
+            <select id="customEventArt" class="bg-black/50 border border-white/15 px-2.5 py-2 rounded text-xs">
+              <option value="city">Arte: Vice City</option>
+              <option value="xmas">Arte: Navidad</option>
+              <option value="halloween">Arte: Halloween</option>
+              <option value="easter">Arte: Pascua</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <input id="customEventMult" type="number" min="1" max="5" step="0.5" value="2" class="w-24 bg-black/50 border border-white/15 px-2.5 py-2 rounded text-xs" placeholder="Mult">
+            <button onclick="saveCustomEvent()" class="flex-1 py-2 bg-gta-pink text-white font-bold text-xs uppercase rounded">Activar Evento</button>
+          </div>
+        </div>
+
+        <div class="bg-gta-card border border-gta-money/35 rounded-xl p-4 space-y-2.5">
+          <h3 class="font-gta text-xl uppercase text-gta-money">Añadir Premio VIP</h3>
+          <input id="newRewardTitle" type="text" placeholder="Ej: Torneo de tenis en familia" class="w-full bg-black/50 border border-white/15 px-3 py-2 rounded text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="newRewardCost" type="number" value="650" class="bg-black/50 border border-white/15 px-3 py-2 rounded text-xs" placeholder="Coste PTS">
+            <select id="newRewardArt" class="bg-black/50 border border-white/15 px-2.5 py-2 rounded text-xs">
+              <option value="city">Caratula: Vice City</option>
+              <option value="vip">Caratula: Cabañas VIP</option>
+              <option value="arcade">Caratula: Arcade Neón</option>
+              <option value="study">Caratula: Sala Retro</option>
+              <option value="boss">Caratula: Dragón</option>
+              <option value="table">Caratula: Comedor</option>
+              <option value="bed">Caratula: Dormitorio</option>
+              <option value="cash">Caratula: Drift Noche</option>
+            </select>
+          </div>
+          <button onclick="addCustomReward()" class="w-full py-2 bg-gta-money text-black font-bold text-xs uppercase rounded">Añadir Premio</button>
+          <div class="pt-2 border-t border-white/10 space-y-2">
+            <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Imagen de Fondo / Arte de Premios</p>
+            <div id="rewardArtManagerList" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <div class="bg-gta-card border border-gta-gold/35 rounded-xl p-4 space-y-2.5">
+          <h3 class="font-gta text-xl uppercase text-gta-gold">Crear Nueva Misión</h3>
+          <input id="newMissionTitle" type="text" placeholder="Ej: Lavar los platos" class="w-full bg-black/50 border border-white/15 px-3 py-2 rounded text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="newMissionPts" type="number" value="180" class="bg-black/50 border border-white/15 px-3 py-2 rounded text-xs" placeholder="Puntos">
+            <select id="newMissionArt" class="bg-black/50 border border-white/15 px-2.5 py-2 rounded text-xs">
+              <option value="bed">Arte: Dormitorio</option>
+              <option value="table">Arte: Comedor</option>
+              <option value="room">Arte: Sala Retro</option>
+              <option value="study">Arte: Drift Noche</option>
+              <option value="city">Arte: Vice City</option>
+              <option value="arcade">Arte: Arcade Neón</option>
+              <option value="boss">Arte: Dragón</option>
+            </select>
+          </div>
+          <button onclick="addCustomMission()" class="w-full py-2 bg-gta-gold text-black font-bold text-xs uppercase rounded">Añadir Misión</button>
+          <div class="pt-2 border-t border-white/10 space-y-2">
+            <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Cambiar Arte de Misiones</p>
+            <div id="missionArtManagerList" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <div class="bg-gta-card border border-gta-cyan/35 rounded-xl p-4 space-y-2.5">
+          <h3 class="font-gta text-xl uppercase text-gta-cyan">IA Verificadora de Fotos (Gemini)</h3>
+          <input id="geminiKeyInput" type="password" placeholder="AIza..." class="w-full bg-black/50 border border-white/15 px-3 py-2 rounded text-xs">
+          <button onclick="saveGeminiKey()" class="w-full py-2 bg-gta-cyan text-black font-bold text-xs uppercase rounded">Guardar Clave IA</button>
+        </div>
+
+        <div class="bg-gta-card border border-white/10 rounded-xl p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase text-gta-gold">Historial de Verificaciones & Ajustes</h3>
+          <div id="aiHistoryList" class="space-y-2 text-xs text-zinc-400">Sin registros todavía.</div>
+        </div>
+
+        <div class="bg-gta-card border border-white/10 rounded-xl p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase text-white">Canjes & Control</h3>
+          <div id="redemptionsList" class="space-y-2 max-h-40 overflow-y-auto text-xs text-zinc-400"></div>
+          <div id="manualPointsControl" class="space-y-2 pt-2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="aiScannerModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-gta-card border border-gta-gold/50 rounded-xl max-w-sm w-full p-4 space-y-3 scanline">
+      <div class="flex items-start justify-between border-b border-white/10 pb-2">
+        <div>
+          <p class="text-[9px] uppercase tracking-[0.2em] text-gta-gold font-bold">Inspección IA</p>
+          <h3 id="aiMissionTitle" class="font-gta text-2xl uppercase text-white leading-none">Misión</h3>
+          <p id="aiMissionPoints" class="text-xs font-bold text-gta-money mt-0.5">+$0 PTS</p>
+        </div>
+        <button onclick="closeAiScanner()" class="px-2.5 py-1 bg-white/10 rounded text-xs font-bold">CERRAR</button>
+      </div>
+
+      <label class="block w-full h-44 bg-black/60 border border-dashed border-white/25 rounded-lg overflow-hidden cursor-pointer relative flex items-center justify-center">
+        <input id="aiPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="previewAiPhoto(event)">
+        <img id="aiPhotoPreview" class="hidden w-full h-full object-cover" alt="Vista previa">
+        <div id="aiPhotoPlaceholder" class="text-center p-4 space-y-1">
+          <svg class="w-8 h-8 mx-auto text-gta-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <p class="text-xs font-bold uppercase text-white">Subir o hacer foto</p>
+          <p class="text-[10px] text-zinc-400">La IA comprobará si la misión está bien hecha</p>
+        </div>
+      </label>
+
+      <div id="aiVerdictBox" class="hidden p-3 rounded border text-xs space-y-1.5"></div>
+      <button id="aiAnalyzeBtn" onclick="analyzeMissionWithAI()" class="w-full py-2.5 bg-gta-gold text-black font-bold text-xs uppercase rounded hud-cut">Analizar con IA</button>
+    </div>
+  </div>
+
+  <div id="canvasGameModal" class="fixed inset-0 z-50 hidden bg-black/95 flex items-center justify-center p-4">
+    <div class="bg-gta-card border border-gta-cyan/40 rounded-xl max-w-sm w-full p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="canvasGameTitle" class="font-gta text-2xl uppercase text-white leading-none">Juego</h3>
+          <p id="canvasGameMeta" class="text-[11px] font-bold text-gta-money">Score: 0</p>
+        </div>
+        <button onclick="closeCanvasGame()" class="px-2.5 py-1 bg-white/10 rounded text-xs font-bold uppercase">Salir</button>
+      </div>
+      <canvas id="gameCanvas" width="320" height="360" class="w-full bg-[#050609] border border-white/15 rounded-lg touch-none"></canvas>
+      <div id="canvasControls" class="grid grid-cols-2 gap-2"></div>
+      <p id="canvasGameStatus" class="text-center text-xs font-bold text-gta-gold min-h-[16px]"></p>
+    </div>
+  </div>
+
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#07080c]/95 backdrop-blur-md border-t border-white/10">
+    <div class="max-w-md mx-auto grid grid-cols-4">
+      <button onclick="switchTab('home')" id="nav-home" class="gta-nav-btn active relative py-2.5 flex flex-col items-center gap-0.5 text-zinc-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3V10.5z"/></svg>
+        <span class="text-[9px] uppercase font-bold tracking-wider">Inicio</span>
+      </button>
+      <button onclick="switchTab('arcade')" id="nav-arcade" class="gta-nav-btn relative py-2.5 flex flex-col items-center gap-0.5 text-zinc-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+        <span class="text-[9px] uppercase font-bold tracking-wider">Arcade</span>
+      </button>
+      <button onclick="switchTab('rewards')" id="nav-rewards" class="gta-nav-btn relative py-2.5 flex flex-col items-center gap-0.5 text-zinc-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8M4 7h16v5H4zM12 22V7"/></svg>
+        <span class="text-[9px] uppercase font-bold tracking-wider">Tienda</span>
+      </button>
+      <button onclick="switchTab('manager')" id="nav-manager" class="gta-nav-btn relative py-2.5 flex flex-col items-center gap-0.5 text-zinc-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.09a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.09a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span class="text-[9px] uppercase font-bold tracking-wider">Gestor</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const EMOJI_STRIP_RE = (() => {
+      try { return new RegExp('[\\p{Emoji_Presentation}\\p{Extended_Pictographic}]', 'gu'); }
+      catch (_) { return /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu; }
+    })();
+    function stripEmojis(str) { return String(str || '').replace(EMOJI_STRIP_RE, '').replace(/\s{2,}/g, ' ').trim(); }
+    function hasEmojiText(str) { return EMOJI_STRIP_RE.test(String(str || '')); }
+
+    // Archivos en la misma raíz que index.html
+    const GTA6_ASSETS = {
+      viceCity:     './08F2921C-FAC1-4703-906B-C1E2F51ED98B.jpeg',
+      bossDragon:   './08F2921C-FAC1-4703-906B-C1E2F51ED98B.jpeg',
+      bedRoom:      './8A9A4BE9-B5B1-4F5A-8A71-5597362DD548.jpeg',
+      diningRoom:   './E2CE7EBB-B477-4D68-BF56-088D663852F1.jpeg',
+      arcadeRetro:  './448CA9C7-1E96-42E7-9D25-4A839CFA3ADA.jpeg',
+      nightDrift:   './8C38859C-6764-4789-9288-1AD02643021F.jpeg',
+      vipCabanas:   './CEA86C58-8BFC-4D49-9613-10A14F7A120D.jpeg',
+      arcadeLounge: './0D8EDE12-7704-4FB8-8669-01AD8A73F4F6.jpeg'
+    };
+
+    const FALLBACK_BG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#24083a"/><stop offset="55%" stop-color="#ff2d87"/><stop offset="100%" stop-color="#07080c"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/></svg>`
+    );
+
+    function setImgSafe(imgEl, src) {
+      if (!imgEl) return;
+      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = FALLBACK_BG; };
+      imgEl.src = src || FALLBACK_BG;
+    }
+
+    function applyGlobalViceBackdrop() {
+      document.documentElement.style.setProperty('--vice-bg-url', `url("${GTA6_ASSETS.bossDragon}")`);
+    }
+
+    function applyAppIcons() {
+      const src = GTA6_ASSETS.bossDragon;
+      const fav = document.getElementById('appFaviconLink');
+      const apple = document.getElementById('appAppleIconLink');
+      const hdr = document.getElementById('headerBrandIcon');
+      if (fav) fav.href = src;
+      if (apple) apple.href = src;
+      if (hdr) hdr.innerHTML = `<img src="${src}" alt="FamilyPoints" onerror="this.src='${FALLBACK_BG}'" class="w-full h-full object-cover">`;
+    }
+
+    const PLAYERS_META = {
+      papa:    { slot: 'P1', name: 'PAPÁ',    bg: '#f5b800', fg: '#07080c', visor: '#00d4ff', hair: '#18181b' },
+      mama:    { slot: 'P2', name: 'MAMÁ',    bg: '#ff2d87', fg: '#07080c', visor: '#ffe169', hair: '#3b0764' },
+      joan:    { slot: 'P3', name: 'JOAN',    bg: '#00d4ff', fg: '#07080c', visor: '#ff2d87', hair: '#090b12' },
+      martina: { slot: 'P4', name: 'MARTINA', bg: '#a855f7', fg: '#ffffff', visor: '#22c55e', hair: '#451a03' }
+    };
+
+    function makePlayerPortraitSvg(playerId, styleKey) {
+      const base = PLAYERS_META[playerId] || PLAYERS_META.papa;
+      const palette = {
+        papa_gta:    { bg: '#f5b800', visor: '#00d4ff', hair: '#18181b' },
+        mama_gta:    { bg: '#ff2d87', visor: '#ffe169', hair: '#3b0764' },
+        joan_gta:    { bg: '#00d4ff', visor: '#ff2d87', hair: '#090b12' },
+        martina_gta: { bg: '#a855f7', visor: '#22c55e', hair: '#451a03' },
+        ace_gta:     { bg: '#22c55e', visor: '#f5b800', hair: '#11131b' }
+      }[styleKey] || base;
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${palette.bg}"/><stop offset="100%" stop-color="#0b0e18"/></linearGradient></defs>
+        <rect width="120" height="120" fill="url(#bg)"/>
+        <polygon points="0,120 22,74 98,74 120,120" fill="#090b12"/>
+        <circle cx="60" cy="51" r="24" fill="#f3c6a5" stroke="#090b12" stroke-width="4"/>
+        <path d="M35 47 Q60 15 85 47 Z" fill="${palette.hair}"/>
+        <rect x="39" y="44" width="42" height="12" rx="3" fill="${palette.visor}" stroke="#090b12" stroke-width="3"/>
+        <rect x="8" y="8" width="38" height="22" rx="4" fill="#07080c" stroke="#f5b800" stroke-width="2"/>
+        <text x="27" y="24" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="16" fill="#f5b800">${base.slot}</text>
+        <text x="60" y="111" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="18" fill="#ffffff" letter-spacing="2">${base.name}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function normalizePlayerKey(raw) {
+      const v = String(raw || '').toLowerCase();
+      if (v.includes('mama') || v.includes('2')) return 'mama';
+      if (v.includes('joan') || v.includes('3')) return 'joan';
+      if (v.includes('martina') || v.includes('4')) return 'martina';
+      return 'papa';
+    }
+
+    function loadUserAvatars() {
+      try {
+        const raw = localStorage.getItem('fp_user_avatars_v2');
+        return raw ? JSON.parse(raw) : { papa: 'papa_gta', mama: 'mama_gta', joan: 'joan_gta', martina: 'martina_gta' };
+      } catch (_) { return { papa: 'papa_gta', mama: 'mama_gta', joan: 'joan_gta', martina: 'martina_gta' }; }
+    }
+    function saveUserAvatars(map) { localStorage.setItem('fp_user_avatars_v2', JSON.stringify(map)); }
+    function getPlayerAvatarSrc(playerId, val) {
+      if (val && (val.startsWith('http://') || val.startsWith('https://') || val.startsWith('data:image/') || val.startsWith('./') || val.startsWith('/'))) return val;
+      return makePlayerPortraitSvg(playerId, val || (playerId + '_gta'));
+    }
+
+    let isSanitizingSelect = false;
+    function sanitizePlayerSelect() {
+      const sel = document.getElementById('userSelect');
+      if (!sel || isSanitizingSelect) return;
+      isSanitizingSelect = true;
+      Array.from(sel.options).forEach(opt => {
+        const p = normalizePlayerKey(opt.value || opt.textContent);
+        const meta = PLAYERS_META[p];
+        const nextLabel = `${meta.slot} · ${meta.name}`;
+        if (opt.textContent !== nextLabel) opt.textContent = nextLabel;
+      });
+      isSanitizingSelect = false;
+    }
+
+    function syncUserAvatar() {
+      sanitizePlayerSelect();
+      const sel = document.getElementById('userSelect');
+      const pKey = normalizePlayerKey(sel?.value || 'papa');
+      const meta = PLAYERS_META[pKey];
+      const map = loadUserAvatars();
+      const box = document.getElementById('currentAvatar');
+      if (box) {
+        box.style.borderColor = meta.bg;
+        box.innerHTML = `<img src="${getPlayerAvatarSrc(pKey, map[pKey])}" alt="${meta.name}" onerror="this.src='${makePlayerPortraitSvg(pKey, pKey + '_gta')}'" class="w-full h-full object-cover">`;
+      }
+    }
+
+    function renderAvatarManager() {
+      const container = document.getElementById('userAvatarManagerList');
+      if (!container) return;
+      const map = loadUserAvatars();
+      container.innerHTML = Object.entries(PLAYERS_META).map(([id, meta]) => {
+        const cur = map[id] || (id + '_gta');
+        return `
+          <div class="flex items-center justify-between gap-2 bg-black/40 p-2 rounded border border-white/10">
+            <div class="flex items-center gap-2 min-w-0">
+              <img src="${getPlayerAvatarSrc(id, cur)}" alt="" onerror="this.src='${makePlayerPortraitSvg(id, id + '_gta')}'" class="w-9 h-9 rounded object-cover border border-white/20 shrink-0">
+              <div class="min-w-0">
+                <span class="text-[10px] font-gta px-1.5 py-0.5 rounded bg-gta-gold text-black mr-1">${meta.slot}</span>
+                <span class="text-xs font-bold uppercase">${meta.name}</span>
+              </div>
+            </div>
+            <select onchange="setUserAvatar('${id}', this.value)" class="bg-zinc-900 border border-white/15 rounded px-2 py-1 text-[11px]">
+              <option value="papa_gta" ${cur === 'papa_gta' ? 'selected' : ''}>P1 STYLE</option>
+              <option value="mama_gta" ${cur === 'mama_gta' ? 'selected' : ''}>P2 STYLE</option>
+              <option value="joan_gta" ${cur === 'joan_gta' ? 'selected' : ''}>P3 STYLE</option>
+              <option value="martina_gta" ${cur === 'martina_gta' ? 'selected' : ''}>P4 STYLE</option>
+              <option value="ace_gta" ${cur === 'ace_gta' ? 'selected' : ''}>ACE NEON</option>
+              ${cur.startsWith('http') || cur.startsWith('data:') || cur.startsWith('./') || cur.startsWith('/') ? `<option value="${cur}" selected>CUSTOM</option>` : ''}
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+    function setUserAvatar(userId, value) {
+      const map = loadUserAvatars();
+      map[userId] = value;
+      saveUserAvatars(map);
+      syncUserAvatar(); renderAvatarManager(); renderLeaderboard(); playSfx('click');
+    }
+    function applyCustomAvatarToCurrentUser() {
+      const url = (document.getElementById('customAvatarUrl').value || '').trim();
+      if (!url) return;
+      setUserAvatar(normalizePlayerKey(document.getElementById('userSelect')?.value || 'papa'), url);
+      document.getElementById('customAvatarUrl').value = '';
+    }
+
+    const ART_PALETTES = {
+      city:      { c1: '#2a1040', c2: '#b85d19', accent: '#ff2d87', tag: 'VICE',   bg: GTA6_ASSETS.viceCity },
+      bed:       { c1: '#273c4f', c2: '#6e5a39', accent: '#f5b800', tag: 'BED',    bg: GTA6_ASSETS.bedRoom },
+      table:     { c1: '#3c2214', c2: '#875024', accent: '#00d4ff', tag: 'TABLE',  bg: GTA6_ASSETS.diningRoom },
+      room:      { c1: '#1b2238', c2: '#3d214e', accent: '#ff2d87', tag: 'ROOM',   bg: GTA6_ASSETS.arcadeRetro },
+      study:     { c1: '#102a2a', c2: '#1d5748', accent: '#22c55e', tag: 'STUDY',  bg: GTA6_ASSETS.nightDrift },
+      arcade:    { c1: '#2b1055', c2: '#751f6e', accent: '#00d4ff', tag: 'ARCADE', bg: GTA6_ASSETS.arcadeLounge },
+      boss:      { c1: '#3b0a1d', c2: '#180c2e', accent: '#ff2d87', tag: 'BOSS',   bg: GTA6_ASSETS.bossDragon },
+      xmas:      { c1: '#0f2e24', c2: '#7c1d2b', accent: '#f5b800', tag: 'XMAS',   bg: GTA6_ASSETS.bossDragon },
+      halloween: { c1: '#1e102e', c2: '#9a3412', accent: '#f97316', tag: 'HORROR', bg: GTA6_ASSETS.bossDragon },
+      easter:    { c1: '#1d2b4f', c2: '#7e22ce', accent: '#38bdf8', tag: 'SPRING', bg: GTA6_ASSETS.vipCabanas },
+      cash:      { c1: '#072919', c2: '#14532d', accent: '#22c55e', tag: 'CASH',   bg: GTA6_ASSETS.nightDrift },
+      vip:       { c1: '#2e1a05', c2: '#713f12', accent: '#f5b800', tag: 'VIP',    bg: GTA6_ASSETS.vipCabanas }
+    };
+
+    const REWARD_BG_IMAGES = {
+      elegir_cena:          GTA6_ASSETS.diningRoom,
+      dia_libre:            GTA6_ASSETS.bossDragon,
+      ir_cine:              GTA6_ASSETS.arcadeLounge,
+      h_tablet:             GTA6_ASSETS.arcadeRetro,
+      h_consola:            GTA6_ASSETS.arcadeLounge,
+      bolos:                GTA6_ASSETS.arcadeRetro,
+      noche_juegos_mesa:    GTA6_ASSETS.vipCabanas,
+      torneo_tenis_familia: GTA6_ASSETS.nightDrift,
+      tarde_manualidades:   GTA6_ASSETS.bedRoom,
+      picnic_parque:        GTA6_ASSETS.viceCity,
+      playlist_coche:       GTA6_ASSETS.nightDrift,
+      doble_helado:         GTA6_ASSETS.vipCabanas,
+      cine_palomitas_casa:  GTA6_ASSETS.arcadeLounge,
+      premio_5euro:         GTA6_ASSETS.nightDrift,
+      premio_10euro:        GTA6_ASSETS.bossDragon
+    };
+
+    function loadCustomRewardBgMap() {
+      try { return JSON.parse(localStorage.getItem('fp_reward_bg_v1') || '{}'); }
+      catch (_) { return {}; }
+    }
+    function saveCustomRewardBgMap(map) { localStorage.setItem('fp_reward_bg_v1', JSON.stringify(map)); }
+    function getRewardBgImage(reward) {
+      const customMap = loadCustomRewardBgMap();
+      if (customMap[reward.id]) return customMap[reward.id];
+      if (REWARD_BG_IMAGES[reward.id]) return REWARD_BG_IMAGES[reward.id];
+      return makePosterSvg(reward.art || 'vip');
+    }
+    function makePosterSvg(artKey) {
+      const p = ART_PALETTES[artKey] || ART_PALETTES.vip;
+      return (p && p.bg) || FALLBACK_BG;
+    }
+
+    function applySectionPosters() {
+      setImgSafe(document.getElementById('posterBossImg'), GTA6_ASSETS.bossDragon);
+      setImgSafe(document.getElementById('posterArcadeBannerImg'), GTA6_ASSETS.arcadeRetro);
+      setImgSafe(document.getElementById('posterDailyImg'), GTA6_ASSETS.diningRoom);
+      setImgSafe(document.getElementById('posterArcadeImg'), GTA6_ASSETS.arcadeLounge);
+      setImgSafe(document.getElementById('posterRewardsBannerImg'), GTA6_ASSETS.vipCabanas);
+      setImgSafe(document.getElementById('posterGameHighwayImg'), GTA6_ASSETS.nightDrift);
+      setImgSafe(document.getElementById('posterGameBreakerImg'), GTA6_ASSETS.arcadeLounge);
+      setImgSafe(document.getElementById('posterGameSniperImg'), GTA6_ASSETS.viceCity);
+      setImgSafe(document.getElementById('posterGameDriftImg'), GTA6_ASSETS.nightDrift);
+      setImgSafe(document.getElementById('posterGameCashImg'), GTA6_ASSETS.vipCabanas);
+    }
+
+    const DEFAULT_MISSIONS = [
+      { id: 'cama', title: 'Hacer la cama', category: 'Hogar · Diario', desc: 'Sábanas estiradas y almohadas listas.', points: 150, art: 'bed' },
+      { id: 'mesa', title: 'Poner la mesa', category: 'Comedor · Express', desc: 'Platos, cubiertos, vasos y servilletas.', points: 120, art: 'table' },
+      { id: 'cuarto', title: 'Recoger el cuarto', category: 'Orden · Alta', desc: 'Suelo libre, ropa guardada y escritorio limpio.', points: 250, art: 'room' },
+      { id: 'deberes', title: 'Deberes completos', category: 'Estudios · Extra', desc: 'Tareas terminadas y mochila preparada.', points: 300, art: 'study' },
+      { id: 'basura', title: 'Sacar la basura', category: 'Hogar · Rápida', desc: 'Bolsa cerrada y cubo limpio.', points: 110, art: 'city' },
+      { id: 'ducha', title: 'Ducha express', category: 'Rutina · Noche', desc: 'Higiene completa y toalla colgada.', points: 140, art: 'arcade' }
+    ];
+
+    const DEFAULT_REWARDS = [
+      { id: 'elegir_cena',           title: 'Elegir la cena',            ageTag: 'Todos',      cost: 480,  art: 'table' },
+      { id: 'dia_libre',             title: 'Dia libre de tareas',       ageTag: 'Todos',      cost: 350,  art: 'boss' },
+      { id: 'ir_cine',               title: 'Ir al cine',                ageTag: 'Familia',    cost: 850,  art: 'arcade' },
+      { id: 'h_tablet',              title: '1h de tablet',              ageTag: 'P3 / P4',    cost: 350,  art: 'room' },
+      { id: 'h_consola',             title: '1h de consola',             ageTag: 'P3 / P4',    cost: 350,  art: 'arcade' },
+      { id: 'bolos',                 title: '1 partida de bolos',        ageTag: 'Familia',    cost: 870,  art: 'room' },
+      { id: 'noche_juegos_mesa',     title: 'Noche de juegos de mesa',   ageTag: 'Familia',    cost: 420,  art: 'vip' },
+      { id: 'torneo_tenis_familia',  title: 'Reto tenis en familia',     ageTag: 'P3 / P4',    cost: 460,  art: 'study' },
+      { id: 'tarde_manualidades',    title: 'Taller creativo / 3D',      ageTag: 'P3 / P4',    cost: 390,  art: 'bed' },
+      { id: 'picnic_parque',         title: 'Picnic en el parque',       ageTag: 'Familia',    cost: 520,  art: 'city' },
+      { id: 'playlist_coche',        title: 'DJ de la playlist coche',   ageTag: 'P3 / P4',    cost: 240,  art: 'study' },
+      { id: 'doble_helado',          title: 'Ronda doble de helado',     ageTag: 'P3 / P4',    cost: 330,  art: 'vip' },
+      { id: 'cine_palomitas_casa',   title: 'Maraton peli + palomitas',  ageTag: 'Familia',    cost: 450,  art: 'arcade' },
+      { id: 'premio_5euro',          title: 'Vale 5 EUR',                ageTag: 'Caja',       cost: 3500, art: 'cash' },
+      { id: 'premio_10euro',         title: 'Vale 10 EUR',               ageTag: 'Caja',       cost: 7000, art: 'boss' }
+    ];
+
+    function loadMissions() {
+      try { const raw = localStorage.getItem('fp_missions_v2'); return raw ? JSON.parse(raw) : DEFAULT_MISSIONS.slice(); }
+      catch (_) { return DEFAULT_MISSIONS.slice(); }
+    }
+    function saveMissions(list) { localStorage.setItem('fp_missions_v2', JSON.stringify(list)); }
+
+    function loadRewards() {
+      try { const raw = localStorage.getItem('fp_rewards_v6'); return raw ? JSON.parse(raw) : DEFAULT_REWARDS.slice(); }
+      catch (_) { return DEFAULT_REWARDS.slice(); }
+    }
+    function saveRewards(list) { localStorage.setItem('fp_rewards_v6', JSON.stringify(list)); }
+
+    function loadEventState() {
+      try {
+        const raw = localStorage.getItem('fp_event_v2');
+        return raw ? JSON.parse(raw) : { badge: 'EVENTO ACTIVO · 2X', title: 'Hora Feliz 2X', desc: 'Todas las misiones verificadas pagan el doble hoy.', mult: 2, art: 'city' };
+      } catch (_) { return { badge: 'EVENTO ACTIVO · 2X', title: 'Hora Feliz 2X', desc: 'Todas las misiones verificadas pagan el doble hoy.', mult: 2, art: 'city' }; }
+    }
+
+    function applyEventBanner() {
+      const ev = loadEventState();
+      const b = document.getElementById('eventModeBadge');
+      const t = document.getElementById('eventBannerTitle');
+      const d = document.getElementById('eventBannerDesc');
+      const img = document.getElementById('posterEventImg');
+      if (b) b.textContent = stripEmojis(ev.badge);
+      if (t) t.textContent = stripEmojis(ev.title);
+      if (d) d.textContent = stripEmojis(ev.desc);
+      setImgSafe(img, makePosterSvg(ev.art));
+    }
+
+    function setPresetEvent(preset) {
+      const map = {
+        x2:        { badge: 'EVENTO ACTIVO · 2X', title: 'Hora Feliz 2X', desc: 'Doble recompensa en misiones verificadas.', mult: 2, art: 'city' },
+        navidad:   { badge: 'EDICIÓN INVIERNO · 2X', title: 'Especial Navidad', desc: 'Misiones navideñas y bonus extra en familia.', mult: 2, art: 'xmas' },
+        halloween: { badge: 'NOCHE DE TERROR · 2X', title: 'Modo Halloween', desc: 'Completa tus encargos antes de que caiga la noche.', mult: 2, art: 'halloween' },
+        pascua:    { badge: 'TEMPORADA · 1.5X', title: 'Gran Pascua', desc: 'Recompensas especiales de primavera.', mult: 1.5, art: 'easter' }
+      };
+      localStorage.setItem('fp_event_v2', JSON.stringify(map[preset] || map.x2));
+      applyEventBanner(); renderMissions(); playSfx('win');
+    }
+
+    function saveCustomEvent() {
+      const title = stripEmojis((document.getElementById('customEventTitle').value || '').trim()) || 'Evento Especial';
+      const art = document.getElementById('customEventArt').value || 'city';
+      const mult = Math.max(1, parseFloat(document.getElementById('customEventMult').value) || 2);
+      localStorage.setItem('fp_event_v2', JSON.stringify({ badge: `EVENTO TEMPORAL · ${mult}X`, title, desc: `Multiplicador ${mult}X activo en misiones verificadas.`, mult, art }));
+      applyEventBanner(); renderMissions(); playSfx('win');
+    }
+
+    function renderMissions() {
+      const grid = document.getElementById('posterMissionsGrid');
+      if (!grid) return;
+      const ev = loadEventState();
+      const missions = loadMissions();
+      grid.innerHTML = missions.map(m => {
+        const p = ART_PALETTES[m.art] || ART_PALETTES.city;
+        const pts = Math.round(m.points * (ev.mult || 1));
+        const cleanTitle = stripEmojis(m.title);
+        return `
+          <div class="poster-card rounded-xl h-36 flex flex-col justify-end p-3.5" style="background: linear-gradient(135deg, ${p.c1}, ${p.c2});">
+            <img src="${makePosterSvg(m.art)}" alt="${cleanTitle}" onerror="this.src='${FALLBACK_BG}'" class="poster-img">
+            <div class="poster-overlay"></div>
+            <div class="relative z-10 flex items-end justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="px-1.5 py-0.5 bg-black/70 border border-white/15 text-[8px] font-bold tracking-widest text-gta-gold">${p.tag}</span>
+                  <span class="text-[9px] uppercase tracking-[0.16em] text-zinc-200 font-bold truncate">${stripEmojis(m.category)}</span>
+                </div>
+                <h4 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase truncate">${cleanTitle}</h4>
+                <p class="text-[11px] text-zinc-300 truncate">${stripEmojis(m.desc)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="block font-gta text-2xl leading-none text-gta-money text-shadow-gta">+$${pts}</span>
+                <button onclick="openAiScanner('${cleanTitle.replace(/'/g, '')}', ${pts})" class="mt-1 px-2.5 py-1 bg-white text-black text-[10px] font-bold uppercase tracking-wider rounded-sm">Foto + IA</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const mgr = document.getElementById('missionArtManagerList');
+      if (mgr) {
+        mgr.innerHTML = missions.map((m, i) => `
+          <div class="flex items-center justify-between gap-2 bg-black/40 px-2.5 py-1.5 rounded border border-white/10 text-xs">
+            <span class="truncate text-zinc-200">${stripEmojis(m.title)}</span>
+            <select onchange="changeMissionArt(${i}, this.value)" class="bg-zinc-900 border border-white/15 rounded px-1.5 py-1 text-[11px]">
+              ${Object.keys(ART_PALETTES).map(k => `<option value="${k}" ${m.art === k ? 'selected' : ''}>${k.toUpperCase()}</option>`).join('')}
+            </select>
+          </div>
+        `).join('');
+      }
+    }
+
+    function changeMissionArt(index, art) {
+      const list = loadMissions();
+      if (!list[index]) return;
+      list[index].art = art;
+      saveMissions(list); renderMissions(); playSfx('click');
+    }
+
+    function addCustomMission() {
+      const title = stripEmojis((document.getElementById('newMissionTitle').value || '').trim());
+      const pts = Math.max(10, parseInt(document.getElementById('newMissionPts').value || '150', 10));
+      const art = document.getElementById('newMissionArt').value || 'city';
+      if (!title) { alert('Escribe un título para la misión.'); return; }
+      const list = loadMissions();
+      list.unshift({ id: 'm_' + Date.now(), title, category: 'Misión Extra · Padres', desc: 'Verificación con foto + IA.', points: pts, art });
+      saveMissions(list);
+      document.getElementById('newMissionTitle').value = '';
+      renderMissions(); playSfx('win');
+    }
+
+    let isRenderingRewards = false;
+    function renderRewards() {
+      const grid = document.getElementById('rewardsGrid');
+      if (!grid || isRenderingRewards) return;
+      isRenderingRewards = true;
+      try {
+        const rewards = loadRewards();
+        const currentPts = getCurrentPts();
+        const customBgMap = loadCustomRewardBgMap();
+        grid.className = 'gta6-rewards-grid gta-store-grid';
+        grid.innerHTML = rewards.map((r, idx) => {
+          const cleanTitle = stripEmojis(r.title);
+          const ageTag = stripEmojis(r.ageTag || 'Familia');
+          const cost = Number(r.cost || 0);
+          const missing = Math.max(0, cost - currentPts);
+          const canAfford = missing === 0;
+          const bgSrc = getRewardBgImage(r);
+          const pal = ART_PALETTES[r.art] || ART_PALETTES.vip;
+          const fileCode = `DROP ${String(idx + 1).padStart(2, '0')}`;
+          return `
+            <article class="gta6-reward-card" style="--reward-accent:${pal.accent};">
+              <img src="${bgSrc}" alt="${cleanTitle}" onerror="this.src='${FALLBACK_BG}'" class="gta6-reward-bg">
+              <div class="gta6-reward-scrim"></div>
+              <div class="gta6-reward-inner">
+                <div class="gta6-top-strip">
+                  <span class="gta6-vi-tag">${fileCode}</span>
+                  <span class="gta6-age-tag">${ageTag}</span>
+                </div>
+                <div class="relative z-10 space-y-2 pt-8">
+                  <h3 class="font-gta text-[26px] text-white text-shadow-gta leading-[0.94] tracking-wide uppercase">${cleanTitle}</h3>
+                  <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="text-zinc-300 uppercase tracking-wider">${pal.tag}</span>
+                    <span class="font-gta text-xl text-gta-money leading-none">$${cost.toLocaleString('es-ES')}</span>
+                  </div>
+                  <button
+                    ${canAfford ? '' : 'disabled'}
+                    onclick="redeemReward('${r.id}', ${cost}, '${cleanTitle.replace(/'/g, '')}')"
+                    class="gta6-claim-btn ${canAfford ? '' : 'locked'}"
+                  >${canAfford ? 'Canjear' : `Faltan $${missing.toLocaleString('es-ES')}`}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const mgr = document.getElementById('rewardArtManagerList');
+        if (mgr) {
+          mgr.innerHTML = rewards.map((r, i) => {
+            const curUrl = customBgMap[r.id] || REWARD_BG_IMAGES[r.id] || '';
+            return `
+              <div class="bg-black/40 p-2 rounded border border-white/10 space-y-1.5 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="truncate text-zinc-200 font-bold">${stripEmojis(r.title)}</span>
+                  <select onchange="changeRewardArt(${i}, this.value)" class="bg-zinc-900 border border-white/15 rounded px-1.5 py-1 text-[11px]">
+                    ${Object.keys(ART_PALETTES).map(k => `<option value="${k}" ${r.art === k ? 'selected' : ''}>${k.toUpperCase()}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="flex gap-1.5">
+                  <input type="text" value="${curUrl}" placeholder="./*.jpeg o URL" onchange="setRewardBgImage('${r.id}', this.value)" class="flex-1 bg-zinc-950 border border-white/15 rounded px-2 py-1 text-[11px]">
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      } finally {
+        isRenderingRewards = false;
+      }
+    }
+
+    function changeRewardArt(index, art) {
+      const list = loadRewards();
+      if (!list[index]) return;
+      list[index].art = art;
+      saveRewards(list); renderRewards(); playSfx('click');
+    }
+    function setRewardBgImage(rewardId, url) {
+      const map = loadCustomRewardBgMap();
+      const cleaned = (url || '').trim();
+      if (cleaned) map[rewardId] = cleaned;
+      else delete map[rewardId];
+      saveCustomRewardBgMap(map); renderRewards(); playSfx('click');
+    }
+    function addCustomReward() {
+      const title = stripEmojis((document.getElementById('newRewardTitle').value || '').trim());
+      const cost = Math.max(50, parseInt(document.getElementById('newRewardCost').value || '650', 10));
+      const art = document.getElementById('newRewardArt').value || 'vip';
+      if (!title) { alert('Escribe un nombre para el premio.'); return; }
+      const list = loadRewards();
+      list.unshift({ id: 'r_' + Date.now(), title, ageTag: 'Familia', cost, art });
+      saveRewards(list);
+      document.getElementById('newRewardTitle').value = '';
+      renderRewards(); playSfx('win');
+    }
+
+    function renderLeaderboard() {
+      const el = document.getElementById('leaderboardList');
+      if (!el) return;
+      const pts = getCurrentPts();
+      const map = loadUserAvatars();
+      const members = [
+        { id: 'papa', score: pts },
+        { id: 'mama', score: Math.max(0, Math.round(pts * 0.8)) },
+        { id: 'joan', score: Math.max(0, Math.round(pts * 0.9)) },
+        { id: 'martina', score: Math.max(0, Math.round(pts * 0.7)) }
+      ];
+      el.innerHTML = members.map(m => {
+        const meta = PLAYERS_META[m.id];
+        return `
+          <div class="flex items-center gap-2 bg-black/40 p-2 rounded border border-white/10">
+            <img src="${getPlayerAvatarSrc(m.id, map[m.id])}" alt="${meta.name}" onerror="this.src='${makePlayerPortraitSvg(m.id, m.id + '_gta')}'" class="w-9 h-9 rounded object-cover border border-gta-gold/40 shrink-0">
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-bold text-white truncate">${meta.slot} · ${meta.name}</div>
+              <div class="text-[10px] font-mono text-gta-money">$${m.score.toLocaleString('es-ES')}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const BOSS_GOAL = 1200;
+    function updateBossHud(pts) {
+      const claimed = localStorage.getItem('fp_boss_claimed') === '1';
+      const pct = Math.min(100, Math.round((pts / BOSS_GOAL) * 100));
+      const bar = document.getElementById('bossProgressBar');
+      const txt = document.getElementById('bossProgressText');
+      const lbl = document.getElementById('bossStatusLabel');
+      const btn = document.getElementById('bossClaimBtn');
+      const hp = document.getElementById('bossHpBadge');
+      if (bar) bar.style.width = pct + '%';
+      if (txt) txt.textContent = `${Math.min(pts, BOSS_GOAL).toLocaleString('es-ES')} / ${BOSS_GOAL.toLocaleString('es-ES')} PTS`;
+      if (hp) hp.textContent = `HP ${Math.max(0, BOSS_GOAL - pts).toLocaleString('es-ES')}`;
+      if (claimed) {
+        if (lbl) lbl.textContent = 'BOTÍN COBRADO';
+        if (btn) { btn.textContent = 'COBRADO'; btn.disabled = true; btn.classList.replace('bg-gta-money', 'bg-zinc-600'); }
+      } else if (pts >= BOSS_GOAL) {
+        if (lbl) lbl.textContent = 'LISTO PARA COBRAR';
+        if (btn) { btn.disabled = false; btn.textContent = 'Cobrar Botín'; }
+      } else {
+        if (lbl) lbl.textContent = 'EN CURSO';
+        if (btn) { btn.disabled = false; btn.textContent = 'Cobrar Botín'; }
+      }
+    }
+    function claimBossLoot() {
+      if (localStorage.getItem('fp_boss_claimed') === '1') return;
+      if (getCurrentPts() < BOSS_GOAL) { alert(`Necesitas ${BOSS_GOAL.toLocaleString('es-ES')} PTS para derrotar al jefe final.`); return; }
+      localStorage.setItem('fp_boss_claimed', '1');
+      addLocalPts(800, 'Golpe Semanal: Jefe Final', true);
+    }
+
+    let sfxEnabled = true;
+    function toggleSound() { sfxEnabled = !sfxEnabled; document.getElementById('soundToggleBtn').style.opacity = sfxEnabled ? '1' : '0.4'; }
+    function playSfx(type = 'click') {
+      if (!sfxEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        if (type === 'win') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const o = ctx.createOscillator(); const g = ctx.createGain();
+            o.connect(g); g.connect(ctx.destination);
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + idx * 0.08);
+            g.gain.setValueAtTime(0.09, now + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+            o.start(now + idx * 0.08); o.stop(now + idx * 0.08 + 0.26);
+          });
+        } else {
+          const osc = ctx.createOscillator(); const gain = ctx.createGain();
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(type === 'hit' ? 760 : 320, now);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now); osc.stop(now + 0.07);
+        }
+      } catch (_) {}
+    }
+
+    function triggerMissionCompleteAnim(title, pts) {
+      playSfx('win');
+      const ov = document.getElementById('missionCompleteOverlay');
+      const card = document.getElementById('missionCompleteCard');
+      document.getElementById('missionCompleteTitle').textContent = title || 'MISIÓN CUMPLIDA';
+      document.getElementById('missionCompleteSub').textContent = `${pts >= 0 ? '+' : ''}$${pts} PTS`;
+      ov.classList.remove('hidden');
+      card.classList.remove('mission-banner-anim');
+      void card.offsetWidth;
+      card.classList.add('mission-banner-anim');
+      setTimeout(() => ov.classList.add('hidden'), 2650);
+    }
+
+    function switchTab(tab) {
+      playSfx('click');
+      ['home', 'arcade', 'rewards', 'manager'].forEach(t => {
+        document.getElementById('tab-' + t)?.classList.toggle('hidden', t !== tab);
+        document.getElementById('nav-' + t)?.classList.toggle('active', t === tab);
+      });
+      if (tab === 'arcade') syncArcadeBadges();
+      if (tab === 'rewards') renderRewards();
+      if (tab === 'manager') { renderAvatarManager(); renderRewards(); renderMissions(); }
+      if (window.setActiveTab) { try { setActiveTab(tab); } catch (_) {} }
+      syncHud();
+    }
+
+    function toggleTaskFilter() {
+      const g = document.getElementById('tasksGrid');
+      const b = document.getElementById('taskFilterBtn');
+      const show = g.classList.toggle('hidden');
+      b.textContent = show ? 'Ver Clásicas' : 'Ocultar Clásicas';
+    }
+
+    function getLocalPts() { return parseInt(localStorage.getItem('fp_local_pts') || '0', 10); }
+    function getCurrentPts() {
+      const rawDom = document.getElementById('userPointsArcadeTab')?.textContent || '';
+      const domPts = parseInt(rawDom.replace(/\D/g, ''), 10);
+      return Number.isFinite(domPts) && domPts > 0 ? domPts : getLocalPts();
+    }
+    function addLocalPts(amount, reason, celebrate = true) {
+      const next = Math.max(0, getLocalPts() + amount);
+      localStorage.setItem('fp_local_pts', String(next));
+      syncHud();
+      if (typeof window.jugar === 'function') { try { window.jugar('custom_' + amount); } catch (_) {} }
+      if (reason) logAiHistory(reason, amount);
+      if (celebrate && amount > 0) triggerMissionCompleteAnim('MISIÓN CUMPLIDA', amount);
+    }
+    function adjustPoints(amount, reason) { addLocalPts(amount, reason, amount > 0); if (amount < 0) playSfx('click'); }
+    function applyCustomPoints() {
+      const val = parseInt(document.getElementById('customPtsInput').value || '0', 10);
+      if (!val) return;
+      adjustPoints(val, 'Ajuste manual padres');
+      document.getElementById('customPtsInput').value = '';
+    }
+    function syncHud() {
+      const pts = getCurrentPts();
+      document.getElementById('hudMoneyTop').textContent = `$${pts.toLocaleString('es-ES')} PTS`;
+      document.getElementById('userPointsArcadeTab').textContent = `${pts.toLocaleString('es-ES')} PTS`;
+      document.getElementById('userPointsRewardTab').textContent = `${pts.toLocaleString('es-ES')} PTS`;
+      const stars = pts >= 3500 ? '★★★★★' : pts >= 1500 ? '★★★★☆' : pts >= 600 ? '★★★☆☆' : pts >= 150 ? '★★☆☆☆' : '★☆☆☆☆';
+      document.getElementById('hudStars').innerHTML = `<span class="text-gta-gold text-sm tracking-widest">${stars}</span>`;
+      updateBossHud(pts);
+      renderLeaderboard();
+      syncArcadeBadges();
+    }
+
+    function redeemReward(id, cost, title) {
+      if (typeof window.canjearPremio === 'function') { window.canjearPremio(id, cost, title); return; }
+      const pts = getLocalPts();
+      if (pts < cost) { alert(`Te faltan ${cost - pts} PTS para ${title}.`); return; }
+      addLocalPts(-cost, `Canje: ${title}`, false);
+      triggerMissionCompleteAnim('PREMIO CANJEADO', -cost);
+      renderRewards();
+    }
+
+    function unlockLocalManager() {
+      if (document.getElementById('pinInput').value === (localStorage.getItem('fp_pin') || '1234')) {
+        document.getElementById('pinLockScreen').classList.add('hidden');
+        document.getElementById('pinUnlockedContent').classList.remove('hidden');
+        renderAvatarManager(); renderRewards(); renderMissions();
+      } else alert('PIN incorrecto (por defecto 1234)');
+    }
+    function lockLocalManager() {
+      document.getElementById('pinLockScreen').classList.remove('hidden');
+      document.getElementById('pinUnlockedContent').classList.add('hidden');
+    }
+
+    let aiMission = { title: 'Misión', points: 100, base64: null, mime: 'image/jpeg' };
+    function saveGeminiKey() {
+      const key = document.getElementById('geminiKeyInput').value.trim();
+      localStorage.setItem('fp_gemini_key', key);
+      alert(key ? 'Clave IA guardada en este dispositivo.' : 'Clave eliminada (modo simulación).');
+    }
+    function openAiScanner(title, points) {
+      playSfx('click');
+      aiMission = { title, points, base64: null, mime: 'image/jpeg' };
+      document.getElementById('aiMissionTitle').textContent = title;
+      document.getElementById('aiMissionPoints').textContent = `Recompensa hasta +$${points} PTS`;
+      document.getElementById('aiPhotoPreview').classList.add('hidden');
+      document.getElementById('aiPhotoPlaceholder').classList.remove('hidden');
+      document.getElementById('aiVerdictBox').classList.add('hidden');
+      document.getElementById('aiPhotoInput').value = '';
+      document.getElementById('aiScannerModal').classList.remove('hidden');
+    }
+    function closeAiScanner() { document.getElementById('aiScannerModal').classList.add('hidden'); }
+    function previewAiPhoto(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      aiMission.mime = file.type || 'image/jpeg';
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = document.getElementById('aiPhotoPreview');
+        img.src = reader.result; img.classList.remove('hidden');
+        document.getElementById('aiPhotoPlaceholder').classList.add('hidden');
+        aiMission.base64 = String(reader.result).split(',')[1];
+      };
+      reader.readAsDataURL(file);
+    }
+    function logAiHistory(text, pts) {
+      const list = document.getElementById('aiHistoryList');
+      if (!list) return;
+      const item = document.createElement('div');
+      item.className = 'flex justify-between items-center bg-black/40 px-2.5 py-1.5 rounded border border-white/10';
+      item.innerHTML = `<span class="truncate pr-2 text-zinc-200">${text}</span><span class="font-bold ${pts >= 0 ? 'text-gta-money' : 'text-gta-danger'}">${pts >= 0 ? '+' : ''}${pts}</span>`;
+      if (list.textContent.includes('Sin registros')) list.innerHTML = '';
+      list.prepend(item);
+    }
+
+    function buildSimulatedVerdict(missionTitle, maxPoints) {
+      return {
+        approved: true,
+        score: 8,
+        reason_awarded: `Se ve el trabajo completado en "${missionTitle}" con buena base de orden.`,
+        reason_cap: `No llega al 10/10 (${maxPoints} pts) porque en foto falta confirmar remates finos y bordes sin un solo detalle pendiente.`
+      };
+    }
+
+    async function analyzeMissionWithAI() {
+      const box = document.getElementById('aiVerdictBox');
+      const btn = document.getElementById('aiAnalyzeBtn');
+      if (!aiMission.base64) {
+        box.className = 'p-3 rounded border border-gta-danger/50 bg-gta-danger/10 text-xs text-red-200';
+        box.textContent = 'Primero haz o sube una foto para que la IA pueda revisarla.';
+        box.classList.remove('hidden');
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'ANALIZANDO FOTO...'; box.classList.add('hidden');
+      const apiKey = localStorage.getItem('fp_gemini_key') || '';
+      let verdict = buildSimulatedVerdict(aiMission.title, aiMission.points);
+
+      if (apiKey) {
+        try {
+          const prompt = `Eres un juez familiar justo para niños de 11 y 6 años. Evalúa esta foto para la misión "${aiMission.title}" (máximo ${aiMission.points} PTS). Responde SOLO en JSON exacto: {"approved": boolean, "score": number (1-10), "reason_awarded": "motivo breve", "reason_cap": "qué faltó para el máximo"}`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: aiMission.mime, data: aiMission.base64 } }] }] })
+          });
+          const data = await res.json();
+          const match = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').match(/\{[\s\S]*\}/);
+          if (match) {
+            const parsed = JSON.parse(match[0]);
+            verdict = {
+              approved: Boolean(parsed.approved),
+              score: Math.max(0, Math.min(10, Number(parsed.score) || 0)),
+              reason_awarded: stripEmojis(parsed.reason_awarded || parsed.comment || 'Misión revisada por IA.'),
+              reason_cap: stripEmojis(parsed.reason_cap || 'Quedan detalles finos para alcanzar el máximo.')
+            };
+          }
+        } catch (_) {
+          verdict = { approved: false, score: 0, reason_awarded: 'No se pudo conectar con Gemini API.', reason_cap: 'Revisa tu clave en Gestor.' };
+        }
+      }
+
+      const ratio = Math.max(0.5, (verdict.score || 8) / 10);
+      const earned = verdict.approved ? Math.round(aiMission.points * ratio) : 0;
+      const capLine = verdict.score < 10
+        ? `<p class="text-amber-200"><strong class="uppercase text-gta-gold">Por qué no más:</strong> ${verdict.reason_cap}</p>`
+        : `<p class="text-emerald-200"><strong class="uppercase text-gta-money">Tope alcanzado:</strong> Ejecución completa al 10/10.</p>`;
+
+      box.className = verdict.approved
+        ? 'p-3 rounded border border-gta-money/50 bg-gta-money/10 text-xs text-emerald-100 space-y-1.5'
+        : 'p-3 rounded border border-gta-danger/50 bg-gta-danger/10 text-xs text-red-200 space-y-1.5';
+      box.innerHTML = `
+        <div class="font-bold uppercase text-white">${verdict.approved ? 'MISIÓN APROBADA' : 'NECESITA MEJORA'} · Nota ${verdict.score}/10</div>
+        <p><strong class="uppercase text-gta-cyan">Por qué estos puntos:</strong> ${verdict.reason_awarded}</p>
+        ${capLine}
+        ${earned > 0 ? `<div class="text-gta-gold font-bold pt-0.5">+$${earned} PTS sumados (máx. $${aiMission.points})</div>` : ''}
+      `;
+      box.classList.remove('hidden');
+      if (earned > 0) addLocalPts(earned, `IA: ${aiMission.title} (${verdict.score}/10)`, true);
+      btn.disabled = false; btn.textContent = 'Analizar con IA';
+    }
+
+    const ARCADE_GAME_CONFIG = {
+      highway:  { label: 'Highway Run',  cost: 25, maxReward: 80 },
+      breaker:  { label: 'Neon Breaker', cost: 25, maxReward: 75 },
+      sniper:   { label: 'Sniper Range', cost: 20, maxReward: 70 },
+      drift:    { label: 'Vice Drift',   cost: 25, maxReward: 85 },
+      cashdrop: { label: 'Cash Drop',    cost: 30, maxReward: 90 }
+    };
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function getArcadeClaimStorageKey(playerKey, kind) { return `fp_arcade_claimed_${getTodayKey()}_${playerKey}_${kind}`; }
+    function hasClaimedArcadeRewardToday(kind) {
+      const playerKey = normalizePlayerKey(document.getElementById('userSelect')?.value || 'papa');
+      return localStorage.getItem(getArcadeClaimStorageKey(playerKey, kind)) === '1';
+    }
+    function markArcadeRewardClaimedToday(kind) {
+      const playerKey = normalizePlayerKey(document.getElementById('userSelect')?.value || 'papa');
+      localStorage.setItem(getArcadeClaimStorageKey(playerKey, kind), '1');
+      syncArcadeBadges();
+    }
+    function resetArcadeDailyClaimsForCurrentPlayer() {
+      const playerKey = normalizePlayerKey(document.getElementById('userSelect')?.value || 'papa');
+      Object.keys(ARCADE_GAME_CONFIG).forEach(kind => localStorage.removeItem(getArcadeClaimStorageKey(playerKey, kind)));
+      syncArcadeBadges(); playSfx('win');
+      alert(`Recompensas de Arcade reactivadas para ${PLAYERS_META[playerKey].name}.`);
+    }
+    function syncArcadeBadges() {
+      Object.entries(ARCADE_GAME_CONFIG).forEach(([kind, cfg]) => {
+        const badge = document.getElementById('arcadeBadge-' + kind);
+        if (!badge) return;
+        if (hasClaimedArcadeRewardToday(kind)) {
+          badge.textContent = 'COBRADO HOY';
+          badge.className = 'block font-gta text-lg text-zinc-400 text-shadow-gta';
+        } else {
+          badge.textContent = `1.ª: +$${cfg.maxReward}`;
+          badge.className = 'block font-gta text-xl text-gta-money text-shadow-gta';
+        }
+      });
+    }
+
+    let gameLoopId = null;
+    let activeGameKind = 'highway';
+    function closeCanvasGame() { if (gameLoopId) cancelAnimationFrame(gameLoopId); gameLoopId = null; document.getElementById('canvasGameModal').classList.add('hidden'); }
+    function finishCanvasGame(label, pts) {
+      if (gameLoopId) cancelAnimationFrame(gameLoopId); gameLoopId = null;
+      const banner = document.getElementById('arcadeResultBanner');
+      if (hasClaimedArcadeRewardToday(activeGameKind)) {
+        document.getElementById('canvasGameStatus').textContent = `${label} · Sin puntos (ya cobraste hoy)`;
+        banner.textContent = `${label}: Partida extra, no suma puntos hoy.`;
+        banner.classList.remove('hidden'); playSfx('click');
+      } else {
+        const awarded = Math.max(0, Number(pts) || 0);
+        markArcadeRewardClaimedToday(activeGameKind);
+        document.getElementById('canvasGameStatus').textContent = `${label} · +$${awarded} PTS`;
+        banner.textContent = `${label}: Ganaste +$${awarded} PTS (único cobro hoy)`;
+        banner.classList.remove('hidden');
+        addLocalPts(awarded, `Arcade: ${label}`, true);
+      }
+      setTimeout(closeCanvasGame, 1450);
+    }
+    function openCanvasGame(kind) {
+      const cfg = ARCADE_GAME_CONFIG[kind] || ARCADE_GAME_CONFIG.highway;
+      if (getCurrentPts() < cfg.cost) { alert(`Necesitas ${cfg.cost} PTS para jugar a ${cfg.label}.`); return; }
+      activeGameKind = kind;
+      addLocalPts(-cfg.cost, `Entrada Arcade: ${cfg.label}`, false);
+      playSfx('click');
+
+      const modal = document.getElementById('canvasGameModal');
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const title = document.getElementById('canvasGameTitle');
+      const meta = document.getElementById('canvasGameMeta');
+      const controls = document.getElementById('canvasControls');
+      document.getElementById('canvasGameStatus').textContent = `Coste -${cfg.cost} PTS descontados`;
+      modal.classList.remove('hidden');
+      if (gameLoopId) cancelAnimationFrame(gameLoopId);
+      canvas.onclick = null; canvas.ontouchmove = null;
+
+      if (kind === 'highway') {
+        title.textContent = 'Highway Run';
+        let lane = 1, score = 0, speed = 4.2, alive = true, spawnTimer = 0;
+        const enemies = [];
+        controls.innerHTML = `<button id="hwLeft" class="py-2.5 bg-white/10 rounded font-bold uppercase text-xs">Izquierda</button><button id="hwRight" class="py-2.5 bg-white/10 rounded font-bold uppercase text-xs">Derecha</button>`;
+        document.getElementById('hwLeft').onclick = () => { lane = Math.max(0, lane - 1); playSfx('click'); };
+        document.getElementById('hwRight').onclick = () => { lane = Math.min(2, lane + 1); playSfx('click'); };
+        const laneX = i => 53 + i * 107;
+        const loop = () => {
+          if (!alive) return;
+          ctx.fillStyle = '#11131a'; ctx.fillRect(0, 0, 320, 360);
+          ctx.strokeStyle = 'rgba(245,184,0,0.35)'; ctx.setLineDash([14, 14]); ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(106, 0); ctx.lineTo(106, 360); ctx.moveTo(213, 0); ctx.lineTo(213, 360); ctx.stroke();
+          ctx.setLineDash([]);
+          spawnTimer++;
+          if (spawnTimer > 38) { spawnTimer = 0; enemies.push({ lane: Math.floor(Math.random() * 3), y: -50 }); }
+          const px = laneX(lane);
+          ctx.fillStyle = '#ff2d87'; ctx.fillRect(px - 20, 285, 40, 56);
+          ctx.fillStyle = '#00d4ff'; ctx.fillRect(px - 14, 297, 28, 16);
+          enemies.forEach(en => {
+            en.y += speed;
+            ctx.fillStyle = '#f5b800'; ctx.fillRect(laneX(en.lane) - 20, en.y, 40, 52);
+            if (en.lane === lane && en.y + 46 > 285 && en.y < 338) { alive = false; finishCanvasGame('Highway Run', Math.min(cfg.maxReward, Math.max(15, 15 + score * 4))); }
+          });
+          const before = enemies.length;
+          for (let i = enemies.length - 1; i >= 0; i--) if (enemies[i].y > 370) enemies.splice(i, 1);
+          if (before !== enemies.length) { score++; speed = Math.min(9, speed + 0.15); }
+          meta.textContent = `Esquivados: ${score} · Vel: ${speed.toFixed(1)}`;
+          gameLoopId = requestAnimationFrame(loop);
+        };
+        loop();
+      }
+      if (kind === 'breaker') {
+        title.textContent = 'Neon Breaker';
+        controls.innerHTML = `<button id="brLeft" class="py-2.5 bg-white/10 rounded font-bold uppercase text-xs">Izquierda</button><button id="brRight" class="py-2.5 bg-white/10 rounded font-bold uppercase text-xs">Derecha</button>`;
+        let px = 120, bx = 160, by = 220, vx = 2.8, vy = -3.2, score = 0;
+        const bricks = [];
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) bricks.push({ x: 16 + c * 59, y: 24 + r * 24, alive: true });
+        document.getElementById('brLeft').onclick = () => px = Math.max(0, px - 36);
+        document.getElementById('brRight').onclick = () => px = Math.min(240, px + 36);
+        canvas.ontouchmove = e => { const rect = canvas.getBoundingClientRect(); px = Math.max(0, Math.min(240, ((e.touches[0].clientX - rect.left) / rect.width) * 320 - 40)); };
+        const loop = () => {
+          ctx.fillStyle = '#090b12'; ctx.fillRect(0, 0, 320, 360);
+          bx += vx; by += vy;
+          if (bx < 8 || bx > 312) vx *= -1;
+          if (by < 8) vy *= -1;
+          if (by > 322 && by < 336 && bx > px && bx < px + 80) { vy = -Math.abs(vy); playSfx('hit'); }
+          if (by > 365) { finishCanvasGame('Neon Breaker', Math.min(cfg.maxReward, Math.max(10, 10 + score * 4))); return; }
+          bricks.forEach(b => {
+            if (!b.alive) return;
+            ctx.fillStyle = '#00d4ff'; ctx.fillRect(b.x, b.y, 52, 16);
+            if (bx > b.x && bx < b.x + 52 && by > b.y && by < b.y + 16) { b.alive = false; vy *= -1; score++; playSfx('hit'); }
+          });
+          ctx.fillStyle = '#f5b800'; ctx.fillRect(px, 330, 80, 10);
+          ctx.fillStyle = '#ff2d87'; ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill();
+          meta.textContent = `Bloques: ${score}/15`;
+          if (score === 15) { finishCanvasGame('Neon Breaker Perfect', cfg.maxReward); return; }
+          gameLoopId = requestAnimationFrame(loop);
+        };
+        loop();
+      }
+      if (kind === 'sniper') {
+        title.textContent = 'Sniper Range';
+        controls.innerHTML = `<div class="col-span-2 text-center text-[11px] text-zinc-400">Toca las dianas antes de que se acabe el tiempo</div>`;
+        let hits = 0, start = Date.now(), tx = 160, ty = 160, r = 24;
+        const moveTarget = () => { tx = 40 + Math.random() * 240; ty = 40 + Math.random() * 280; };
+        canvas.onclick = e => {
+          const rect = canvas.getBoundingClientRect();
+          const cx = ((e.clientX - rect.left) / rect.width) * 320;
+          const cy = ((e.clientY - rect.top) / rect.height) * 360;
+          if (Math.hypot(cx - tx, cy - ty) <= r + 10) { hits++; playSfx('hit'); moveTarget(); }
+        };
+        const loop = () => {
+          const left = Math.max(0, 15 - (Date.now() - start) / 1000);
+          ctx.fillStyle = '#0f0c14'; ctx.fillRect(0, 0, 320, 360);
+          ctx.strokeStyle = '#ff2d87'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(tx, ty, r, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#f5b800'; ctx.beginPath(); ctx.arc(tx, ty, 8, 0, Math.PI * 2); ctx.fill();
+          meta.textContent = `Aciertos: ${hits} · ${left.toFixed(1)}s`;
+          if (left <= 0) { finishCanvasGame('Sniper Range', Math.min(cfg.maxReward, Math.max(10, 10 + hits * 4))); return; }
+          gameLoopId = requestAnimationFrame(loop);
+        };
+        loop();
+      }
+      if (kind === 'drift') {
+        title.textContent = 'Vice Drift';
+        controls.innerHTML = `<button id="drLeft" class="py-2.5 bg-white/10 rounded font-bold uppercase text-xs">Girar Izq</button><button id="drRight" class="py-2.5 bg-white/10 rounded font-bold uppercase text-xs">Girar Der</button>`;
+        let carX = 160, vx = 0, zoneX = 160, zoneDir = 1.6, combo = 0, start = Date.now();
+        document.getElementById('drLeft').onclick = () => { vx -= 2.4; playSfx('click'); };
+        document.getElementById('drRight').onclick = () => { vx += 2.4; playSfx('click'); };
+        const loop = () => {
+          const left = Math.max(0, 15 - (Date.now() - start) / 1000);
+          ctx.fillStyle = '#090b12'; ctx.fillRect(0, 0, 320, 360);
+          zoneX += zoneDir; if (zoneX < 64 || zoneX > 256) zoneDir *= -1;
+          carX = Math.max(26, Math.min(294, carX + vx)); vx *= 0.94;
+          const inZone = Math.abs(carX - zoneX) < 46;
+          ctx.fillStyle = inZone ? 'rgba(34,197,94,0.25)' : 'rgba(255,45,135,0.16)'; ctx.fillRect(zoneX - 46, 0, 92, 360);
+          ctx.fillStyle = '#00d4ff'; ctx.fillRect(carX - 18, 276, 36, 54);
+          if (inZone) combo += 0.25;
+          meta.textContent = `Combo: ${Math.round(combo)} · ${left.toFixed(1)}s`;
+          if (left <= 0) { finishCanvasGame('Vice Drift', Math.min(cfg.maxReward, Math.max(15, 15 + Math.round(combo)))); return; }
+          gameLoopId = requestAnimationFrame(loop);
+        };
+        loop();
+      }
+      if (kind === 'cashdrop') {
+        title.textContent = 'Cash Drop';
+        controls.innerHTML = `<button id="cdLeft" class="py-2.5 bg-white/10 rounded font-bold uppercase text-xs">Izquierda</button><button id="cdRight" class="py-2.5 bg-white/10 rounded font-bold uppercase text-xs">Derecha</button>`;
+        let px = 160, score = 0, spawn = 0, start = Date.now();
+        const items = [];
+        document.getElementById('cdLeft').onclick = () => px = Math.max(28, px - 38);
+        document.getElementById('cdRight').onclick = () => px = Math.min(292, px + 38);
+        canvas.ontouchmove = e => { const rect = canvas.getBoundingClientRect(); px = Math.max(28, Math.min(292, ((e.touches[0].clientX - rect.left) / rect.width) * 320)); };
+        const loop = () => {
+          const left = Math.max(0, 15 - (Date.now() - start) / 1000);
+          ctx.fillStyle = '#070a10'; ctx.fillRect(0, 0, 320, 360);
+          spawn++; if (spawn > 20) { spawn = 0; items.push({ x: 24 + Math.random() * 272, y: -20, bomb: Math.random() < 0.28 }); }
+          ctx.fillStyle = '#f5b800'; ctx.fillRect(px - 28, 316, 56, 16);
+          for (let i = items.length - 1; i >= 0; i--) {
+            const it = items[i]; it.y += 4.2;
+            ctx.fillStyle = it.bomb ? '#ef4444' : '#22c55e';
+            ctx.beginPath(); ctx.arc(it.x, it.y, 12, 0, Math.PI * 2); ctx.fill();
+            if (it.y > 304 && it.y < 340 && Math.abs(it.x - px) < 34) {
+              if (it.bomb) { score = Math.max(0, score - 4); playSfx('click'); } else { score += 3; playSfx('hit'); }
+              items.splice(i, 1);
+            } else if (it.y > 370) items.splice(i, 1);
+          }
+          meta.textContent = `Botín: ${score} · ${left.toFixed(1)}s`;
+          if (left <= 0) { finishCanvasGame('Cash Drop', Math.min(cfg.maxReward, Math.max(15, 15 + score * 2))); return; }
+          gameLoopId = requestAnimationFrame(loop);
+        };
+        loop();
+      }
+    }
+
+    function installGuards() {
+      window.renderRewards = () => renderRewards();
+      const grid = document.getElementById('rewardsGrid');
+      if (grid && window.MutationObserver) {
+        let timer = null;
+        new MutationObserver(() => {
+          if (isRenderingRewards) return;
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            if (!grid.children.length || hasEmojiText(grid.textContent) || !grid.querySelector('.gta6-reward-card')) renderRewards();
+          }, 180);
+        }).observe(grid, { childList: true, subtree: true, characterData: true });
+      }
+      const sel = document.getElementById('userSelect');
+      if (sel && window.MutationObserver) {
+        let selTimer = null;
+        new MutationObserver(() => {
+          if (isSanitizingSelect) return;
+          clearTimeout(selTimer);
+          selTimer = setTimeout(() => { sanitizePlayerSelect(); syncUserAvatar(); syncArcadeBadges(); }, 120);
+        }).observe(sel, { childList: true });
+      }
+    }
+
+    window.addEventListener('load', () => {
+      try {
+        applyGlobalViceBackdrop();
+        applyAppIcons();
+        syncUserAvatar();
+        applySectionPosters();
+        applyEventBanner();
+        renderMissions();
+        renderRewards();
+        renderAvatarManager();
+        const k = localStorage.getItem('fp_gemini_key');
+        if (k) document.getElementById('geminiKeyInput').value = k;
+        syncHud();
+        setTimeout(installGuards, 400);
+      } catch (err) {
+        console.error('Error inicializando FamilyPoints:', err);
+      }
+    });
+  </script>
+
+  <script src="app.js" onerror="console.warn('app.js no cargó; usando modo local')"></script>
+</body>
+</html>
