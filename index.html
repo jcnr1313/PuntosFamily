@@ -66,32 +66,72 @@
     .poster-card:active { transform: scale(0.98); }
     .poster-card:hover { border-color: rgba(245, 184, 0, 0.72); }
 
-    /* Carátula / Póster GTA específico para Tienda */
-    .gta-store-card {
-      position: relative;
-      overflow: hidden;
-      background: #0d0f18;
-      border: 2px solid rgba(245, 184, 0, 0.42);
-      box-shadow: 6px 6px 0 rgba(255, 45, 135, 0.28), 0 18px 34px rgba(0, 0, 0, 0.75);
-      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    /* Tienda estilo vidrio GTA (glassmorphism + corte HUD + blindaje frente a app.js) */
+    #rewardsGrid.gta-rewards-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.875rem !important;
     }
-    .gta-store-card:hover {
-      border-color: #f5b800;
-      box-shadow: 6px 6px 0 rgba(0, 212, 255, 0.35), 0 20px 38px rgba(0, 0, 0, 0.85);
+
+    #rewardsGrid .gta-glass-card {
+      position: relative !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      min-height: 13.75rem !important;
+      padding: 0.75rem !important;
+      background: linear-gradient(160deg, rgba(22, 26, 44, 0.74), rgba(8, 10, 18, 0.90)) !important;
+      backdrop-filter: blur(14px) saturate(145%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
+      border: 1.5px solid rgba(245, 184, 0, 0.45) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        5px 5px 0 rgba(255, 45, 135, 0.28),
+        0 18px 34px rgba(0, 0, 0, 0.74) !important;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)) !important;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
     }
-    .gta-store-card:active { transform: scale(0.97); }
-    .gta-store-card::before {
+    #rewardsGrid .gta-glass-card:hover {
+      border-color: #f5b800 !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        5px 5px 0 rgba(0, 212, 255, 0.35),
+        0 20px 38px rgba(0, 0, 0, 0.85) !important;
+    }
+    #rewardsGrid .gta-glass-card:active { transform: scale(0.97) !important; }
+    #rewardsGrid .gta-glass-card::before {
       content: '';
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 0);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 0);
       background-size: 6px 6px;
-      opacity: 0.22;
+      opacity: 0.2;
       mix-blend-mode: overlay;
     }
+    #rewardsGrid .gta-glass-card .poster-img {
+      opacity: 0.44 !important;
+      mix-blend-mode: luminosity !important;
+    }
+    #rewardsGrid .gta-glass-overlay {
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 1 !important;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(0, 212, 255, 0.22), transparent 46%),
+        linear-gradient(180deg, rgba(7, 8, 12, 0.35) 0%, rgba(7, 8, 12, 0.72) 55%, rgba(7, 8, 12, 0.96) 100%) !important;
+    }
+    #rewardsGrid .gta-glass-btn {
+      clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)) !important;
+      background: linear-gradient(90deg, #f5b800, #ffe169) !important;
+      color: #07080c !important;
+      font-family: 'Bebas Neue', sans-serif !important;
+      letter-spacing: 0.08em !important;
+      box-shadow: 0 0 16px rgba(245, 184, 0, 0.28) !important;
+    }
+
     .gta-store-ribbon {
       position: relative;
       z-index: 4;
@@ -99,7 +139,7 @@
       align-items: center;
       gap: 4px;
       padding: 2px 8px;
-      background: #07080c;
+      background: rgba(7, 8, 12, 0.88);
       border-left: 3px solid #ff2d87;
       color: #f5b800;
       font-family: 'Bebas Neue', sans-serif;
@@ -116,7 +156,7 @@
       transition: transform 0.35s ease;
     }
     .poster-card:hover .poster-img,
-    .gta-store-card:hover .poster-img { transform: scale(1.06); }
+    #rewardsGrid .gta-glass-card:hover .poster-img { transform: scale(1.06); }
 
     .poster-overlay {
       position: absolute;
@@ -404,7 +444,7 @@
       </div>
     </section>
 
-    <!-- 3. TIENDA / PREMIOS CON CARÁTULAS GTA -->
+    <!-- 3. TIENDA / PREMIOS ESTILO VIDRIO GTA -->
     <section id="tab-rewards" class="space-y-4 hidden">
       <div class="flex items-center justify-between">
         <div>
@@ -414,7 +454,7 @@
         <span id="userPointsRewardTab" class="font-gta text-2xl text-gta-gold">0 PTS</span>
       </div>
 
-      <div id="rewardsGrid" class="grid grid-cols-2 gap-3.5"></div>
+      <div id="rewardsGrid" class="gta-rewards-grid"></div>
     </section>
 
     <!-- 4. GESTOR DE PADRES -->
@@ -489,7 +529,7 @@
           <h3 class="font-gta text-xl uppercase text-gta-money">Añadir Premio VIP</h3>
           <input id="newRewardTitle" type="text" placeholder="Ej: Pizza casera" class="w-full bg-black/50 border border-white/15 px-3 py-2 rounded text-xs">
           <div class="grid grid-cols-2 gap-2">
-            <input id="newRewardCost" type="number" value="2200" class="bg-black/50 border border-white/15 px-3 py-2 rounded text-xs" placeholder="Coste PTS">
+            <input id="newRewardCost" type="number" value="650" class="bg-black/50 border border-white/15 px-3 py-2 rounded text-xs" placeholder="Coste PTS">
             <select id="newRewardArt" class="bg-black/50 border border-white/15 px-2.5 py-2 rounded text-xs">
               <option value="pizza">Caratula: Pizza / Cena</option>
               <option value="star">Caratula: Comodin Estrella</option>
@@ -586,7 +626,7 @@
         </div>
       </label>
 
-      <div id="aiVerdictBox" class="hidden p-3 rounded border text-xs space-y-1"></div>
+      <div id="aiVerdictBox" class="hidden p-3 rounded border text-xs space-y-1.5"></div>
 
       <button id="aiAnalyzeBtn" onclick="analyzeMissionWithAI()" class="w-full py-2.5 bg-gta-gold text-black font-bold text-xs uppercase rounded hud-cut">
         Analizar con IA
@@ -814,12 +854,15 @@
     };
 
     const GTA_REWARD_ARTS = {
-      pizza:   { c1: '#4a0e2e', c2: '#c2410c', accent: '#ff2d87', tag: 'SLICE' },
-      star:    { c1: '#2e1503', c2: '#a16207', accent: '#f5b800', tag: 'WILD' },
-      clapper: { c1: '#250936', c2: '#0369a1', accent: '#00d4ff', tag: 'CINE' },
-      tablet:  { c1: '#081b3a', c2: '#6d28d9', accent: '#00d4ff', tag: 'PAD' },
-      console: { c1: '#1e0838', c2: '#be185d', accent: '#f5b800', tag: 'ARCADE' },
-      bowling: { c1: '#072733', c2: '#0f766e', accent: '#22c55e', tag: 'STRIKE' }
+      pizza:     { c1: '#4a0e2e', c2: '#c2410c', accent: '#ff2d87', tag: 'SLICE' },
+      star:      { c1: '#2e1503', c2: '#a16207', accent: '#f5b800', tag: 'WILD' },
+      clapper:   { c1: '#250936', c2: '#0369a1', accent: '#00d4ff', tag: 'CINE' },
+      tablet:    { c1: '#081b3a', c2: '#6d28d9', accent: '#00d4ff', tag: 'PAD' },
+      console:   { c1: '#1e0838', c2: '#be185d', accent: '#f5b800', tag: 'ARCADE' },
+      bowling:   { c1: '#072733', c2: '#0f766e', accent: '#22c55e', tag: 'STRIKE' },
+      icecream:  { c1: '#3b0f2c', c2: '#be185d', accent: '#38bdf8', tag: 'SWEET' },
+      breakfast: { c1: '#38240c', c2: '#b45309', accent: '#fde047', tag: 'VIP' },
+      weekend:   { c1: '#1a0b2e', c2: '#9d174d', accent: '#f5b800', tag: 'PASS' }
     };
 
     function detectRewardArtKey(reward) {
@@ -829,10 +872,13 @@
       const text = `${reward?.id || ''} ${reward?.title || ''} ${reward?.tag || ''}`.toLowerCase();
       if (text.includes('pizza') || text.includes('cena')) return 'pizza';
       if (text.includes('libre') || text.includes('estrella') || text.includes('comodin')) return 'star';
-      if (text.includes('cine')) return 'clapper';
+      if (text.includes('cine') || text.includes('peli')) return 'clapper';
       if (text.includes('tablet') || text.includes('ipad')) return 'tablet';
-      if (text.includes('consola') || text.includes('gaming') || text.includes('ps')) return 'console';
+      if (text.includes('consola') || text.includes('gaming') || text.includes('co-op')) return 'console';
       if (text.includes('bolo')) return 'bowling';
+      if (text.includes('helado') || text.includes('chuches')) return 'icecream';
+      if (text.includes('desayuno')) return 'breakfast';
+      if (text.includes('finde') || text.includes('plan')) return 'weekend';
       if (text.includes('euro') || text.includes('5') || text.includes('10')) return 'cash';
       return 'vip';
     }
@@ -884,6 +930,24 @@
             <ellipse cx="412" cy="212" rx="44" ry="104" fill="#f8fafc" stroke="#07080c" stroke-width="12"/>
             <rect x="372" y="168" width="80" height="22" fill="#ff2d87"/>
           `; break;
+        case 'icecream':
+          art = `
+            <polygon points="244,205 396,205 320,352" fill="#f5b800" stroke="#07080c" stroke-width="10"/>
+            <circle cx="282" cy="182" r="56" fill="#ff2d87" stroke="#07080c" stroke-width="8"/>
+            <circle cx="358" cy="182" r="56" fill="#00d4ff" stroke="#07080c" stroke-width="8"/>
+            <circle cx="320" cy="134" r="52" fill="#fde047" stroke="#07080c" stroke-width="8"/>
+          `; break;
+        case 'breakfast':
+          art = `
+            <ellipse cx="320" cy="232" rx="176" ry="96" fill="#090b12" stroke="#f5b800" stroke-width="10"/>
+            <circle cx="320" cy="226" r="54" fill="#fde047" stroke="#ea580c" stroke-width="10"/>
+          `; break;
+        case 'weekend':
+          art = `
+            <rect x="132" y="96" width="376" height="224" rx="28" fill="#090b12" stroke="#f5b800" stroke-width="10"/>
+            <rect x="132" y="96" width="376" height="62" rx="24" fill="#ff2d87"/>
+            <text x="320" y="256" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="96" fill="#f5b800">VIP</text>
+          `; break;
         case 'cash':
           art = `
             <rect x="120" y="92" width="400" height="206" rx="22" fill="#166534" stroke="#86efac" stroke-width="10" transform="rotate(-6 320 195)"/>
@@ -922,7 +986,7 @@
       setSrc('posterGameCashImg', 'cash');
     }
 
-    // ---------- MISIONES & PREMIOS ----------
+    // ---------- MISIONES & PREMIOS (FAMILIA 11 Y 6 AÑOS) ----------
     const DEFAULT_MISSIONS = [
       { id: 'cama', title: 'Hacer la cama', category: 'Hogar · Diario', desc: 'Sábanas estiradas y almohadas listas.', points: 150, art: 'bed' },
       { id: 'mesa', title: 'Poner la mesa', category: 'Comedor · Express', desc: 'Platos, cubiertos, vasos y servilletas.', points: 120, art: 'table' },
@@ -935,14 +999,19 @@
     ];
 
     const DEFAULT_REWARDS = [
-      { id: 'elegir_cena', title: 'Elegir la cena', tag: 'Mesa VIP', cost: 480, art: 'pizza' },
-      { id: 'dia_libre', title: 'Dia libre de tareas', tag: 'Comodin', cost: 350, art: 'star' },
-      { id: 'ir_cine', title: 'Ir al cine', tag: 'Plan Familia', cost: 850, art: 'clapper' },
-      { id: 'h_tablet', title: '1h de tablet', tag: 'Arcade VIP', cost: 350, art: 'tablet' },
-      { id: 'h_consola', title: '1h de consola', tag: 'Gaming', cost: 350, art: 'console' },
-      { id: 'bolos', title: '1 partida de bolos', tag: 'Salida', cost: 870, art: 'bowling' },
-      { id: 'premio_5euro', title: 'Vale 5 EUR', tag: 'Efectivo', cost: 3500, art: 'cash' },
-      { id: 'premio_10euro', title: 'Vale 10 EUR', tag: 'Super Premio', cost: 7000, art: 'vip' }
+      { id: 'elegir_cena',     title: 'Elegir la cena',          tag: 'Mesa VIP',    cost: 480,  art: 'pizza' },
+      { id: 'dia_libre',       title: 'Dia libre de tareas',     tag: 'Comodin',     cost: 350,  art: 'star' },
+      { id: 'ir_cine',         title: 'Ir al cine',              tag: 'Plan Clan',   cost: 850,  art: 'clapper' },
+      { id: 'h_tablet',        title: '1h de tablet',            tag: 'Arcade VIP',  cost: 350,  art: 'tablet' },
+      { id: 'h_consola',       title: '1h de consola',           tag: 'Gaming',      cost: 350,  art: 'console' },
+      { id: 'bolos',           title: '1 partida de bolos',      tag: 'Salida',      cost: 870,  art: 'bowling' },
+      { id: 'noche_peli_casa', title: 'Noche de peli y chuches', tag: 'Sofa VIP',    cost: 420,  art: 'icecream' },
+      { id: 'coop_familia',    title: 'Partida co-op en familia',tag: 'Squad',       cost: 380,  art: 'console' },
+      { id: 'helado_terraza',  title: 'Helado en la terraza',    tag: 'Postre',      cost: 300,  art: 'icecream' },
+      { id: 'desayuno_vip',    title: 'Desayuno a la carta',     tag: 'Manana',      cost: 520,  art: 'breakfast' },
+      { id: 'plan_finde',      title: 'Elegir plan del finde',   tag: 'Jefe Finde',  cost: 950,  art: 'weekend' },
+      { id: 'premio_5euro',    title: 'Vale 5 EUR',              tag: 'Efectivo',    cost: 3500, art: 'cash' },
+      { id: 'premio_10euro',   title: 'Vale 10 EUR',             tag: 'Caja Fuerte', cost: 7000, art: 'vip' }
     ];
 
     function loadMissions() {
@@ -952,10 +1021,10 @@
     function saveMissions(list) { localStorage.setItem('fp_missions_v2', JSON.stringify(list)); }
 
     function loadRewards() {
-      try { const raw = localStorage.getItem('fp_rewards_v4'); return raw ? JSON.parse(raw) : DEFAULT_REWARDS.slice(); }
+      try { const raw = localStorage.getItem('fp_rewards_v5'); return raw ? JSON.parse(raw) : DEFAULT_REWARDS.slice(); }
       catch (_) { return DEFAULT_REWARDS.slice(); }
     }
-    function saveRewards(list) { localStorage.setItem('fp_rewards_v4', JSON.stringify(list)); }
+    function saveRewards(list) { localStorage.setItem('fp_rewards_v5', JSON.stringify(list)); }
 
     function loadEventState() {
       try {
@@ -1065,27 +1134,33 @@
       isRenderingRewards = true;
       try {
         const rewards = loadRewards();
-        grid.classList.remove('hidden');
+        const currentPts = getCurrentPts();
+        grid.className = 'gta-rewards-grid';
         grid.innerHTML = rewards.map(r => {
           const artKey = detectRewardArtKey(r);
           const p = GTA_REWARD_ARTS[artKey] || ART_PALETTES[artKey] || ART_PALETTES.vip;
           const cleanTitle = stripEmojis(r.title);
           const cleanTag = stripEmojis(r.tag || p.tag || 'VIP');
+          const cost = Number(r.cost || 0);
+          const canAfford = currentPts >= cost;
           return `
-            <article class="gta-store-card flex flex-col justify-between h-52" style="background: linear-gradient(155deg, ${p.c1}, ${p.c2});">
+            <article class="gta-glass-card">
               <img src="${makeGtaRewardPosterSvg(artKey)}" alt="${cleanTitle}" class="poster-img">
-              <div class="poster-overlay"></div>
+              <div class="gta-glass-overlay"></div>
 
-              <div class="relative z-10 p-2.5 flex items-start justify-between gap-1">
+              <div class="relative z-10 flex items-start justify-between gap-1.5">
                 <span class="gta-store-ribbon">${p.tag || 'GTA'}</span>
-                <span class="px-1.5 py-0.5 bg-gta-pink text-white font-gta text-[11px] tracking-widest uppercase">${cleanTag}</span>
+                <span class="px-1.5 py-0.5 bg-white/10 backdrop-blur-md border border-white/15 text-gta-cyan font-gta text-[11px] tracking-widest uppercase">${cleanTag}</span>
               </div>
 
-              <div class="relative z-10 p-2.5 pt-0 space-y-1.5">
-                <h3 class="font-gta text-[26px] text-white text-shadow-gta leading-[0.95] tracking-wide uppercase">${cleanTitle}</h3>
-                <div class="flex items-center justify-between gap-1.5 pt-0.5">
-                  <span class="font-gta text-lg text-gta-money text-shadow-gta leading-none">$${Number(r.cost || 0).toLocaleString('es-ES')}</span>
-                  <button onclick="redeemReward('${r.id}', ${Number(r.cost || 0)}, '${cleanTitle.replace(/'/g, '')}')" class="hud-cut px-2.5 py-1 bg-gta-gold text-black font-gta text-sm tracking-wider uppercase leading-none">Canjear</button>
+              <div class="relative z-10 space-y-2 pt-4">
+                <h3 class="font-gta text-[25px] text-white text-shadow-gta leading-[0.95] tracking-wide uppercase">${cleanTitle}</h3>
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+                  <span class="font-gta text-lg text-gta-money leading-none">$${cost.toLocaleString('es-ES')}</span>
+                  <button
+                    onclick="redeemReward('${r.id}', ${cost}, '${cleanTitle.replace(/'/g, '')}')"
+                    class="gta-glass-btn px-3 py-1 text-sm uppercase leading-none ${canAfford ? '' : 'opacity-45'}"
+                  >Canjear</button>
                 </div>
               </div>
             </article>
@@ -1121,7 +1196,7 @@
 
     function addCustomReward() {
       const title = stripEmojis((document.getElementById('newRewardTitle').value || '').trim());
-      const cost = Math.max(50, parseInt(document.getElementById('newRewardCost').value || '2000', 10));
+      const cost = Math.max(50, parseInt(document.getElementById('newRewardCost').value || '650', 10));
       const art = document.getElementById('newRewardArt').value || 'vip';
       if (!title) { alert('Escribe un nombre para el premio.'); return; }
       const list = loadRewards();
@@ -1304,7 +1379,7 @@
       document.getElementById('pinUnlockedContent').classList.add('hidden');
     }
 
-    // ---------- ESCÁNER IA ----------
+    // ---------- ESCÁNER IA CON MOTIVO DE PUNTUACIÓN Y TOPE ----------
     let aiMission = { title: 'Misión', points: 100, base64: null, mime: 'image/jpeg' };
     function saveGeminiKey() {
       const key = document.getElementById('geminiKeyInput').value.trim();
@@ -1345,6 +1420,18 @@
       if (list.textContent.includes('Sin registros')) list.innerHTML = '';
       list.prepend(item);
     }
+
+    function buildSimulatedVerdict(missionTitle, maxPoints) {
+      const score = 8;
+      const earned = Math.round(maxPoints * 0.8);
+      return {
+        approved: true,
+        score,
+        reason_awarded: `Se ve el trabajo completado en "${missionTitle}" con buena base de orden.`,
+        reason_cap: `No llega al 10/10 (${maxPoints} pts) porque en foto falta confirmar remates finos y bordes sin un solo detalle pendiente.`
+      };
+    }
+
     async function analyzeMissionWithAI() {
       const box = document.getElementById('aiVerdictBox');
       const btn = document.getElementById('aiAnalyzeBtn');
@@ -1356,10 +1443,11 @@
       }
       btn.disabled = true; btn.textContent = 'ANALIZANDO FOTO...'; box.classList.add('hidden');
       const apiKey = localStorage.getItem('fp_gemini_key') || '';
-      let verdict = { approved: true, score: 9, comment: `Foto recibida para "${aiMission.title}". Buen orden general detectado.` };
+      let verdict = buildSimulatedVerdict(aiMission.title, aiMission.points);
+
       if (apiKey) {
         try {
-          const prompt = `Eres un juez familiar justo. Evalúa esta foto para la misión "${aiMission.title}". Responde SOLO en JSON exacto: {"approved": boolean, "score": number (1-10), "comment": "breve explicación en español"}`;
+          const prompt = `Eres un juez familiar justo para niños de 11 y 6 años. Evalúa esta foto para la misión "${aiMission.title}" (máximo ${aiMission.points} PTS). Responde SOLO en JSON exacto: {"approved": boolean, "score": number (1-10), "reason_awarded": "motivo breve de por qué recibe esos puntos", "reason_cap": "motivo breve de por qué no recibe más puntos o qué faltó para el máximo"}`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1367,12 +1455,40 @@
           });
           const data = await res.json();
           const match = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').match(/\{[\s\S]*\}/);
-          if (match) verdict = JSON.parse(match[0]);
-        } catch (_) { verdict = { approved: false, score: 0, comment: 'No se pudo conectar con Gemini API. Revisa tu clave en Gestor.' }; }
+          if (match) {
+            const parsed = JSON.parse(match[0]);
+            verdict = {
+              approved: Boolean(parsed.approved),
+              score: Math.max(0, Math.min(10, Number(parsed.score) || 0)),
+              reason_awarded: stripEmojis(parsed.reason_awarded || parsed.comment || 'Misión revisada por IA.'),
+              reason_cap: stripEmojis(parsed.reason_cap || 'Quedan detalles finos para alcanzar el máximo.')
+            };
+          }
+        } catch (_) {
+          verdict = {
+            approved: false,
+            score: 0,
+            reason_awarded: 'No se pudo conectar con Gemini API.',
+            reason_cap: 'Revisa tu clave en Gestor y vuelve a intentarlo.'
+          };
+        }
       }
-      const earned = verdict.approved ? Math.round(aiMission.points * Math.max(0.5, (verdict.score || 8) / 10)) : 0;
-      box.className = verdict.approved ? 'p-3 rounded border border-gta-money/50 bg-gta-money/10 text-xs text-emerald-200 space-y-1' : 'p-3 rounded border border-gta-danger/50 bg-gta-danger/10 text-xs text-red-200 space-y-1';
-      box.innerHTML = `<div class="font-bold uppercase">${verdict.approved ? 'MISIÓN APROBADA' : 'NECESITA MEJORA'} · Nota ${verdict.score}/10</div><p>${verdict.comment}</p>${earned > 0 ? `<div class="text-gta-gold font-bold">+$${earned} PTS sumados</div>` : ''}`;
+
+      const ratio = Math.max(0.5, (verdict.score || 8) / 10);
+      const earned = verdict.approved ? Math.round(aiMission.points * ratio) : 0;
+      const capLine = verdict.score < 10
+        ? `<p class="text-amber-200"><strong class="uppercase text-gta-gold">Por qué no más:</strong> ${verdict.reason_cap}</p>`
+        : `<p class="text-emerald-200"><strong class="uppercase text-gta-money">Tope alcanzado:</strong> Ejecución completa al 10/10.</p>`;
+
+      box.className = verdict.approved
+        ? 'p-3 rounded border border-gta-money/50 bg-gta-money/10 text-xs text-emerald-100 space-y-1.5'
+        : 'p-3 rounded border border-gta-danger/50 bg-gta-danger/10 text-xs text-red-200 space-y-1.5';
+      box.innerHTML = `
+        <div class="font-bold uppercase text-white">${verdict.approved ? 'MISIÓN APROBADA' : 'NECESITA MEJORA'} · Nota ${verdict.score}/10</div>
+        <p><strong class="uppercase text-gta-cyan">Por qué estos puntos:</strong> ${verdict.reason_awarded}</p>
+        ${capLine}
+        ${earned > 0 ? `<div class="text-gta-gold font-bold pt-0.5">+$${earned} PTS sumados (máx. $${aiMission.points})</div>` : ''}
+      `;
       box.classList.remove('hidden');
       if (earned > 0) addLocalPts(earned, `IA: ${aiMission.title} (${verdict.score}/10)`, true);
       btn.disabled = false; btn.textContent = 'Analizar con IA';
@@ -1543,8 +1659,9 @@
       }
     }
 
-    // Guards sin bucles (repara emojis, falta de póster o pérdida de carátula GTA)
+    // Guards sin bucles (repara emojis, falta de póster o pérdida de vidrio GTA)
     function installGuards() {
+      window.renderRewards = () => renderRewards();
       const grid = document.getElementById('rewardsGrid');
       if (grid && window.MutationObserver) {
         let timer = null;
@@ -1553,10 +1670,10 @@
           clearTimeout(timer);
           timer = setTimeout(() => {
             const hasPosterImg = !!grid.querySelector('img.poster-img');
-            const hasGtaCards = !!grid.querySelector('.gta-store-card');
-            if (!grid.children.length || hasEmojiText(grid.textContent) || !hasPosterImg || !hasGtaCards) renderRewards();
+            const hasGlassCards = !!grid.querySelector('.gta-glass-card');
+            if (!grid.children.length || hasEmojiText(grid.textContent) || !hasPosterImg || !hasGlassCards) renderRewards();
           }, 180);
-        }).observe(grid, { childList: true });
+        }).observe(grid, { childList: true, subtree: true, characterData: true });
       }
       const sel = document.getElementById('userSelect');
       if (sel && window.MutationObserver) {
