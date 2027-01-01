@@ -420,13 +420,19 @@
           <div class="grid grid-cols-2 gap-2">
             <input id="newRewardCost" type="number" value="2200" class="bg-black/50 border border-white/15 px-3 py-2 rounded text-xs" placeholder="Coste PTS">
             <select id="newRewardArt" class="bg-black/50 border border-white/15 px-2.5 py-2 rounded text-xs">
+              <option value="pizza">Arte: Pizza / Cena</option>
+              <option value="star">Arte: Comodin Estrella</option>
+              <option value="clapper">Arte: Cine Claqueta</option>
+              <option value="tablet">Arte: Tablet VIP</option>
+              <option value="console">Arte: Consola Arcade</option>
+              <option value="bowling">Arte: Bolos Strike</option>
               <option value="cash">Arte: Billetes GTA</option>
               <option value="vip">Arte: Pase VIP</option>
               <option value="cinema">Arte: Cine</option>
               <option value="gaming">Arte: Gaming</option>
               <option value="dinner">Arte: Cena VIP</option>
-              <option value="crown">Arte: Comodín</option>
-              <option value="bike">Arte: Bici / Patín</option>
+              <option value="crown">Arte: Comodin</option>
+              <option value="bike">Arte: Bici / Patin</option>
               <option value="icecream">Arte: Helado</option>
               <option value="breakfast">Arte: Desayuno</option>
               <option value="weekend">Arte: Fin de Semana</option>
@@ -736,10 +742,70 @@
       weekend:   { c1: '#1a0b2e', c2: '#9d174d', accent: '#f5b800', tag: 'PASS' }
     };
 
+    const GTA_REWARD_ARTS = {
+      pizza:   { c1: '#3b0d26', c2: '#b45309', accent: '#ff2d87', tag: 'SLICE' },
+      star:    { c1: '#2a1604', c2: '#92400e', accent: '#f5b800', tag: 'WILD' },
+      clapper: { c1: '#240b2e', c2: '#701a75', accent: '#00d4ff', tag: 'CINE' },
+      tablet:  { c1: '#0b1d3a', c2: '#0e7490', accent: '#f5b800', tag: 'PAD' },
+      console: { c1: '#1a0c38', c2: '#9d174d', accent: '#00d4ff', tag: 'ARCADE' },
+      bowling: { c1: '#0c2833', c2: '#155e75', accent: '#22c55e', tag: 'STRIKE' }
+    };
+
+    function detectRewardArtKey(reward) {
+      if (reward && reward.art && (ART_PALETTES[reward.art] || GTA_REWARD_ARTS[reward.art])) {
+        return reward.art;
+      }
+      const text = `${reward?.id || ''} ${reward?.title || ''} ${reward?.tag || ''}`.toLowerCase();
+      if (text.includes('pizza') || text.includes('cena')) return 'pizza';
+      if (text.includes('libre') || text.includes('estrella') || text.includes('comodin')) return 'star';
+      if (text.includes('cine')) return 'clapper';
+      if (text.includes('tablet') || text.includes('ipad')) return 'tablet';
+      if (text.includes('consola') || text.includes('gaming') || text.includes('ps')) return 'console';
+      if (text.includes('bolo')) return 'bowling';
+      if (text.includes('euro') || text.includes('5') || text.includes('10')) return 'cash';
+      return 'vip';
+    }
+
     function makeRewardIllustrationSvg(artKey) {
-      const p = ART_PALETTES[artKey] || ART_PALETTES.vip;
+      const p = GTA_REWARD_ARTS[artKey] || ART_PALETTES[artKey] || ART_PALETTES.vip;
       let art = '';
       switch (artKey) {
+        case 'pizza':
+          art = `
+            <polygon points="320,76 462,286 178,286" fill="#f5b800" stroke="#07080c" stroke-width="10" stroke-linejoin="round"/>
+            <circle cx="318" cy="182" r="22" fill="#ff2d87"/><circle cx="268" cy="242" r="18" fill="#ff2d87"/><circle cx="372" cy="238" r="20" fill="#ff2d87"/>
+            <path d="M174 282 Q320 318 466 282" fill="none" stroke="#ea580c" stroke-width="24" stroke-linecap="round"/>
+          `; break;
+        case 'star':
+          art = `
+            <polygon points="320,72 365,162 464,176 392,246 409,344 320,297 231,344 248,246 176,176 275,162" fill="#f5b800" stroke="#07080c" stroke-width="10" stroke-linejoin="round"/>
+          `; break;
+        case 'clapper':
+          art = `
+            <rect x="155" y="160" width="330" height="175" rx="14" fill="#0b0e18" stroke="#00d4ff" stroke-width="9"/>
+            <polygon points="155,160 485,112 496,158 166,206" fill="#ff2d87" stroke="#07080c" stroke-width="8"/>
+            <line x1="255" y1="215" x2="415" y2="215" stroke="#f5b800" stroke-width="12" stroke-linecap="round"/>
+          `; break;
+        case 'tablet':
+          art = `
+            <rect x="200" y="74" width="240" height="280" rx="26" fill="#090b12" stroke="#00d4ff" stroke-width="10"/>
+            <rect x="226" y="106" width="188" height="206" rx="10" fill="#1e1b4b"/>
+            <circle cx="320" cy="209" r="42" fill="none" stroke="#ff2d87" stroke-width="10"/>
+            <circle cx="320" cy="332" r="10" fill="#f5b800"/>
+          `; break;
+        case 'console':
+          art = `
+            <rect x="135" y="142" width="370" height="156" rx="76" fill="#0b0e18" stroke="#ff2d87" stroke-width="10"/>
+            <rect x="192" y="208" width="76" height="24" rx="6" fill="#00d4ff"/><rect x="218" y="182" width="24" height="76" rx="6" fill="#00d4ff"/>
+            <circle cx="408" cy="198" r="18" fill="#f5b800"/><circle cx="448" cy="236" r="18" fill="#22c55e"/>
+          `; break;
+        case 'bowling':
+          art = `
+            <circle cx="255" cy="264" r="68" fill="#0b0e18" stroke="#00d4ff" stroke-width="9"/>
+            <circle cx="238" cy="244" r="9" fill="#f5b800"/><circle cx="268" cy="240" r="9" fill="#f5b800"/><circle cx="255" cy="268" r="9" fill="#f5b800"/>
+            <ellipse cx="385" cy="222" rx="34" ry="86" fill="#f8fafc" stroke="#07080c" stroke-width="9"/>
+            <rect x="355" y="184" width="60" height="18" fill="#ff2d87"/>
+          `; break;
         case 'cash':
           art = `
             <rect x="130" y="95" width="380" height="190" rx="18" fill="#166534" stroke="#86efac" stroke-width="8" transform="rotate(-5 320 190)"/>
@@ -801,10 +867,11 @@
             <circle cx="510" cy="108" r="64" fill="${p.accent}" opacity="0.82"/>
           `;
       }
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.c1}"/><stop offset="100%" stop-color="${p.c2}"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/>${art}</svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.c1}"/><stop offset="100%" stop-color="${p.c2}"/></linearGradient></defs><rect width="640" height="380" fill="url(#g)"/><circle cx="520" cy="84" r="92" fill="${p.accent}" opacity="0.22"/>${art}</svg>`;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
+    function makeGtaRewardPosterSvg(artKey) { return makeRewardIllustrationSvg(artKey); }
     function makePosterSvg(artKey) { return makeRewardIllustrationSvg(artKey); }
 
     function applySectionPosters() {
@@ -831,16 +898,14 @@
     ];
 
     const DEFAULT_REWARDS = [
+      { id: 'elegir_cena', title: 'Elegir la cena', tag: 'Mesa VIP', cost: 480, art: 'pizza' },
+      { id: 'dia_libre', title: 'Dia libre de tareas', tag: 'Comodin', cost: 350, art: 'star' },
+      { id: 'ir_cine', title: 'Ir al cine', tag: 'Plan Familia', cost: 850, art: 'clapper' },
+      { id: 'h_tablet', title: '1h de tablet', tag: 'Arcade VIP', cost: 350, art: 'tablet' },
+      { id: 'h_consola', title: '1h de consola', tag: 'Gaming', cost: 350, art: 'console' },
+      { id: 'bolos', title: '1 partida de bolos', tag: 'Salida', cost: 870, art: 'bowling' },
       { id: 'premio_5euro', title: 'Vale 5 EUR', tag: 'Efectivo', cost: 3500, art: 'cash' },
-      { id: 'premio_10euro', title: 'Vale 10 EUR', tag: 'Super Premio', cost: 7000, art: 'vip' },
-      { id: 'cine_noche', title: 'Cine en Casa', tag: 'Plan Familia', cost: 1800, art: 'cinema' },
-      { id: 'gaming_60', title: '60 Min Gaming', tag: 'Arcade VIP', cost: 1400, art: 'gaming' },
-      { id: 'cena_elegir', title: 'Cena a Elegir', tag: 'Mesa VIP', cost: 2400, art: 'dinner' },
-      { id: 'dia_libre', title: 'Dia Sin Tareas', tag: 'Comodin', cost: 4200, art: 'crown' },
-      { id: 'paseo_bici', title: 'Ruta Bici / Patin', tag: 'Calle', cost: 1200, art: 'bike' },
-      { id: 'helado_vip', title: 'Helado o Batido', tag: 'Extra', cost: 950, art: 'icecream' },
-      { id: 'desayuno_cama', title: 'Desayuno VIP', tag: 'Fin de Semana', cost: 2600, art: 'breakfast' },
-      { id: 'pase_finde', title: 'Pase Fin de Semana', tag: 'Leyenda', cost: 9500, art: 'weekend' }
+      { id: 'premio_10euro', title: 'Vale 10 EUR', tag: 'Super Premio', cost: 7000, art: 'vip' }
     ];
 
     function loadMissions() {
@@ -850,10 +915,10 @@
     function saveMissions(list) { localStorage.setItem('fp_missions_v2', JSON.stringify(list)); }
 
     function loadRewards() {
-      try { const raw = localStorage.getItem('fp_rewards_v3'); return raw ? JSON.parse(raw) : DEFAULT_REWARDS.slice(); }
+      try { const raw = localStorage.getItem('fp_rewards_v4'); return raw ? JSON.parse(raw) : DEFAULT_REWARDS.slice(); }
       catch (_) { return DEFAULT_REWARDS.slice(); }
     }
-    function saveRewards(list) { localStorage.setItem('fp_rewards_v3', JSON.stringify(list)); }
+    function saveRewards(list) { localStorage.setItem('fp_rewards_v4', JSON.stringify(list)); }
 
     function loadEventState() {
       try {
@@ -965,20 +1030,20 @@
         const rewards = loadRewards();
         grid.classList.remove('hidden');
         grid.innerHTML = rewards.map(r => {
-          const p = ART_PALETTES[r.art] || ART_PALETTES.vip;
+          const artKey = detectRewardArtKey(r);
+          const p = GTA_REWARD_ARTS[artKey] || ART_PALETTES[artKey] || ART_PALETTES.vip;
           const cleanTitle = stripEmojis(r.title);
+          const cleanTag = stripEmojis(r.tag || p.tag || 'VIP');
           return `
-            <div class="poster-card rounded-xl p-3.5 flex flex-col justify-between h-44" style="background: linear-gradient(145deg, ${p.c1}, ${p.c2});">
-              <img src="${makeRewardIllustrationSvg(r.art)}" alt="${cleanTitle}" class="poster-img">
+            <div class="poster-card rounded-xl p-3.5 flex flex-col justify-between h-48" style="background: linear-gradient(145deg, ${p.c1}, ${p.c2});">
+              <img src="${makeGtaRewardPosterSvg(artKey)}" alt="${cleanTitle}" class="poster-img">
               <div class="poster-overlay"></div>
-              <div class="relative z-10">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[9px] uppercase tracking-widest text-gta-gold font-bold truncate">${stripEmojis(r.tag)}</span>
-                  <span class="px-1 py-0.5 bg-black/70 text-[8px] font-bold text-white">${p.tag}</span>
-                </div>
-                <h3 class="font-gta text-2xl text-white text-shadow-gta leading-tight mt-1 uppercase">${cleanTitle}</h3>
+              <div class="relative z-10 flex items-center justify-between gap-1">
+                <span class="text-[9px] uppercase tracking-widest text-gta-gold font-bold truncate">${cleanTag}</span>
+                <span class="px-1.5 py-0.5 bg-black/75 border border-white/15 text-[8px] font-bold text-white">${p.tag || 'GTA'}</span>
               </div>
               <div class="relative z-10 space-y-1.5">
+                <h3 class="font-gta text-2xl text-white text-shadow-gta leading-tight uppercase">${cleanTitle}</h3>
                 <span class="block text-xs font-bold text-gta-gold">${Number(r.cost || 0).toLocaleString('es-ES')} PTS</span>
                 <button onclick="redeemReward('${r.id}', ${Number(r.cost || 0)}, '${cleanTitle.replace(/'/g, '')}')" class="w-full py-1.5 bg-gta-gold text-black font-bold text-[11px] uppercase rounded-sm">Canjear</button>
               </div>
@@ -988,14 +1053,18 @@
 
         const mgr = document.getElementById('rewardArtManagerList');
         if (mgr) {
-          mgr.innerHTML = rewards.map((r, i) => `
-            <div class="flex items-center justify-between gap-2 bg-black/40 px-2.5 py-1.5 rounded border border-white/10 text-xs">
-              <span class="truncate text-zinc-200">${stripEmojis(r.title)}</span>
-              <select onchange="changeRewardArt(${i}, this.value)" class="bg-zinc-900 border border-white/15 rounded px-1.5 py-1 text-[11px]">
-                ${Object.keys(ART_PALETTES).map(k => `<option value="${k}" ${r.art === k ? 'selected' : ''}>${k.toUpperCase()}</option>`).join('')}
-              </select>
-            </div>
-          `).join('');
+          const allArts = { ...GTA_REWARD_ARTS, ...ART_PALETTES };
+          mgr.innerHTML = rewards.map((r, i) => {
+            const curArt = detectRewardArtKey(r);
+            return `
+              <div class="flex items-center justify-between gap-2 bg-black/40 px-2.5 py-1.5 rounded border border-white/10 text-xs">
+                <span class="truncate text-zinc-200">${stripEmojis(r.title)}</span>
+                <select onchange="changeRewardArt(${i}, this.value)" class="bg-zinc-900 border border-white/15 rounded px-1.5 py-1 text-[11px]">
+                  ${Object.keys(allArts).map(k => `<option value="${k}" ${curArt === k ? 'selected' : ''}>${k.toUpperCase()}</option>`).join('')}
+                </select>
+              </div>
+            `;
+          }).join('');
         }
       } finally {
         isRenderingRewards = false;
