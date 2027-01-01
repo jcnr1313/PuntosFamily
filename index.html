@@ -151,11 +151,12 @@
         </button>
         <div class="flex items-center gap-1.5 bg-white/5 px-2 py-1 rounded border border-white/10">
           <div id="currentAvatar" class="w-7 h-7 rounded border border-gta-gold/50 bg-gta-gold/15 flex items-center justify-center overflow-hidden shrink-0"></div>
-          <select id="userSelect" onchange="if(window.handleUserSelectChange) handleUserSelectChange(this); syncUserAvatar(); syncHud();" class="bg-transparent text-xs font-bold uppercase outline-none cursor-pointer max-w-[92px] text-white">
-            <option value="papa">PAPÁ</option>
-            <option value="mama">MAMÁ</option>
-            <option value="joan">JOAN</option>
-            <option value="martina">MARTINA</option>
+          <span id="playerBadgeTag" class="px-1 py-0.5 rounded bg-gta-gold text-black font-gta text-xs leading-none tracking-wider">P1</span>
+          <select id="userSelect" onchange="if(window.handleUserSelectChange) handleUserSelectChange(this); syncUserAvatar(); syncHud();" class="bg-transparent text-xs font-bold uppercase outline-none cursor-pointer max-w-[82px] text-white">
+            <option value="papa">P1 · PAPÁ</option>
+            <option value="mama">P2 · MAMÁ</option>
+            <option value="joan">P3 · JOAN</option>
+            <option value="martina">P4 · MARTINA</option>
           </select>
         </div>
       </div>
@@ -175,7 +176,7 @@
     <!-- 1. INICIO -->
     <section id="tab-home" class="space-y-4">
 
-      <!-- JEFE FINAL CO-OP (ESTILO PÓSTER GTA) -->
+      <!-- JEFE FINAL CO-OP -->
       <div class="poster-card rounded-xl h-44 flex flex-col justify-end p-4 border-gta-pink/40">
         <img id="posterBossImg" alt="Jefe final" class="poster-img">
         <div class="poster-overlay"></div>
@@ -201,7 +202,7 @@
         </div>
       </div>
 
-      <!-- ZONA DE MINIJUEGOS (ESTILO PÓSTER GTA) -->
+      <!-- ZONA DE MINIJUEGOS -->
       <div onclick="switchTab('arcade')" class="poster-card rounded-xl h-32 p-4 flex items-end justify-between cursor-pointer">
         <img id="posterArcadeBannerImg" alt="Zona de minijuegos" class="poster-img">
         <div class="poster-overlay"></div>
@@ -215,7 +216,7 @@
         </span>
       </div>
 
-      <!-- MISIÓN DIARIA (ESTILO PÓSTER GTA) -->
+      <!-- MISIÓN DIARIA -->
       <div class="poster-card rounded-xl h-36 flex flex-col justify-end p-4">
         <img id="posterDailyImg" alt="Misión diaria" class="poster-img">
         <div class="poster-overlay"></div>
@@ -261,11 +262,11 @@
         <div id="tasksGrid" class="hidden grid-cols-2 gap-2.5 pt-2"></div>
       </div>
 
-      <!-- RANKING CON RETRATOS GTA -->
+      <!-- RANKING PLAYERS GTA -->
       <div class="bg-gta-card border border-white/10 rounded-xl p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h3 class="font-gta text-xl tracking-wider uppercase text-gta-gold">Ranking Mensual</h3>
-          <span id="activityCount" class="text-[10px] font-mono text-zinc-400">TOP FAMILIA</span>
+          <h3 class="font-gta text-xl tracking-wider uppercase text-gta-gold">Players · Ranking</h3>
+          <span id="activityCount" class="text-[10px] font-mono text-zinc-400">SQUAD</span>
         </div>
         <div id="leaderboardList" class="grid grid-cols-2 gap-2 text-xs"></div>
       </div>
@@ -332,7 +333,7 @@
       </div>
     </section>
 
-    <!-- 3. TIENDA / PREMIOS EN FORMATO PÓSTER (SIEMPRE VISIBLE) -->
+    <!-- 3. TIENDA / PREMIOS CON ILUSTRACIÓN GTA -->
     <section id="tab-rewards" class="space-y-4 hidden">
       <div class="flex items-center justify-between">
         <div>
@@ -360,9 +361,9 @@
           <button onclick="if(window.lockManager) lockManager(); else lockLocalManager();" class="px-3 py-1 bg-white/10 rounded text-xs uppercase">Bloquear</button>
         </div>
 
-        <!-- Retratos GTA por Usuario -->
+        <!-- Retratos GTA Players -->
         <div class="bg-gta-card border border-gta-cyan/35 rounded-xl p-4 space-y-2.5">
-          <h3 class="font-gta text-xl uppercase text-gta-cyan">Retratos GTA (Papá, Mamá, Joan, Martina)</h3>
+          <h3 class="font-gta text-xl uppercase text-gta-cyan">Players GTA (P1–P4)</h3>
           <div id="userAvatarManagerList" class="space-y-2"></div>
           <div class="pt-2 border-t border-white/10 space-y-1.5">
             <label class="block text-[10px] uppercase tracking-wider text-zinc-400">Retrato personalizado (URL o data:image)</label>
@@ -419,18 +420,22 @@
           <div class="grid grid-cols-2 gap-2">
             <input id="newRewardCost" type="number" value="2200" class="bg-black/50 border border-white/15 px-3 py-2 rounded text-xs" placeholder="Coste PTS">
             <select id="newRewardArt" class="bg-black/50 border border-white/15 px-2.5 py-2 rounded text-xs">
-              <option value="cash">Arte: Efectivo</option>
-              <option value="vip">Arte: VIP Dorado</option>
-              <option value="city">Arte: Plan Ciudad</option>
-              <option value="arcade">Arte: Gaming</option>
-              <option value="table">Arte: Comida</option>
-              <option value="boss">Arte: Pase Especial</option>
+              <option value="cash">Arte: Billetes GTA</option>
+              <option value="vip">Arte: Pase VIP</option>
+              <option value="cinema">Arte: Cine</option>
+              <option value="gaming">Arte: Gaming</option>
+              <option value="dinner">Arte: Cena VIP</option>
+              <option value="crown">Arte: Comodín</option>
+              <option value="bike">Arte: Bici / Patín</option>
+              <option value="icecream">Arte: Helado</option>
+              <option value="breakfast">Arte: Desayuno</option>
+              <option value="weekend">Arte: Fin de Semana</option>
             </select>
           </div>
           <button onclick="addCustomReward()" class="w-full py-2 bg-gta-money text-black font-bold text-xs uppercase rounded">Añadir Premio</button>
 
           <div class="pt-2 border-t border-white/10 space-y-2">
-            <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Cambiar Arte de Premios</p>
+            <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Cambiar Ilustración de Premios</p>
             <div id="rewardArtManagerList" class="space-y-1.5"></div>
           </div>
         </div>
@@ -553,6 +558,9 @@
   </nav>
 
   <script>
+    const EMOJI_STRIP_RE = /[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu;
+    function stripEmojis(str) { return String(str || '').replace(EMOJI_STRIP_RE, '').replace(/\s{2,}/g, ' ').trim(); }
+
     // ---------- ICONO DE WEBAPP ESTILO GTA ----------
     function makeAppIconSvg() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -582,27 +590,44 @@
       if (hdr) hdr.innerHTML = `<img src="${src}" alt="FamilyPoints" class="w-full h-full object-cover">`;
     }
 
-    // ---------- RETRATOS GTA POR USUARIO (PAPÁ, MAMÁ, JOAN, MARTINA) ----------
-    const GTA_PORTRAITS = {
-      papa_gta:    { label: 'PAPA',    bg: '#f5b800', fg: '#07080c', visor: '#00d4ff', hair: '#18181b' },
-      mama_gta:    { label: 'MAMA',    bg: '#ff2d87', fg: '#07080c', visor: '#ffe169', hair: '#3b0764' },
-      joan_gta:    { label: 'JOAN',    bg: '#00d4ff', fg: '#07080c', visor: '#ff2d87', hair: '#090b12' },
-      martina_gta: { label: 'MARTINA', bg: '#a855f7', fg: '#ffffff', visor: '#22c55e', hair: '#451a03' },
-      ace_gta:     { label: 'ACE',     bg: '#22c55e', fg: '#07080c', visor: '#f5b800', hair: '#11131b' }
+    // ---------- PLAYERS GTA (P1 PAPÁ, P2 MAMÁ, P3 JOAN, P4 MARTINA) ----------
+    const PLAYERS_META = {
+      papa:    { slot: 'P1', name: 'PAPÁ',    bg: '#f5b800', fg: '#07080c', visor: '#00d4ff', hair: '#18181b' },
+      mama:    { slot: 'P2', name: 'MAMÁ',    bg: '#ff2d87', fg: '#07080c', visor: '#ffe169', hair: '#3b0764' },
+      joan:    { slot: 'P3', name: 'JOAN',    bg: '#00d4ff', fg: '#07080c', visor: '#ff2d87', hair: '#090b12' },
+      martina: { slot: 'P4', name: 'MARTINA', bg: '#a855f7', fg: '#ffffff', visor: '#22c55e', hair: '#451a03' }
     };
 
-    function makePortraitSvg(key) {
-      const p = GTA_PORTRAITS[key] || GTA_PORTRAITS.papa_gta;
+    function makePlayerPortraitSvg(playerId, styleKey) {
+      const base = PLAYERS_META[playerId] || PLAYERS_META.papa;
+      const palette = {
+        papa_gta:    { bg: '#f5b800', visor: '#00d4ff', hair: '#18181b' },
+        mama_gta:    { bg: '#ff2d87', visor: '#ffe169', hair: '#3b0764' },
+        joan_gta:    { bg: '#00d4ff', visor: '#ff2d87', hair: '#090b12' },
+        martina_gta: { bg: '#a855f7', visor: '#22c55e', hair: '#451a03' },
+        ace_gta:     { bg: '#22c55e', visor: '#f5b800', hair: '#11131b' }
+      }[styleKey] || base;
+
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.bg}"/><stop offset="100%" stop-color="#11131b"/></linearGradient></defs>
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${palette.bg}"/><stop offset="100%" stop-color="#0b0e18"/></linearGradient></defs>
         <rect width="120" height="120" fill="url(#bg)"/>
-        <polygon points="0,120 24,74 96,74 120,120" fill="#090b12"/>
-        <circle cx="60" cy="52" r="24" fill="#f3c6a5" stroke="#090b12" stroke-width="4"/>
-        <path d="M35 48 Q60 16 85 48 Z" fill="${p.hair}"/>
-        <rect x="40" y="45" width="40" height="11" rx="3" fill="${p.visor}" stroke="#090b12" stroke-width="3"/>
-        <text x="60" y="110" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="18" fill="${p.fg}" letter-spacing="2">${p.label}</text>
+        <polygon points="0,120 22,74 98,74 120,120" fill="#090b12"/>
+        <circle cx="60" cy="51" r="24" fill="#f3c6a5" stroke="#090b12" stroke-width="4"/>
+        <path d="M35 47 Q60 15 85 47 Z" fill="${palette.hair}"/>
+        <rect x="39" y="44" width="42" height="12" rx="3" fill="${palette.visor}" stroke="#090b12" stroke-width="3"/>
+        <rect x="8" y="8" width="38" height="22" rx="4" fill="#07080c" stroke="#f5b800" stroke-width="2"/>
+        <text x="27" y="24" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="16" fill="#f5b800">${base.slot}</text>
+        <text x="60" y="111" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="18" fill="#ffffff" letter-spacing="2">${base.name}</text>
       </svg>`;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function normalizePlayerKey(raw) {
+      const v = String(raw || '').toLowerCase();
+      if (v.includes('mama') || v.includes('2')) return 'mama';
+      if (v.includes('joan') || v.includes('3')) return 'joan';
+      if (v.includes('martina') || v.includes('4')) return 'martina';
+      return 'papa';
     }
 
     function loadUserAvatars() {
@@ -612,40 +637,54 @@
       } catch (_) { return { papa: 'papa_gta', mama: 'mama_gta', joan: 'joan_gta', martina: 'martina_gta' }; }
     }
     function saveUserAvatars(map) { localStorage.setItem('fp_user_avatars_v2', JSON.stringify(map)); }
-    function getAvatarSrc(val) {
-      if (!val) return makePortraitSvg('papa_gta');
-      if (val.startsWith('http://') || val.startsWith('https://') || val.startsWith('data:image/')) return val;
-      return makePortraitSvg(val);
+    function getPlayerAvatarSrc(playerId, val) {
+      if (val && (val.startsWith('http://') || val.startsWith('https://') || val.startsWith('data:image/'))) return val;
+      return makePlayerPortraitSvg(playerId, val || (playerId + '_gta'));
     }
-    function syncUserAvatar() {
+
+    function sanitizePlayerSelect() {
       const sel = document.getElementById('userSelect');
-      const key = (sel?.value || 'papa').toLowerCase();
-      const map = loadUserAvatars();
-      const defaultKey = key.includes('mama') ? 'mama_gta' : key.includes('joan') ? 'joan_gta' : key.includes('martina') ? 'martina_gta' : 'papa_gta';
-      const src = getAvatarSrc(map[key] || defaultKey);
-      const box = document.getElementById('currentAvatar');
-      if (box) box.innerHTML = `<img src="${src}" alt="Avatar" class="w-full h-full object-cover">`;
+      if (!sel) return;
+      Array.from(sel.options).forEach(opt => {
+        const p = normalizePlayerKey(opt.value || opt.textContent);
+        const meta = PLAYERS_META[p];
+        opt.textContent = `${meta.slot} · ${meta.name}`;
+      });
     }
+
+    function syncUserAvatar() {
+      sanitizePlayerSelect();
+      const sel = document.getElementById('userSelect');
+      const pKey = normalizePlayerKey(sel?.value || 'papa');
+      const meta = PLAYERS_META[pKey];
+      const badge = document.getElementById('playerBadgeTag');
+      if (badge) { badge.textContent = meta.slot; badge.style.backgroundColor = meta.bg; badge.style.color = '#07080c'; }
+      const map = loadUserAvatars();
+      const box = document.getElementById('currentAvatar');
+      if (box) box.innerHTML = `<img src="${getPlayerAvatarSrc(pKey, map[pKey])}" alt="${meta.name}" class="w-full h-full object-cover">`;
+    }
+
     function renderAvatarManager() {
       const container = document.getElementById('userAvatarManagerList');
       if (!container) return;
-      const users = [
-        { id: 'papa', name: 'Papá' },
-        { id: 'mama', name: 'Mamá' },
-        { id: 'joan', name: 'Joan' },
-        { id: 'martina', name: 'Martina' }
-      ];
       const map = loadUserAvatars();
-      container.innerHTML = users.map(u => {
-        const cur = map[u.id] || (u.id + '_gta');
+      container.innerHTML = Object.entries(PLAYERS_META).map(([id, meta]) => {
+        const cur = map[id] || (id + '_gta');
         return `
           <div class="flex items-center justify-between gap-2 bg-black/40 p-2 rounded border border-white/10">
             <div class="flex items-center gap-2 min-w-0">
-              <img src="${getAvatarSrc(cur)}" alt="" class="w-8 h-8 rounded object-cover border border-white/20 shrink-0">
-              <span class="text-xs font-bold uppercase truncate">${u.name}</span>
+              <img src="${getPlayerAvatarSrc(id, cur)}" alt="" class="w-9 h-9 rounded object-cover border border-white/20 shrink-0">
+              <div class="min-w-0">
+                <span class="text-[10px] font-gta px-1.5 py-0.5 rounded bg-gta-gold text-black mr-1">${meta.slot}</span>
+                <span class="text-xs font-bold uppercase">${meta.name}</span>
+              </div>
             </div>
-            <select onchange="setUserAvatar('${u.id}', this.value)" class="bg-zinc-900 border border-white/15 rounded px-2 py-1 text-[11px]">
-              ${Object.entries(GTA_PORTRAITS).map(([k, v]) => `<option value="${k}" ${cur === k ? 'selected' : ''}>${v.label}</option>`).join('')}
+            <select onchange="setUserAvatar('${id}', this.value)" class="bg-zinc-900 border border-white/15 rounded px-2 py-1 text-[11px]">
+              <option value="papa_gta" ${cur === 'papa_gta' ? 'selected' : ''}>P1 STYLE</option>
+              <option value="mama_gta" ${cur === 'mama_gta' ? 'selected' : ''}>P2 STYLE</option>
+              <option value="joan_gta" ${cur === 'joan_gta' ? 'selected' : ''}>P3 STYLE</option>
+              <option value="martina_gta" ${cur === 'martina_gta' ? 'selected' : ''}>P4 STYLE</option>
+              <option value="ace_gta" ${cur === 'ace_gta' ? 'selected' : ''}>ACE NEON</option>
               ${cur.startsWith('http') || cur.startsWith('data:') ? `<option value="${cur}" selected>CUSTOM</option>` : ''}
             </select>
           </div>
@@ -656,19 +695,16 @@
       const map = loadUserAvatars();
       map[userId] = value;
       saveUserAvatars(map);
-      syncUserAvatar();
-      renderAvatarManager();
-      renderLeaderboard();
-      playSfx('click');
+      syncUserAvatar(); renderAvatarManager(); renderLeaderboard(); playSfx('click');
     }
     function applyCustomAvatarToCurrentUser() {
       const url = (document.getElementById('customAvatarUrl').value || '').trim();
       if (!url) return;
-      setUserAvatar((document.getElementById('userSelect')?.value || 'papa').toLowerCase(), url);
+      setUserAvatar(normalizePlayerKey(document.getElementById('userSelect')?.value || 'papa'), url);
       document.getElementById('customAvatarUrl').value = '';
     }
 
-    // ---------- ARTE EMBEDIDO ESTILO PÓSTER GTA ----------
+    // ---------- ARTE PÓSTER GTA + DIBUJOS DE PREMIOS (SIN EMOJIS) ----------
     const ART_PALETTES = {
       city:      { c1: '#2a1040', c2: '#b85d19', accent: '#ff2d87', tag: 'VICE' },
       bed:       { c1: '#273c4f', c2: '#6e5a39', accent: '#f5b800', tag: 'BED' },
@@ -681,54 +717,87 @@
       halloween: { c1: '#1e102e', c2: '#9a3412', accent: '#f97316', tag: 'HORROR' },
       easter:    { c1: '#1d2b4f', c2: '#7e22ce', accent: '#38bdf8', tag: 'SPRING' },
       cash:      { c1: '#072919', c2: '#14532d', accent: '#22c55e', tag: 'CASH' },
-      vip:       { c1: '#2e1a05', c2: '#713f12', accent: '#f5b800', tag: 'VIP' }
+      vip:       { c1: '#2e1a05', c2: '#713f12', accent: '#f5b800', tag: 'VIP' },
+      cinema:    { c1: '#280d2c', c2: '#701a75', accent: '#f5b800', tag: 'CINE' },
+      gaming:    { c1: '#111842', c2: '#0369a1', accent: '#00d4ff', tag: 'PAD' },
+      dinner:    { c1: '#3b1d12', c2: '#9a3412', accent: '#f5b800', tag: 'MENU' },
+      crown:     { c1: '#2a1604', c2: '#92400e', accent: '#ffe169', tag: 'WILD' },
+      bike:      { c1: '#0f2942', c2: '#0e7490', accent: '#22c55e', tag: 'TURBO' },
+      icecream:  { c1: '#3b0f2c', c2: '#be185d', accent: '#38bdf8', tag: 'SWEET' },
+      breakfast: { c1: '#38240c', c2: '#b45309', accent: '#fde047', tag: 'VIP' },
+      weekend:   { c1: '#1a0b2e', c2: '#9d174d', accent: '#f5b800', tag: 'PASS' }
     };
 
-    function makePosterSvg(artKey) {
-      const p = ART_PALETTES[artKey] || ART_PALETTES.city;
-      let shapes = '';
-      if (artKey === 'city' || artKey === 'xmas' || artKey === 'halloween' || artKey === 'easter') {
-        shapes = `
-          <circle cx="510" cy="108" r="64" fill="${p.accent}" opacity="0.82"/>
-          <polygon points="0,360 120,165 230,360" fill="#090c14" opacity="0.72"/>
-          <rect x="260" y="130" width="90" height="230" fill="#111625" opacity="0.88"/>
-          <rect x="385" y="175" width="105" height="185" fill="#181f33" opacity="0.82"/>
-          <path d="M0 325 L640 278 L640 360 L0 360 Z" fill="${p.accent}" opacity="0.32"/>
-        `;
-      } else if (artKey === 'bed') {
-        shapes = `
-          <rect x="75" y="170" width="490" height="135" rx="18" fill="#fff" opacity="0.16"/>
-          <rect x="120" y="128" width="165" height="58" rx="12" fill="${p.accent}" opacity="0.45"/>
-          <rect x="335" y="128" width="165" height="58" rx="12" fill="#fff" opacity="0.24"/>
-        `;
-      } else if (artKey === 'table') {
-        shapes = `
-          <ellipse cx="320" cy="238" rx="240" ry="68" fill="#000" opacity="0.38"/>
-          <circle cx="195" cy="230" r="38" fill="none" stroke="${p.accent}" stroke-width="5" opacity="0.78"/>
-          <circle cx="320" cy="230" r="38" fill="none" stroke="#fff" stroke-width="5" opacity="0.55"/>
-          <circle cx="445" cy="230" r="38" fill="none" stroke="${p.accent}" stroke-width="5" opacity="0.78"/>
-        `;
-      } else if (artKey === 'arcade') {
-        shapes = `
-          <rect x="85" y="80" width="125" height="205" rx="10" fill="none" stroke="#00d4ff" stroke-width="6" opacity="0.8"/>
-          <rect x="255" y="55" width="130" height="230" rx="10" fill="none" stroke="#ff2d87" stroke-width="6" opacity="0.82"/>
-          <rect x="430" y="85" width="125" height="200" rx="10" fill="none" stroke="#f5b800" stroke-width="6" opacity="0.8"/>
-        `;
-      } else if (artKey === 'boss') {
-        shapes = `
-          <polygon points="320,38 560,295 80,295" fill="none" stroke="#ff2d87" stroke-width="6" opacity="0.42"/>
-          <circle cx="320" cy="185" r="78" fill="#07080c" opacity="0.65" stroke="#f5b800" stroke-width="5"/>
-          <polygon points="320,122 356,185 320,248 284,185" fill="#f5b800" opacity="0.75"/>
-        `;
-      } else {
-        shapes = `
-          <polygon points="0,360 320,115 640,360" fill="${p.accent}" opacity="0.22"/>
-          <rect x="140" y="100" width="360" height="16" rx="4" fill="${p.accent}" opacity="0.65"/>
-        `;
+    function makeRewardIllustrationSvg(artKey) {
+      const p = ART_PALETTES[artKey] || ART_PALETTES.vip;
+      let art = '';
+      switch (artKey) {
+        case 'cash':
+          art = `
+            <rect x="130" y="95" width="380" height="190" rx="18" fill="#166534" stroke="#86efac" stroke-width="8" transform="rotate(-5 320 190)"/>
+            <circle cx="320" cy="190" r="56" fill="#22c55e" stroke="#052e16" stroke-width="6"/>
+            <text x="320" y="213" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="68" fill="#052e16">$</text>
+          `; break;
+        case 'vip':
+          art = `
+            <rect x="115" y="96" width="410" height="184" rx="22" fill="#11131b" stroke="#f5b800" stroke-width="8"/>
+            <polygon points="320,118 345,165 398,173 359,209 369,262 320,236 271,262 281,209 242,173 295,165" fill="#f5b800"/>
+          `; break;
+        case 'cinema':
+          art = `
+            <polygon points="210,105 430,105 395,295 245,295" fill="#ff2d87" stroke="#07080c" stroke-width="7"/>
+            <circle cx="245" cy="98" r="34" fill="#fde047"/><circle cx="320" cy="84" r="40" fill="#fff"/><circle cx="395" cy="98" r="34" fill="#fde047"/>
+          `; break;
+        case 'gaming':
+          art = `
+            <rect x="150" y="128" width="340" height="132" rx="64" fill="#0f172a" stroke="#00d4ff" stroke-width="8"/>
+            <rect x="195" y="182" width="66" height="22" rx="4" fill="#f5b800"/><rect x="217" y="160" width="22" height="66" rx="4" fill="#f5b800"/>
+            <circle cx="400" cy="176" r="16" fill="#ff2d87"/><circle cx="436" cy="208" r="16" fill="#22c55e"/>
+          `; break;
+        case 'dinner':
+          art = `
+            <circle cx="320" cy="192" r="98" fill="#11131b" stroke="#f5b800" stroke-width="8"/>
+            <circle cx="320" cy="192" r="68" fill="none" stroke="#00d4ff" stroke-width="5"/>
+            <rect x="156" y="110" width="14" height="164" rx="6" fill="#e4e4e7"/><rect x="470" y="110" width="14" height="164" rx="6" fill="#f5b800"/>
+          `; break;
+        case 'crown':
+          art = `
+            <polygon points="150,268 185,120 265,205 320,104 375,205 455,120 490,268" fill="#f5b800" stroke="#07080c" stroke-width="8"/>
+            <rect x="150" y="264" width="340" height="28" rx="6" fill="#ff2d87"/>
+          `; break;
+        case 'bike':
+          art = `
+            <circle cx="195" cy="236" r="66" fill="none" stroke="#00d4ff" stroke-width="12"/>
+            <circle cx="445" cy="236" r="66" fill="none" stroke="#00d4ff" stroke-width="12"/>
+            <path d="M195 236 L300 236 L385 138 L445 236 M300 236 L268 148 L395 148" fill="none" stroke="#f5b800" stroke-width="12" stroke-linejoin="round"/>
+          `; break;
+        case 'icecream':
+          art = `
+            <polygon points="235,196 405,196 320,338" fill="#d97706" stroke="#07080c" stroke-width="7"/>
+            <circle cx="265" cy="166" r="54" fill="#ff2d87"/><circle cx="375" cy="166" r="54" fill="#00d4ff"/><circle cx="320" cy="128" r="62" fill="#fde047"/>
+          `; break;
+        case 'breakfast':
+          art = `
+            <ellipse cx="320" cy="210" rx="158" ry="86" fill="#f8fafc" stroke="#07080c" stroke-width="7"/>
+            <circle cx="320" cy="210" r="46" fill="#f5b800" stroke="#ea580c" stroke-width="6"/>
+          `; break;
+        case 'weekend':
+          art = `
+            <rect x="135" y="102" width="370" height="176" rx="20" fill="#090b12" stroke="#ff2d87" stroke-width="8"/>
+            <text x="320" y="218" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="96" fill="#f5b800" letter-spacing="10">VIP PASS</text>
+          `; break;
+        default:
+          art = `
+            <polygon points="0,360 120,165 230,360" fill="#090c14" opacity="0.72"/>
+            <rect x="260" y="130" width="90" height="230" fill="#111625" opacity="0.88"/>
+            <circle cx="510" cy="108" r="64" fill="${p.accent}" opacity="0.82"/>
+          `;
       }
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.c1}"/><stop offset="100%" stop-color="${p.c2}"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/>${shapes}</svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.c1}"/><stop offset="100%" stop-color="${p.c2}"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/>${art}</svg>`;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
+
+    function makePosterSvg(artKey) { return makeRewardIllustrationSvg(artKey); }
 
     function applySectionPosters() {
       document.getElementById('posterBossImg').src = makePosterSvg('boss');
@@ -755,14 +824,14 @@
     const DEFAULT_REWARDS = [
       { id: 'premio_5euro', title: 'Vale 5 EUR', tag: 'Efectivo', cost: 3500, art: 'cash' },
       { id: 'premio_10euro', title: 'Vale 10 EUR', tag: 'Super Premio', cost: 7000, art: 'vip' },
-      { id: 'cine_noche', title: 'Cine en Casa', tag: 'Plan Familia', cost: 1800, art: 'city' },
-      { id: 'gaming_60', title: '60 Min Gaming', tag: 'Arcade VIP', cost: 1400, art: 'arcade' },
-      { id: 'cena_elegir', title: 'Cena a Elegir', tag: 'Mesa VIP', cost: 2400, art: 'table' },
-      { id: 'dia_libre', title: 'Dia Sin Tareas', tag: 'Comodin', cost: 4200, art: 'boss' },
-      { id: 'paseo_bici', title: 'Ruta Bici / Patin', tag: 'Calle', cost: 1200, art: 'city' },
-      { id: 'helado_vip', title: 'Helado o Batido', tag: 'Extra', cost: 950, art: 'easter' },
-      { id: 'desayuno_cama', title: 'Desayuno VIP', tag: 'Fin de Semana', cost: 2600, art: 'bed' },
-      { id: 'pase_finde', title: 'Pase Fin de Semana', tag: 'Leyenda', cost: 9500, art: 'xmas' }
+      { id: 'cine_noche', title: 'Cine en Casa', tag: 'Plan Familia', cost: 1800, art: 'cinema' },
+      { id: 'gaming_60', title: '60 Min Gaming', tag: 'Arcade VIP', cost: 1400, art: 'gaming' },
+      { id: 'cena_elegir', title: 'Cena a Elegir', tag: 'Mesa VIP', cost: 2400, art: 'dinner' },
+      { id: 'dia_libre', title: 'Dia Sin Tareas', tag: 'Comodin', cost: 4200, art: 'crown' },
+      { id: 'paseo_bici', title: 'Ruta Bici / Patin', tag: 'Calle', cost: 1200, art: 'bike' },
+      { id: 'helado_vip', title: 'Helado o Batido', tag: 'Extra', cost: 950, art: 'icecream' },
+      { id: 'desayuno_cama', title: 'Desayuno VIP', tag: 'Fin de Semana', cost: 2600, art: 'breakfast' },
+      { id: 'pase_finde', title: 'Pase Fin de Semana', tag: 'Leyenda', cost: 9500, art: 'weekend' }
     ];
 
     function loadMissions() {
@@ -772,10 +841,10 @@
     function saveMissions(list) { localStorage.setItem('fp_missions_v2', JSON.stringify(list)); }
 
     function loadRewards() {
-      try { const raw = localStorage.getItem('fp_rewards_v2'); return raw ? JSON.parse(raw) : DEFAULT_REWARDS.slice(); }
+      try { const raw = localStorage.getItem('fp_rewards_v3'); return raw ? JSON.parse(raw) : DEFAULT_REWARDS.slice(); }
       catch (_) { return DEFAULT_REWARDS.slice(); }
     }
-    function saveRewards(list) { localStorage.setItem('fp_rewards_v2', JSON.stringify(list)); }
+    function saveRewards(list) { localStorage.setItem('fp_rewards_v3', JSON.stringify(list)); }
 
     function loadEventState() {
       try {
@@ -871,27 +940,30 @@
       renderMissions(); playSfx('win');
     }
 
+    let isRenderingRewards = false;
     function renderRewards() {
       const grid = document.getElementById('rewardsGrid');
-      if (!grid) return;
+      if (!grid || isRenderingRewards) return;
+      isRenderingRewards = true;
       const rewards = loadRewards();
       grid.classList.remove('hidden');
       grid.innerHTML = rewards.map(r => {
         const p = ART_PALETTES[r.art] || ART_PALETTES.vip;
+        const cleanTitle = stripEmojis(r.title);
         return `
           <div class="poster-card rounded-xl p-3.5 flex flex-col justify-between h-44" style="background: linear-gradient(145deg, ${p.c1}, ${p.c2});">
-            <img src="${makePosterSvg(r.art)}" alt="${r.title}" class="poster-img">
+            <img src="${makeRewardIllustrationSvg(r.art)}" alt="${cleanTitle}" class="poster-img">
             <div class="poster-overlay"></div>
             <div class="relative z-10">
               <div class="flex items-center justify-between gap-1">
                 <span class="text-[9px] uppercase tracking-widest text-gta-gold font-bold truncate">${r.tag}</span>
                 <span class="px-1 py-0.5 bg-black/70 text-[8px] font-bold text-white">${p.tag}</span>
               </div>
-              <h3 class="font-gta text-2xl text-white text-shadow-gta leading-tight mt-1 uppercase">${r.title}</h3>
+              <h3 class="font-gta text-2xl text-white text-shadow-gta leading-tight mt-1 uppercase">${cleanTitle}</h3>
             </div>
             <div class="relative z-10 space-y-1.5">
-              <span class="block text-xs font-bold text-gta-gold">${r.cost.toLocaleString('es-ES')} PTS</span>
-              <button onclick="redeemReward('${r.id}', ${r.cost}, '${r.title.replace(/'/g, '')}')" class="w-full py-1.5 bg-gta-gold text-black font-bold text-[11px] uppercase rounded-sm">Canjear</button>
+              <span class="block text-xs font-bold text-gta-gold">${Number(r.cost || 0).toLocaleString('es-ES')} PTS</span>
+              <button onclick="redeemReward('${r.id}', ${Number(r.cost || 0)}, '${cleanTitle.replace(/'/g, '')}')" class="w-full py-1.5 bg-gta-gold text-black font-bold text-[11px] uppercase rounded-sm">Canjear</button>
             </div>
           </div>
         `;
@@ -901,13 +973,14 @@
       if (mgr) {
         mgr.innerHTML = rewards.map((r, i) => `
           <div class="flex items-center justify-between gap-2 bg-black/40 px-2.5 py-1.5 rounded border border-white/10 text-xs">
-            <span class="truncate text-zinc-200">${r.title}</span>
+            <span class="truncate text-zinc-200">${stripEmojis(r.title)}</span>
             <select onchange="changeRewardArt(${i}, this.value)" class="bg-zinc-900 border border-white/15 rounded px-1.5 py-1 text-[11px]">
               ${Object.keys(ART_PALETTES).map(k => `<option value="${k}" ${r.art === k ? 'selected' : ''}>${k.toUpperCase()}</option>`).join('')}
             </select>
           </div>
         `).join('');
       }
+      isRenderingRewards = false;
     }
 
     function changeRewardArt(index, art) {
@@ -918,7 +991,7 @@
     }
 
     function addCustomReward() {
-      const title = (document.getElementById('newRewardTitle').value || '').trim();
+      const title = stripEmojis((document.getElementById('newRewardTitle').value || '').trim());
       const cost = Math.max(50, parseInt(document.getElementById('newRewardCost').value || '2000', 10));
       const art = document.getElementById('newRewardArt').value || 'vip';
       if (!title) { alert('Escribe un nombre para el premio.'); return; }
@@ -935,20 +1008,23 @@
       const pts = getCurrentPts();
       const map = loadUserAvatars();
       const members = [
-        { id: 'papa', name: 'PAPÁ', score: pts },
-        { id: 'mama', name: 'MAMÁ', score: Math.max(0, Math.round(pts * 0.8)) },
-        { id: 'joan', name: 'JOAN', score: Math.max(0, Math.round(pts * 0.9)) },
-        { id: 'martina', name: 'MARTINA', score: Math.max(0, Math.round(pts * 0.7)) }
+        { id: 'papa', score: pts },
+        { id: 'mama', score: Math.max(0, Math.round(pts * 0.8)) },
+        { id: 'joan', score: Math.max(0, Math.round(pts * 0.9)) },
+        { id: 'martina', score: Math.max(0, Math.round(pts * 0.7)) }
       ];
-      el.innerHTML = members.map((m, idx) => `
-        <div class="flex items-center gap-2 bg-black/40 p-2 rounded border border-white/10">
-          <img src="${getAvatarSrc(map[m.id] || (m.id + '_gta'))}" alt="${m.name}" class="w-8 h-8 rounded object-cover border border-gta-gold/40 shrink-0">
-          <div class="min-w-0 flex-1">
-            <div class="text-[10px] font-bold text-white truncate">#${idx + 1} ${m.name}</div>
-            <div class="text-[10px] font-mono text-gta-money">$${m.score.toLocaleString('es-ES')}</div>
+      el.innerHTML = members.map(m => {
+        const meta = PLAYERS_META[m.id];
+        return `
+          <div class="flex items-center gap-2 bg-black/40 p-2 rounded border border-white/10">
+            <img src="${getPlayerAvatarSrc(m.id, map[m.id])}" alt="${meta.name}" class="w-9 h-9 rounded object-cover border border-gta-gold/40 shrink-0">
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-bold text-white truncate">${meta.slot} · ${meta.name}</div>
+              <div class="text-[10px] font-mono text-gta-money">$${m.score.toLocaleString('es-ES')}</div>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     // ---------- JEFE FINAL SEMANAL ----------
@@ -1282,14 +1358,24 @@
       }
     }
 
-    // Guardia anti-vacío para #rewardsGrid si app.js lo limpia
-    function watchRewardsGrid() {
+    // Observers anti-emoji y anti-vacío para neutralizar sobrescrituras de app.js
+    function installGuards() {
       const grid = document.getElementById('rewardsGrid');
-      if (!grid || !window.MutationObserver) return;
-      const obs = new MutationObserver(() => {
-        if (!grid.children.length) renderRewards();
-      });
-      obs.observe(grid, { childList: true });
+      if (grid && window.MutationObserver) {
+        new MutationObserver(() => {
+          if (isRenderingRewards) return;
+          const hasEmoji = EMOJI_STRIP_RE.test(grid.textContent || '');
+          const hasPosterImg = !!grid.querySelector('img.poster-img');
+          if (!grid.children.length || hasEmoji || !hasPosterImg) renderRewards();
+        }).observe(grid, { childList: true, subtree: true });
+      }
+      const sel = document.getElementById('userSelect');
+      if (sel && window.MutationObserver) {
+        new MutationObserver(() => {
+          sanitizePlayerSelect();
+          syncUserAvatar();
+        }).observe(sel, { childList: true, characterData: true, subtree: true });
+      }
     }
 
     window.addEventListener('load', () => {
@@ -1300,7 +1386,7 @@
       renderMissions();
       renderRewards();
       renderAvatarManager();
-      watchRewardsGrid();
+      installGuards();
       const k = localStorage.getItem('fp_gemini_key');
       if (k) document.getElementById('geminiKeyInput').value = k;
       syncHud();
