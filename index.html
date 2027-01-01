@@ -235,7 +235,7 @@
         <div class="flex items-center gap-1.5 bg-white/5 px-2 py-1 rounded border border-white/10">
           <div id="currentAvatar" class="w-7 h-7 rounded border border-gta-gold/50 bg-gta-gold/15 flex items-center justify-center overflow-hidden shrink-0"></div>
           <span id="playerBadgeTag" class="px-1 py-0.5 rounded bg-gta-gold text-black font-gta text-xs leading-none tracking-wider">P1</span>
-          <select id="userSelect" onchange="if(window.handleUserSelectChange) handleUserSelectChange(this); syncUserAvatar(); syncHud();" class="bg-transparent text-xs font-bold uppercase outline-none cursor-pointer max-w-[82px] text-white">
+          <select id="userSelect" onchange="if(window.handleUserSelectChange) handleUserSelectChange(this); syncUserAvatar(); syncHud(); syncArcadeBadges();" class="bg-transparent text-xs font-bold uppercase outline-none cursor-pointer max-w-[82px] text-white">
             <option value="papa">P1 · PAPÁ</option>
             <option value="mama">P2 · MAMÁ</option>
             <option value="joan">P3 · JOAN</option>
@@ -292,7 +292,7 @@
         <div class="relative z-10">
           <span class="inline-block px-1.5 py-0.5 bg-gta-cyan text-black text-[9px] font-bold uppercase tracking-widest mb-1">VICE ARCADE CLUB</span>
           <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Zona de Minijuegos</h3>
-          <p class="text-[11px] text-zinc-200">5 minijuegos: Highway Run, Neon Breaker, Sniper, Drift y Cash Drop.</p>
+          <p class="text-[11px] text-zinc-200">5 minijuegos: 1 cobro de puntos al día y coste por partida.</p>
         </div>
         <span class="relative z-10 hud-cut px-3.5 py-2 bg-gta-gold text-black font-gta text-lg tracking-wider uppercase leading-none shrink-0">
           JUGAR
@@ -355,14 +355,14 @@
       </div>
     </section>
 
-    <!-- 2. ARCADE (5 MINIJUEGOS) -->
+    <!-- 2. ARCADE (5 MINIJUEGOS CON COSTE Y LÍMITE DE 1 COBRO) -->
     <section id="tab-arcade" class="space-y-4 hidden">
       <div class="poster-card rounded-xl h-44 flex flex-col justify-end p-4">
         <img id="posterArcadeImg" alt="Arcade" class="poster-img">
         <div class="poster-overlay"></div>
         <div class="relative z-10 flex items-end justify-between">
           <div>
-            <p class="text-[9px] uppercase tracking-[0.22em] text-gta-cyan font-bold">Vice Arcade Club · 5 Juegos</p>
+            <p class="text-[9px] uppercase tracking-[0.22em] text-gta-cyan font-bold">Vice Arcade Club · 1 Cobro / Día</p>
             <h2 class="font-gta text-4xl leading-none text-white text-shadow-gta uppercase">Minijuegos</h2>
           </div>
           <span id="userPointsArcadeTab" class="font-gta text-2xl text-gta-gold text-shadow-gta">0 PTS</span>
@@ -376,13 +376,13 @@
           <img id="posterGameHighwayImg" alt="" class="poster-img">
           <div class="poster-overlay"></div>
           <div class="relative z-10">
-            <span class="text-[9px] uppercase tracking-widest text-gta-gold font-bold">Acción · 3 Carriles</span>
+            <span class="text-[9px] uppercase tracking-widest text-gta-gold font-bold">Coste: 25 PTS · 3 Carriles</span>
             <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Highway Run</h3>
-            <p class="text-[11px] text-zinc-200 mt-0.5">Esquiva el tráfico a toda velocidad y suma puntos.</p>
+            <p class="text-[11px] text-zinc-200 mt-0.5">Esquiva el tráfico y cobra solo en tu 1.ª partida.</p>
           </div>
           <div class="relative z-10 text-right shrink-0">
-            <span class="block font-gta text-2xl text-gta-money text-shadow-gta">+$15–$80</span>
-            <span class="text-[10px] uppercase text-zinc-300">Jugar</span>
+            <span id="arcadeBadge-highway" class="block font-gta text-xl text-gta-money text-shadow-gta">1.ª: +$80</span>
+            <span class="text-[10px] uppercase text-amber-300 font-bold">Jugar (-25)</span>
           </div>
         </button>
 
@@ -390,13 +390,13 @@
           <img id="posterGameBreakerImg" alt="" class="poster-img">
           <div class="poster-overlay"></div>
           <div class="relative z-10">
-            <span class="text-[9px] uppercase tracking-widest text-gta-cyan font-bold">Arcade Clásico</span>
+            <span class="text-[9px] uppercase tracking-widest text-gta-cyan font-bold">Coste: 25 PTS · Arcade</span>
             <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Neon Breaker</h3>
             <p class="text-[11px] text-zinc-200 mt-0.5">Rompe bloques de neón sin dejar caer la bola.</p>
           </div>
           <div class="relative z-10 text-right shrink-0">
-            <span class="block font-gta text-2xl text-gta-money text-shadow-gta">+$10–$75</span>
-            <span class="text-[10px] uppercase text-zinc-300">Jugar</span>
+            <span id="arcadeBadge-breaker" class="block font-gta text-xl text-gta-money text-shadow-gta">1.ª: +$75</span>
+            <span class="text-[10px] uppercase text-amber-300 font-bold">Jugar (-25)</span>
           </div>
         </button>
 
@@ -404,13 +404,13 @@
           <img id="posterGameSniperImg" alt="" class="poster-img">
           <div class="poster-overlay"></div>
           <div class="relative z-10">
-            <span class="text-[9px] uppercase tracking-widest text-gta-pink font-bold">Reflejos · 15 Seg</span>
+            <span class="text-[9px] uppercase tracking-widest text-gta-pink font-bold">Coste: 20 PTS · 15 Seg</span>
             <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Sniper Range</h3>
-            <p class="text-[11px] text-zinc-200 mt-0.5">Acierta dianas móviles en el centro para bonus x2.</p>
+            <p class="text-[11px] text-zinc-200 mt-0.5">Acierta dianas móviles antes de que acabe el reloj.</p>
           </div>
           <div class="relative z-10 text-right shrink-0">
-            <span class="block font-gta text-2xl text-gta-money text-shadow-gta">+$10–$70</span>
-            <span class="text-[10px] uppercase text-zinc-300">Jugar</span>
+            <span id="arcadeBadge-sniper" class="block font-gta text-xl text-gta-money text-shadow-gta">1.ª: +$70</span>
+            <span class="text-[10px] uppercase text-amber-300 font-bold">Jugar (-20)</span>
           </div>
         </button>
 
@@ -418,13 +418,13 @@
           <img id="posterGameDriftImg" alt="" class="poster-img">
           <div class="poster-overlay"></div>
           <div class="relative z-10">
-            <span class="text-[9px] uppercase tracking-widest text-gta-gold font-bold">Motor · 15 Seg</span>
+            <span class="text-[9px] uppercase tracking-widest text-gta-gold font-bold">Coste: 25 PTS · 15 Seg</span>
             <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Vice Drift</h3>
             <p class="text-[11px] text-zinc-200 mt-0.5">Mantén el coche en la zona de neón para subir el combo.</p>
           </div>
           <div class="relative z-10 text-right shrink-0">
-            <span class="block font-gta text-2xl text-gta-money text-shadow-gta">+$15–$85</span>
-            <span class="text-[10px] uppercase text-zinc-300">Jugar</span>
+            <span id="arcadeBadge-drift" class="block font-gta text-xl text-gta-money text-shadow-gta">1.ª: +$85</span>
+            <span class="text-[10px] uppercase text-amber-300 font-bold">Jugar (-25)</span>
           </div>
         </button>
 
@@ -432,13 +432,13 @@
           <img id="posterGameCashImg" alt="" class="poster-img">
           <div class="poster-overlay"></div>
           <div class="relative z-10">
-            <span class="text-[9px] uppercase tracking-widest text-gta-money font-bold">Botín · 15 Seg</span>
+            <span class="text-[9px] uppercase tracking-widest text-gta-money font-bold">Coste: 30 PTS · 15 Seg</span>
             <h3 class="font-gta text-3xl leading-none text-white text-shadow-gta uppercase">Cash Drop</h3>
             <p class="text-[11px] text-zinc-200 mt-0.5">Atrapa fajos verdes y esquiva bombas de neón.</p>
           </div>
           <div class="relative z-10 text-right shrink-0">
-            <span class="block font-gta text-2xl text-gta-money text-shadow-gta">+$15–$90</span>
-            <span class="text-[10px] uppercase text-zinc-300">Jugar</span>
+            <span id="arcadeBadge-cashdrop" class="block font-gta text-xl text-gta-money text-shadow-gta">1.ª: +$90</span>
+            <span class="text-[10px] uppercase text-amber-300 font-bold">Jugar (-30)</span>
           </div>
         </button>
       </div>
@@ -470,6 +470,15 @@
         <div class="flex items-center justify-between">
           <h2 class="font-gta text-3xl uppercase text-white">Control de Padres</h2>
           <button onclick="if(window.lockManager) lockManager(); else lockLocalManager();" class="px-3 py-1 bg-white/10 rounded text-xs uppercase">Bloquear</button>
+        </div>
+
+        <!-- Control Arcade -->
+        <div class="bg-gta-card border border-gta-gold/35 rounded-xl p-4 space-y-2">
+          <h3 class="font-gta text-xl uppercase text-gta-gold">Arcade · Límites de Hoy</h3>
+          <p class="text-[11px] text-zinc-400">Cada juego descuenta su coste al jugar y solo suma puntos en la 1.ª partida del jugador.</p>
+          <button onclick="resetArcadeDailyClaimsForCurrentPlayer()" class="w-full py-2 bg-white/10 hover:bg-white/15 border border-white/15 rounded text-xs font-bold uppercase">
+            Reactivar 1.ª partida con puntos (jugador actual)
+          </button>
         </div>
 
         <!-- Retratos GTA Players -->
@@ -1313,6 +1322,7 @@
         document.getElementById('tab-' + t)?.classList.toggle('hidden', t !== tab);
         document.getElementById('nav-' + t)?.classList.toggle('active', t === tab);
       });
+      if (tab === 'arcade') syncArcadeBadges();
       if (tab === 'rewards') renderRewards();
       if (tab === 'manager') { renderAvatarManager(); renderRewards(); renderMissions(); }
       if (window.setActiveTab) { try { setActiveTab(tab); } catch (_) {} }
@@ -1357,6 +1367,7 @@
       document.getElementById('hudStars').innerHTML = `<span class="text-gta-gold text-sm tracking-widest">${stars}</span>`;
       updateBossHud(pts);
       renderLeaderboard();
+      syncArcadeBadges();
     }
 
     function redeemReward(id, cost, title) {
@@ -1423,7 +1434,6 @@
 
     function buildSimulatedVerdict(missionTitle, maxPoints) {
       const score = 8;
-      const earned = Math.round(maxPoints * 0.8);
       return {
         approved: true,
         score,
@@ -1494,26 +1504,95 @@
       btn.disabled = false; btn.textContent = 'Analizar con IA';
     }
 
-    // ---------- 5 MINIJUEGOS EN CANVAS ----------
+    // ---------- 5 MINIJUEGOS EN CANVAS (COSTE AL JUGAR + 1 COBRO POR JUEGO) ----------
+    const ARCADE_GAME_CONFIG = {
+      highway:  { label: 'Highway Run',  cost: 25, maxReward: 80 },
+      breaker:  { label: 'Neon Breaker', cost: 25, maxReward: 75 },
+      sniper:   { label: 'Sniper Range', cost: 20, maxReward: 70 },
+      drift:    { label: 'Vice Drift',   cost: 25, maxReward: 85 },
+      cashdrop: { label: 'Cash Drop',    cost: 30, maxReward: 90 }
+    };
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function getArcadeClaimStorageKey(playerKey, kind) {
+      return `fp_arcade_claimed_${getTodayKey()}_${playerKey}_${kind}`;
+    }
+    function hasClaimedArcadeRewardToday(kind) {
+      const playerKey = normalizePlayerKey(document.getElementById('userSelect')?.value || 'papa');
+      return localStorage.getItem(getArcadeClaimStorageKey(playerKey, kind)) === '1';
+    }
+    function markArcadeRewardClaimedToday(kind) {
+      const playerKey = normalizePlayerKey(document.getElementById('userSelect')?.value || 'papa');
+      localStorage.setItem(getArcadeClaimStorageKey(playerKey, kind), '1');
+      syncArcadeBadges();
+    }
+    function resetArcadeDailyClaimsForCurrentPlayer() {
+      const playerKey = normalizePlayerKey(document.getElementById('userSelect')?.value || 'papa');
+      Object.keys(ARCADE_GAME_CONFIG).forEach(kind => {
+        localStorage.removeItem(getArcadeClaimStorageKey(playerKey, kind));
+      });
+      syncArcadeBadges();
+      playSfx('win');
+      alert(`Recompensas de Arcade reactivadas para ${PLAYERS_META[playerKey].name}.`);
+    }
+    function syncArcadeBadges() {
+      Object.entries(ARCADE_GAME_CONFIG).forEach(([kind, cfg]) => {
+        const badge = document.getElementById('arcadeBadge-' + kind);
+        if (!badge) return;
+        if (hasClaimedArcadeRewardToday(kind)) {
+          badge.textContent = 'COBRADO HOY';
+          badge.className = 'block font-gta text-lg text-zinc-400 text-shadow-gta';
+        } else {
+          badge.textContent = `1.ª: +$${cfg.maxReward}`;
+          badge.className = 'block font-gta text-xl text-gta-money text-shadow-gta';
+        }
+      });
+    }
+
     let gameLoopId = null;
+    let activeGameKind = 'highway';
     function closeCanvasGame() { if (gameLoopId) cancelAnimationFrame(gameLoopId); gameLoopId = null; document.getElementById('canvasGameModal').classList.add('hidden'); }
     function finishCanvasGame(label, pts) {
       if (gameLoopId) cancelAnimationFrame(gameLoopId); gameLoopId = null;
-      document.getElementById('canvasGameStatus').textContent = `${label} · +$${pts} PTS`;
       const banner = document.getElementById('arcadeResultBanner');
-      banner.textContent = `${label}: Ganaste +$${pts} PTS`; banner.classList.remove('hidden');
-      addLocalPts(pts, `Arcade: ${label}`, true);
-      setTimeout(closeCanvasGame, 1350);
+      const alreadyClaimed = hasClaimedArcadeRewardToday(activeGameKind);
+      if (alreadyClaimed) {
+        document.getElementById('canvasGameStatus').textContent = `${label} · Sin puntos (ya cobraste hoy)`;
+        banner.textContent = `${label}: Partida gratis/extra, no suma puntos hoy.`;
+        banner.classList.remove('hidden');
+        playSfx('click');
+      } else {
+        const awarded = Math.max(0, Number(pts) || 0);
+        markArcadeRewardClaimedToday(activeGameKind);
+        document.getElementById('canvasGameStatus').textContent = `${label} · +$${awarded} PTS`;
+        banner.textContent = `${label}: Ganaste +$${awarded} PTS (único cobro hoy)`;
+        banner.classList.remove('hidden');
+        addLocalPts(awarded, `Arcade: ${label}`, true);
+      }
+      setTimeout(closeCanvasGame, 1450);
     }
     function openCanvasGame(kind) {
+      const cfg = ARCADE_GAME_CONFIG[kind] || ARCADE_GAME_CONFIG.highway;
+      const currentPts = getCurrentPts();
+      if (currentPts < cfg.cost) {
+        alert(`Necesitas ${cfg.cost} PTS para jugar a ${cfg.label}.`);
+        return;
+      }
+      activeGameKind = kind;
+      addLocalPts(-cfg.cost, `Entrada Arcade: ${cfg.label}`, false);
       playSfx('click');
+
       const modal = document.getElementById('canvasGameModal');
       const canvas = document.getElementById('gameCanvas');
       const ctx = canvas.getContext('2d');
       const title = document.getElementById('canvasGameTitle');
       const meta = document.getElementById('canvasGameMeta');
       const controls = document.getElementById('canvasControls');
-      document.getElementById('canvasGameStatus').textContent = '';
+      const claimNote = hasClaimedArcadeRewardToday(kind) ? ' · Sin puntos extra' : ` · 1.ª máx +$${cfg.maxReward}`;
+      document.getElementById('canvasGameStatus').textContent = `Coste -${cfg.cost} PTS descontados${claimNote}`;
       modal.classList.remove('hidden');
       if (gameLoopId) cancelAnimationFrame(gameLoopId);
       canvas.onclick = null;
@@ -1542,7 +1621,7 @@
             en.y += speed;
             const ex = laneX(en.lane);
             ctx.fillStyle = '#f5b800'; ctx.fillRect(ex - 20, en.y, 40, 52);
-            if (en.lane === lane && en.y + 46 > 285 && en.y < 338) { alive = false; finishCanvasGame('Highway Run', Math.min(80, Math.max(15, 15 + score * 4))); }
+            if (en.lane === lane && en.y + 46 > 285 && en.y < 338) { alive = false; finishCanvasGame('Highway Run', Math.min(cfg.maxReward, Math.max(15, 15 + score * 4))); }
           });
           const before = enemies.length;
           for (let i = enemies.length - 1; i >= 0; i--) if (enemies[i].y > 370) enemies.splice(i, 1);
@@ -1567,7 +1646,7 @@
           if (bx < 8 || bx > 312) vx *= -1;
           if (by < 8) vy *= -1;
           if (by > 322 && by < 336 && bx > px && bx < px + 80) { vy = -Math.abs(vy); playSfx('hit'); }
-          if (by > 365) { finishCanvasGame('Neon Breaker', Math.min(75, Math.max(10, 10 + score * 4))); return; }
+          if (by > 365) { finishCanvasGame('Neon Breaker', Math.min(cfg.maxReward, Math.max(10, 10 + score * 4))); return; }
           bricks.forEach(b => {
             if (!b.alive) return;
             ctx.fillStyle = '#00d4ff'; ctx.fillRect(b.x, b.y, 52, 16);
@@ -1576,7 +1655,7 @@
           ctx.fillStyle = '#f5b800'; ctx.fillRect(px, 330, 80, 10);
           ctx.fillStyle = '#ff2d87'; ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill();
           meta.textContent = `Bloques: ${score}/15`;
-          if (score === 15) { finishCanvasGame('Neon Breaker Perfect', 75); return; }
+          if (score === 15) { finishCanvasGame('Neon Breaker Perfect', cfg.maxReward); return; }
           gameLoopId = requestAnimationFrame(loop);
         };
         loop();
@@ -1598,7 +1677,7 @@
           ctx.strokeStyle = '#ff2d87'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(tx, ty, r, 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = '#f5b800'; ctx.beginPath(); ctx.arc(tx, ty, 8, 0, Math.PI * 2); ctx.fill();
           meta.textContent = `Aciertos: ${hits} · ${left.toFixed(1)}s`;
-          if (left <= 0) { finishCanvasGame('Sniper Range', Math.min(70, Math.max(10, 10 + hits * 4))); return; }
+          if (left <= 0) { finishCanvasGame('Sniper Range', Math.min(cfg.maxReward, Math.max(10, 10 + hits * 4))); return; }
           gameLoopId = requestAnimationFrame(loop);
         };
         loop();
@@ -1622,7 +1701,7 @@
           ctx.fillStyle = '#00d4ff'; ctx.fillRect(carX - 18, 276, 36, 54);
           if (inZone) combo += 0.25;
           meta.textContent = `Combo: ${Math.round(combo)} · ${left.toFixed(1)}s`;
-          if (left <= 0) { finishCanvasGame('Vice Drift', Math.min(85, Math.max(15, 15 + Math.round(combo)))); return; }
+          if (left <= 0) { finishCanvasGame('Vice Drift', Math.min(cfg.maxReward, Math.max(15, 15 + Math.round(combo)))); return; }
           gameLoopId = requestAnimationFrame(loop);
         };
         loop();
@@ -1652,7 +1731,7 @@
             } else if (it.y > 370) items.splice(i, 1);
           }
           meta.textContent = `Botín: ${score} · ${left.toFixed(1)}s`;
-          if (left <= 0) { finishCanvasGame('Cash Drop', Math.min(90, Math.max(15, 15 + score * 2))); return; }
+          if (left <= 0) { finishCanvasGame('Cash Drop', Math.min(cfg.maxReward, Math.max(15, 15 + score * 2))); return; }
           gameLoopId = requestAnimationFrame(loop);
         };
         loop();
@@ -1684,6 +1763,7 @@
           selTimer = setTimeout(() => {
             sanitizePlayerSelect();
             syncUserAvatar();
+            syncArcadeBadges();
           }, 120);
         }).observe(sel, { childList: true });
       }
