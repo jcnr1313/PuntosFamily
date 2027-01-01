@@ -66,85 +66,105 @@
     .poster-card:active { transform: scale(0.98); }
     .poster-card:hover { border-color: rgba(245, 184, 0, 0.72); }
 
-    /* Tienda estilo vidrio GTA (glassmorphism + corte HUD + blindaje frente a app.js) */
-    #rewardsGrid.gta-rewards-grid {
+    /* Nuevo diseño de Tienda / Premios estilo portada GTA VI */
+    #rewardsGrid.gta6-rewards-grid {
       display: grid !important;
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 0.875rem !important;
+      gap: 0.9rem !important;
     }
 
-    #rewardsGrid .gta-glass-card {
+    #rewardsGrid .gta6-reward-card {
       position: relative !important;
       overflow: hidden !important;
       display: flex !important;
       flex-direction: column !important;
       justify-content: space-between !important;
-      min-height: 13.75rem !important;
-      padding: 0.75rem !important;
-      background: linear-gradient(160deg, rgba(22, 26, 44, 0.74), rgba(8, 10, 18, 0.90)) !important;
-      backdrop-filter: blur(14px) saturate(145%) !important;
-      -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
-      border: 1.5px solid rgba(245, 184, 0, 0.45) !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        5px 5px 0 rgba(255, 45, 135, 0.28),
-        0 18px 34px rgba(0, 0, 0, 0.74) !important;
-      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)) !important;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+      min-height: 15.25rem !important;
+      padding: 0.7rem !important;
+      background: linear-gradient(155deg, #ff2d87 0%, #f59e0b 48%, #00d4ff 100%) !important;
+      border: 2px solid rgba(255, 255, 255, 0.24) !important;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.75) !important;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%) !important;
+      transition: transform 0.16s ease, box-shadow 0.16s ease !important;
     }
-    #rewardsGrid .gta-glass-card:hover {
-      border-color: #f5b800 !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.25),
-        5px 5px 0 rgba(0, 212, 255, 0.35),
-        0 20px 38px rgba(0, 0, 0, 0.85) !important;
+    #rewardsGrid .gta6-reward-card:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 0 24px rgba(255, 45, 135, 0.35), 0 18px 36px rgba(0, 0, 0, 0.85) !important;
     }
-    #rewardsGrid .gta-glass-card:active { transform: scale(0.97) !important; }
-    #rewardsGrid .gta-glass-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 0);
-      background-size: 6px 6px;
-      opacity: 0.2;
-      mix-blend-mode: overlay;
+    #rewardsGrid .gta6-reward-card:active { transform: scale(0.97) !important; }
+
+    #rewardsGrid .gta6-reward-inner {
+      position: relative !important;
+      z-index: 2 !important;
+      flex: 1 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      padding: 0.65rem !important;
+      background: #0a0c14 !important;
+      clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%) !important;
     }
-    #rewardsGrid .gta-glass-card .poster-img {
-      opacity: 0.44 !important;
-      mix-blend-mode: luminosity !important;
+
+    #rewardsGrid .gta6-reward-bg {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      opacity: 0.52 !important;
+      z-index: 0 !important;
     }
-    #rewardsGrid .gta-glass-overlay {
+
+    #rewardsGrid .gta6-reward-scrim {
       position: absolute !important;
       inset: 0 !important;
       z-index: 1 !important;
       background:
-        radial-gradient(circle at 85% 12%, rgba(0, 212, 255, 0.22), transparent 46%),
-        linear-gradient(180deg, rgba(7, 8, 12, 0.35) 0%, rgba(7, 8, 12, 0.72) 55%, rgba(7, 8, 12, 0.96) 100%) !important;
-    }
-    #rewardsGrid .gta-glass-btn {
-      clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)) !important;
-      background: linear-gradient(90deg, #f5b800, #ffe169) !important;
-      color: #07080c !important;
-      font-family: 'Bebas Neue', sans-serif !important;
-      letter-spacing: 0.08em !important;
-      box-shadow: 0 0 16px rgba(245, 184, 0, 0.28) !important;
+        linear-gradient(180deg, rgba(255, 45, 135, 0.28) 0%, rgba(10, 12, 20, 0.45) 45%, rgba(7, 8, 12, 0.96) 100%) !important;
     }
 
-    .gta-store-ribbon {
+    .gta6-top-strip {
       position: relative;
-      z-index: 4;
-      display: inline-flex;
+      z-index: 3;
+      display: flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      background: rgba(7, 8, 12, 0.88);
-      border-left: 3px solid #ff2d87;
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+    .gta6-vi-tag {
+      padding: 2px 6px;
+      background: #07080c;
+      border-left: 2px solid #00d4ff;
       color: #f5b800;
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 13px;
-      letter-spacing: 0.14em;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+    .gta6-age-tag {
+      padding: 2px 6px;
+      background: rgba(255, 45, 135, 0.22);
+      border: 1px solid rgba(255, 45, 135, 0.55);
+      color: #ffd6e9;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    #rewardsGrid .gta6-claim-btn {
+      width: 100% !important;
+      padding: 0.45rem 0.6rem !important;
+      background: linear-gradient(90deg, #ff2d87 0%, #f5b800 100%) !important;
+      color: #07080c !important;
+      font-family: 'Bebas Neue', sans-serif !important;
+      font-size: 16px !important;
+      letter-spacing: 0.1em !important;
+      text-transform: uppercase !important;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%) !important;
+    }
+    #rewardsGrid .gta6-claim-btn.locked {
+      background: rgba(255, 255, 255, 0.1) !important;
+      color: #a1a1aa !important;
     }
 
     .poster-img {
@@ -155,8 +175,7 @@
       object-fit: cover;
       transition: transform 0.35s ease;
     }
-    .poster-card:hover .poster-img,
-    #rewardsGrid .gta-glass-card:hover .poster-img { transform: scale(1.06); }
+    .poster-card:hover .poster-img { transform: scale(1.06); }
 
     .poster-overlay {
       position: absolute;
@@ -235,7 +254,7 @@
         <div class="flex items-center gap-1.5 bg-white/5 px-2 py-1 rounded border border-white/10">
           <div id="currentAvatar" class="w-7 h-7 rounded border border-gta-gold/50 bg-gta-gold/15 flex items-center justify-center overflow-hidden shrink-0"></div>
           <span id="playerBadgeTag" class="px-1 py-0.5 rounded bg-gta-gold text-black font-gta text-xs leading-none tracking-wider">P1</span>
-          <select id="userSelect" onchange="if(window.handleUserSelectChange) handleUserSelectChange(this); syncUserAvatar(); syncHud(); syncArcadeBadges();" class="bg-transparent text-xs font-bold uppercase outline-none cursor-pointer max-w-[82px] text-white">
+          <select id="userSelect" onchange="if(window.handleUserSelectChange) handleUserSelectChange(this); syncUserAvatar(); syncHud(); syncArcadeBadges(); renderRewards();" class="bg-transparent text-xs font-bold uppercase outline-none cursor-pointer max-w-[82px] text-white">
             <option value="papa">P1 · PAPÁ</option>
             <option value="mama">P2 · MAMÁ</option>
             <option value="joan">P3 · JOAN</option>
@@ -444,17 +463,17 @@
       </div>
     </section>
 
-    <!-- 3. TIENDA / PREMIOS ESTILO VIDRIO GTA -->
+    <!-- 3. TIENDA / PREMIOS ESTILO GTA VI -->
     <section id="tab-rewards" class="space-y-4 hidden">
       <div class="flex items-center justify-between">
         <div>
-          <p class="text-[9px] uppercase tracking-[0.22em] text-gta-gold font-bold">Vice Black Market</p>
+          <p class="text-[9px] uppercase tracking-[0.22em] text-gta-pink font-bold">Vice VI · Family Drop</p>
           <h2 class="font-gta text-3xl tracking-wider uppercase text-white leading-none">Premios</h2>
         </div>
         <span id="userPointsRewardTab" class="font-gta text-2xl text-gta-gold">0 PTS</span>
       </div>
 
-      <div id="rewardsGrid" class="gta-rewards-grid"></div>
+      <div id="rewardsGrid" class="gta6-rewards-grid"></div>
     </section>
 
     <!-- 4. GESTOR DE PADRES -->
@@ -533,10 +552,10 @@
           </div>
         </div>
 
-        <!-- Crear Premio + Cambiar Arte de Premios -->
+        <!-- Crear Premio + Imagen de Fondo por Premio -->
         <div class="bg-gta-card border border-gta-money/35 rounded-xl p-4 space-y-2.5">
           <h3 class="font-gta text-xl uppercase text-gta-money">Añadir Premio VIP</h3>
-          <input id="newRewardTitle" type="text" placeholder="Ej: Pizza casera" class="w-full bg-black/50 border border-white/15 px-3 py-2 rounded text-xs">
+          <input id="newRewardTitle" type="text" placeholder="Ej: Torneo de tenis en familia" class="w-full bg-black/50 border border-white/15 px-3 py-2 rounded text-xs">
           <div class="grid grid-cols-2 gap-2">
             <input id="newRewardCost" type="number" value="650" class="bg-black/50 border border-white/15 px-3 py-2 rounded text-xs" placeholder="Coste PTS">
             <select id="newRewardArt" class="bg-black/50 border border-white/15 px-2.5 py-2 rounded text-xs">
@@ -546,22 +565,19 @@
               <option value="tablet">Caratula: Tablet VIP</option>
               <option value="console">Caratula: Consola Arcade</option>
               <option value="bowling">Caratula: Bolos Strike</option>
+              <option value="boardgame">Caratula: Juegos de Mesa</option>
+              <option value="tennis">Caratula: Tenis / Deporte</option>
+              <option value="craft">Caratula: Manualidades</option>
+              <option value="picnic">Caratula: Picnic</option>
+              <option value="music">Caratula: Playlist Coche</option>
               <option value="cash">Caratula: Billetes GTA</option>
               <option value="vip">Caratula: Pase VIP</option>
-              <option value="cinema">Caratula: Cine</option>
-              <option value="gaming">Caratula: Gaming</option>
-              <option value="dinner">Caratula: Cena VIP</option>
-              <option value="crown">Caratula: Comodin</option>
-              <option value="bike">Caratula: Bici / Patin</option>
-              <option value="icecream">Caratula: Helado</option>
-              <option value="breakfast">Caratula: Desayuno</option>
-              <option value="weekend">Caratula: Fin de Semana</option>
             </select>
           </div>
           <button onclick="addCustomReward()" class="w-full py-2 bg-gta-money text-black font-bold text-xs uppercase rounded">Añadir Premio</button>
 
           <div class="pt-2 border-t border-white/10 space-y-2">
-            <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Cambiar Carátula de Premios</p>
+            <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Imagen de Fondo / Arte de Premios</p>
             <div id="rewardArtManagerList" class="space-y-1.5"></div>
           </div>
         </div>
@@ -691,21 +707,32 @@
     function stripEmojis(str) { return String(str || '').replace(EMOJI_STRIP_RE, '').replace(/\s{2,}/g, ' ').trim(); }
     function hasEmojiText(str) { return EMOJI_STRIP_RE.test(String(str || '')); }
 
-    // ---------- ICONO DE WEBAPP ESTILO GTA ----------
+    // ---------- ICONO DE WEBAPP ESTILO GTA VI (VICE SUNSET + PALM + FP) ----------
     function makeAppIconSvg() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
         <defs>
-          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#2a0c3d"/><stop offset="55%" stop-color="#0b0e18"/><stop offset="100%" stop-color="#6b1d38"/>
+          <linearGradient id="sky6" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b0764"/>
+            <stop offset="42%" stop-color="#ff2d87"/>
+            <stop offset="76%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#00d4ff"/>
           </linearGradient>
-          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffe169"/><stop offset="100%" stop-color="#f5b800"/>
+          <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="45%" stop-color="#ffe169"/>
+            <stop offset="100%" stop-color="#f5b800"/>
           </linearGradient>
         </defs>
-        <rect width="512" height="512" rx="108" fill="url(#bg)"/>
-        <rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="url(#gold)" stroke-width="14"/>
-        <text x="256" y="292" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="210" fill="url(#gold)" stroke="#07080c" stroke-width="14" letter-spacing="10">FP</text>
-        <rect x="116" y="366" width="280" height="14" rx="7" fill="#22c55e"/>
+        <rect width="512" height="512" rx="116" fill="url(#sky6)"/>
+        <circle cx="256" cy="236" r="146" fill="#fde047" opacity="0.28"/>
+        <rect x="72" y="256" width="368" height="14" fill="#3b0764" opacity="0.45"/>
+        <rect x="72" y="286" width="368" height="18" fill="#3b0764" opacity="0.55"/>
+        <rect x="72" y="322" width="368" height="24" fill="#07080c" opacity="0.65"/>
+        <path d="M96 420 Q114 318 148 258 M148 258 Q112 232 82 252 M148 258 Q144 212 184 202 M148 258 Q186 238 206 274" stroke="#07080c" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M416 420 Q398 318 364 258 M364 258 Q400 232 430 252 M364 258 Q368 212 328 202 M364 258 Q326 238 306 274" stroke="#07080c" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <rect x="20" y="20" width="472" height="472" rx="100" fill="none" stroke="#00d4ff" stroke-width="8" opacity="0.7"/>
+        <text x="256" y="305" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="228" fill="url(#chrome)" stroke="#07080c" stroke-width="18" letter-spacing="10" transform="skewY(-5)">FP</text>
+        <text x="256" y="446" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="54" fill="#ffffff" letter-spacing="16">VICE VI</text>
       </svg>`;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
@@ -838,7 +865,7 @@
       document.getElementById('customAvatarUrl').value = '';
     }
 
-    // ---------- ARTE PÓSTER GTA + CARÁTULAS DE PREMIOS (SIN EMOJIS) ----------
+    // ---------- ARTE PÓSTER GTA + RANURA DE IMÁGENES DE FONDO PARA PREMIOS ----------
     const ART_PALETTES = {
       city:      { c1: '#2a1040', c2: '#b85d19', accent: '#ff2d87', tag: 'VICE' },
       bed:       { c1: '#273c4f', c2: '#6e5a39', accent: '#f5b800', tag: 'BED' },
@@ -852,135 +879,51 @@
       easter:    { c1: '#1d2b4f', c2: '#7e22ce', accent: '#38bdf8', tag: 'SPRING' },
       cash:      { c1: '#072919', c2: '#14532d', accent: '#22c55e', tag: 'CASH' },
       vip:       { c1: '#2e1a05', c2: '#713f12', accent: '#f5b800', tag: 'VIP' },
-      cinema:    { c1: '#280d2c', c2: '#701a75', accent: '#f5b800', tag: 'CINE' },
-      gaming:    { c1: '#111842', c2: '#0369a1', accent: '#00d4ff', tag: 'PAD' },
-      dinner:    { c1: '#3b1d12', c2: '#9a3412', accent: '#f5b800', tag: 'MENU' },
-      crown:     { c1: '#2a1604', c2: '#92400e', accent: '#ffe169', tag: 'WILD' },
-      bike:      { c1: '#0f2942', c2: '#0e7490', accent: '#22c55e', tag: 'TURBO' },
-      icecream:  { c1: '#3b0f2c', c2: '#be185d', accent: '#38bdf8', tag: 'SWEET' },
-      breakfast: { c1: '#38240c', c2: '#b45309', accent: '#fde047', tag: 'VIP' },
-      weekend:   { c1: '#1a0b2e', c2: '#9d174d', accent: '#f5b800', tag: 'PASS' }
+      boardgame: { c1: '#231144', c2: '#9d174d', accent: '#f5b800', tag: 'SQUAD' },
+      tennis:    { c1: '#0c2c38', c2: '#15803d', accent: '#fde047', tag: 'COURT' },
+      craft:     { c1: '#3a1242', c2: '#0284c7', accent: '#ff2d87', tag: 'STUDIO' },
+      picnic:    { c1: '#183828', c2: '#c2410c', accent: '#00d4ff', tag: 'PARK' },
+      music:     { c1: '#1d0d38', c2: '#db2777', accent: '#00d4ff', tag: 'RADIO' }
     };
 
-    const GTA_REWARD_ARTS = {
-      pizza:     { c1: '#4a0e2e', c2: '#c2410c', accent: '#ff2d87', tag: 'SLICE' },
-      star:      { c1: '#2e1503', c2: '#a16207', accent: '#f5b800', tag: 'WILD' },
-      clapper:   { c1: '#250936', c2: '#0369a1', accent: '#00d4ff', tag: 'CINE' },
-      tablet:    { c1: '#081b3a', c2: '#6d28d9', accent: '#00d4ff', tag: 'PAD' },
-      console:   { c1: '#1e0838', c2: '#be185d', accent: '#f5b800', tag: 'ARCADE' },
-      bowling:   { c1: '#072733', c2: '#0f766e', accent: '#22c55e', tag: 'STRIKE' },
-      icecream:  { c1: '#3b0f2c', c2: '#be185d', accent: '#38bdf8', tag: 'SWEET' },
-      breakfast: { c1: '#38240c', c2: '#b45309', accent: '#fde047', tag: 'VIP' },
-      weekend:   { c1: '#1a0b2e', c2: '#9d174d', accent: '#f5b800', tag: 'PASS' }
+    // Aquí puedes pegar tus URLs o rutas locales (ej. './assets/gta-pizza.jpg') cuando quieras:
+    const REWARD_BG_IMAGES = {
+      elegir_cena: '',
+      dia_libre: '',
+      ir_cine: '',
+      h_tablet: '',
+      h_consola: '',
+      bolos: '',
+      noche_juegos_mesa: '',
+      torneo_tenis_familia: '',
+      tarde_manualidades: '',
+      picnic_parque: '',
+      playlist_coche: '',
+      doble_helado: '',
+      cine_palomitas_casa: '',
+      premio_5euro: '',
+      premio_10euro: ''
     };
 
-    function detectRewardArtKey(reward) {
-      if (reward && reward.art && (ART_PALETTES[reward.art] || GTA_REWARD_ARTS[reward.art])) {
-        return reward.art;
-      }
-      const text = `${reward?.id || ''} ${reward?.title || ''} ${reward?.tag || ''}`.toLowerCase();
-      if (text.includes('pizza') || text.includes('cena')) return 'pizza';
-      if (text.includes('libre') || text.includes('estrella') || text.includes('comodin')) return 'star';
-      if (text.includes('cine') || text.includes('peli')) return 'clapper';
-      if (text.includes('tablet') || text.includes('ipad')) return 'tablet';
-      if (text.includes('consola') || text.includes('gaming') || text.includes('co-op')) return 'console';
-      if (text.includes('bolo')) return 'bowling';
-      if (text.includes('helado') || text.includes('chuches')) return 'icecream';
-      if (text.includes('desayuno')) return 'breakfast';
-      if (text.includes('finde') || text.includes('plan')) return 'weekend';
-      if (text.includes('euro') || text.includes('5') || text.includes('10')) return 'cash';
-      return 'vip';
+    function loadCustomRewardBgMap() {
+      try { return JSON.parse(localStorage.getItem('fp_reward_bg_v1') || '{}'); }
+      catch (_) { return {}; }
+    }
+    function saveCustomRewardBgMap(map) {
+      localStorage.setItem('fp_reward_bg_v1', JSON.stringify(map));
+    }
+    function getRewardBgImage(reward) {
+      const customMap = loadCustomRewardBgMap();
+      if (customMap[reward.id]) return customMap[reward.id];
+      if (REWARD_BG_IMAGES[reward.id]) return REWARD_BG_IMAGES[reward.id];
+      return makePosterSvg(reward.art || 'vip');
     }
 
-    function makeRewardIllustrationSvg(artKey) {
-      const p = GTA_REWARD_ARTS[artKey] || ART_PALETTES[artKey] || ART_PALETTES.vip;
-      let art = '';
-      switch (artKey) {
-        case 'pizza':
-          art = `
-            <polygon points="120,335 520,335 320,35" fill="#090b12" opacity="0.55"/>
-            <polygon points="320,58 494,308 146,308" fill="#f5b800" stroke="#07080c" stroke-width="14" stroke-linejoin="round"/>
-            <circle cx="320" cy="182" r="28" fill="#ff2d87" stroke="#07080c" stroke-width="6"/>
-            <circle cx="250" cy="256" r="23" fill="#ff2d87" stroke="#07080c" stroke-width="6"/>
-            <circle cx="390" cy="254" r="25" fill="#ff2d87" stroke="#07080c" stroke-width="6"/>
-            <path d="M138 304 Q320 352 502 304" fill="none" stroke="#ea580c" stroke-width="32" stroke-linecap="round"/>
-          `; break;
-        case 'star':
-          art = `
-            <circle cx="320" cy="195" r="145" fill="#ff2d87" opacity="0.22"/>
-            <polygon points="320,44 374,152 494,169 406,253 427,372 320,315 213,372 234,253 146,169 266,152" fill="#f5b800" stroke="#07080c" stroke-width="14" stroke-linejoin="round"/>
-          `; break;
-        case 'clapper':
-          art = `
-            <rect x="126" y="156" width="388" height="202" rx="18" fill="#090b12" stroke="#00d4ff" stroke-width="12"/>
-            <polygon points="126,156 514,96 528,150 140,210" fill="#ff2d87" stroke="#07080c" stroke-width="10"/>
-            <polygon points="210,143 255,136 270,190 225,197" fill="#f5b800"/>
-            <polygon points="315,127 360,120 375,174 330,181" fill="#f5b800"/>
-            <line x1="210" y1="248" x2="430" y2="248" stroke="#f5b800" stroke-width="14" stroke-linecap="round"/>
-            <line x1="210" y1="296" x2="365" y2="296" stroke="#22c55e" stroke-width="12" stroke-linecap="round"/>
-          `; break;
-        case 'tablet':
-          art = `
-            <rect x="184" y="54" width="272" height="314" rx="30" fill="#07080c" stroke="#00d4ff" stroke-width="12"/>
-            <rect x="212" y="88" width="216" height="224" rx="12" fill="#1e1b4b"/>
-            <polygon points="320,128 352,190 420,200 370,247 382,314 320,281 258,314 270,247 220,200 288,190" fill="#ff2d87"/>
-            <circle cx="320" cy="340" r="11" fill="#f5b800"/>
-          `; break;
-        case 'console':
-          art = `
-            <rect x="104" y="128" width="432" height="184" rx="90" fill="#090b12" stroke="#00d4ff" stroke-width="12"/>
-            <rect x="168" y="206" width="90" height="28" rx="6" fill="#f5b800"/><rect x="199" y="175" width="28" height="90" rx="6" fill="#f5b800"/>
-            <circle cx="426" cy="192" r="22" fill="#ff2d87"/><circle cx="472" cy="238" r="22" fill="#22c55e"/>
-          `; break;
-        case 'bowling':
-          art = `
-            <circle cx="238" cy="268" r="82" fill="#090b12" stroke="#00d4ff" stroke-width="12"/>
-            <circle cx="216" cy="244" r="11" fill="#f5b800"/><circle cx="252" cy="238" r="11" fill="#f5b800"/><circle cx="236" cy="272" r="11" fill="#f5b800"/>
-            <ellipse cx="412" cy="212" rx="44" ry="104" fill="#f8fafc" stroke="#07080c" stroke-width="12"/>
-            <rect x="372" y="168" width="80" height="22" fill="#ff2d87"/>
-          `; break;
-        case 'icecream':
-          art = `
-            <polygon points="244,205 396,205 320,352" fill="#f5b800" stroke="#07080c" stroke-width="10"/>
-            <circle cx="282" cy="182" r="56" fill="#ff2d87" stroke="#07080c" stroke-width="8"/>
-            <circle cx="358" cy="182" r="56" fill="#00d4ff" stroke="#07080c" stroke-width="8"/>
-            <circle cx="320" cy="134" r="52" fill="#fde047" stroke="#07080c" stroke-width="8"/>
-          `; break;
-        case 'breakfast':
-          art = `
-            <ellipse cx="320" cy="232" rx="176" ry="96" fill="#090b12" stroke="#f5b800" stroke-width="10"/>
-            <circle cx="320" cy="226" r="54" fill="#fde047" stroke="#ea580c" stroke-width="10"/>
-          `; break;
-        case 'weekend':
-          art = `
-            <rect x="132" y="96" width="376" height="224" rx="28" fill="#090b12" stroke="#f5b800" stroke-width="10"/>
-            <rect x="132" y="96" width="376" height="62" rx="24" fill="#ff2d87"/>
-            <text x="320" y="256" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="96" fill="#f5b800">VIP</text>
-          `; break;
-        case 'cash':
-          art = `
-            <rect x="120" y="92" width="400" height="206" rx="22" fill="#166534" stroke="#86efac" stroke-width="10" transform="rotate(-6 320 195)"/>
-            <circle cx="320" cy="195" r="64" fill="#22c55e" stroke="#052e16" stroke-width="8"/>
-            <text x="320" y="220" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="78" fill="#052e16">$</text>
-          `; break;
-        case 'vip':
-          art = `
-            <rect x="108" y="92" width="424" height="202" rx="24" fill="#090b12" stroke="#f5b800" stroke-width="10"/>
-            <polygon points="320,114 348,168 408,177 364,218 375,278 320,248 265,278 276,218 232,177 292,168" fill="#f5b800"/>
-          `; break;
-        default:
-          art = `
-            <polygon points="0,380 130,170 250,380" fill="#090c14" opacity="0.72"/>
-            <rect x="260" y="130" width="100" height="250" fill="#111625" opacity="0.88"/>
-            <circle cx="510" cy="108" r="68" fill="${p.accent}" opacity="0.82"/>
-          `;
-      }
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.c1}"/><stop offset="100%" stop-color="${p.c2}"/></linearGradient></defs><rect width="640" height="380" fill="url(#g)"/><line x1="0" y1="0" x2="640" y2="380" stroke="${p.accent}" stroke-width="2" opacity="0.22"/><circle cx="525" cy="78" r="102" fill="${p.accent}" opacity="0.25"/>${art}</svg>`;
+    function makePosterSvg(artKey) {
+      const p = ART_PALETTES[artKey] || ART_PALETTES.vip;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.c1}"/><stop offset="55%" stop-color="${p.accent}" stop-opacity="0.42"/><stop offset="100%" stop-color="${p.c2}"/></linearGradient></defs><rect width="640" height="380" fill="url(#g)"/><circle cx="515" cy="92" r="108" fill="${p.accent}" opacity="0.28"/><polygon points="0,380 150,175 290,380" fill="#07080c" opacity="0.65"/><polygon points="350,380 510,130 640,380" fill="#07080c" opacity="0.55"/></svg>`;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
-
-    function makeGtaRewardPosterSvg(artKey) { return makeRewardIllustrationSvg(artKey); }
-    function makePosterSvg(artKey) { return makeRewardIllustrationSvg(artKey); }
 
     function applySectionPosters() {
       const setSrc = (id, key) => { const el = document.getElementById(id); if (el) el.src = makePosterSvg(key); };
@@ -991,11 +934,10 @@
       setSrc('posterGameHighwayImg', 'city');
       setSrc('posterGameBreakerImg', 'arcade');
       setSrc('posterGameSniperImg', 'boss');
-      setSrc('posterGameDriftImg', 'bike');
+      setSrc('posterGameDriftImg', 'tennis');
       setSrc('posterGameCashImg', 'cash');
     }
 
-    // ---------- MISIONES & PREMIOS (FAMILIA 11 Y 6 AÑOS) ----------
     const DEFAULT_MISSIONS = [
       { id: 'cama', title: 'Hacer la cama', category: 'Hogar · Diario', desc: 'Sábanas estiradas y almohadas listas.', points: 150, art: 'bed' },
       { id: 'mesa', title: 'Poner la mesa', category: 'Comedor · Express', desc: 'Platos, cubiertos, vasos y servilletas.', points: 120, art: 'table' },
@@ -1008,19 +950,21 @@
     ];
 
     const DEFAULT_REWARDS = [
-      { id: 'elegir_cena',     title: 'Elegir la cena',          tag: 'Mesa VIP',    cost: 480,  art: 'pizza' },
-      { id: 'dia_libre',       title: 'Dia libre de tareas',     tag: 'Comodin',     cost: 350,  art: 'star' },
-      { id: 'ir_cine',         title: 'Ir al cine',              tag: 'Plan Clan',   cost: 850,  art: 'clapper' },
-      { id: 'h_tablet',        title: '1h de tablet',            tag: 'Arcade VIP',  cost: 350,  art: 'tablet' },
-      { id: 'h_consola',       title: '1h de consola',           tag: 'Gaming',      cost: 350,  art: 'console' },
-      { id: 'bolos',           title: '1 partida de bolos',      tag: 'Salida',      cost: 870,  art: 'bowling' },
-      { id: 'noche_peli_casa', title: 'Noche de peli y chuches', tag: 'Sofa VIP',    cost: 420,  art: 'icecream' },
-      { id: 'coop_familia',    title: 'Partida co-op en familia',tag: 'Squad',       cost: 380,  art: 'console' },
-      { id: 'helado_terraza',  title: 'Helado en la terraza',    tag: 'Postre',      cost: 300,  art: 'icecream' },
-      { id: 'desayuno_vip',    title: 'Desayuno a la carta',     tag: 'Manana',      cost: 520,  art: 'breakfast' },
-      { id: 'plan_finde',      title: 'Elegir plan del finde',   tag: 'Jefe Finde',  cost: 950,  art: 'weekend' },
-      { id: 'premio_5euro',    title: 'Vale 5 EUR',              tag: 'Efectivo',    cost: 3500, art: 'cash' },
-      { id: 'premio_10euro',   title: 'Vale 10 EUR',             tag: 'Caja Fuerte', cost: 7000, art: 'vip' }
+      { id: 'elegir_cena',           title: 'Elegir la cena',            ageTag: 'Todos',      cost: 480,  art: 'city' },
+      { id: 'dia_libre',             title: 'Dia libre de tareas',       ageTag: 'Todos',      cost: 350,  art: 'vip' },
+      { id: 'ir_cine',               title: 'Ir al cine',                ageTag: '6 y 11',     cost: 850,  art: 'arcade' },
+      { id: 'h_tablet',              title: '1h de tablet',              ageTag: '6 y 11',     cost: 350,  art: 'study' },
+      { id: 'h_consola',             title: '1h de consola',             ageTag: '6 y 11',     cost: 350,  art: 'arcade' },
+      { id: 'bolos',                 title: '1 partida de bolos',        ageTag: 'Familia',    cost: 870,  art: 'boss' },
+      { id: 'noche_juegos_mesa',     title: 'Noche de juegos de mesa',   ageTag: 'Familia',    cost: 420,  art: 'boardgame' },
+      { id: 'torneo_tenis_familia',  title: 'Reto tenis en familia',     ageTag: '11+ / 6',    cost: 460,  art: 'tennis' },
+      { id: 'tarde_manualidades',    title: 'Taller creativo / 3D',      ageTag: '6 y 11',     cost: 390,  art: 'craft' },
+      { id: 'picnic_parque',         title: 'Picnic en el parque',       ageTag: 'Familia',    cost: 520,  art: 'picnic' },
+      { id: 'playlist_coche',        title: 'DJ de la playlist coche',   ageTag: '6 y 11',     cost: 240,  art: 'music' },
+      { id: 'doble_helado',          title: 'Ronda doble de helado',     ageTag: '6 y 11',     cost: 330,  art: 'table' },
+      { id: 'cine_palomitas_casa',   title: 'Maraton peli + palomitas',  ageTag: 'Familia',    cost: 450,  art: 'room' },
+      { id: 'premio_5euro',          title: 'Vale 5 EUR',                ageTag: 'Caja',       cost: 3500, art: 'cash' },
+      { id: 'premio_10euro',         title: 'Vale 10 EUR',               ageTag: 'Caja',       cost: 7000, art: 'vip' }
     ];
 
     function loadMissions() {
@@ -1030,10 +974,10 @@
     function saveMissions(list) { localStorage.setItem('fp_missions_v2', JSON.stringify(list)); }
 
     function loadRewards() {
-      try { const raw = localStorage.getItem('fp_rewards_v5'); return raw ? JSON.parse(raw) : DEFAULT_REWARDS.slice(); }
+      try { const raw = localStorage.getItem('fp_rewards_v6'); return raw ? JSON.parse(raw) : DEFAULT_REWARDS.slice(); }
       catch (_) { return DEFAULT_REWARDS.slice(); }
     }
-    function saveRewards(list) { localStorage.setItem('fp_rewards_v5', JSON.stringify(list)); }
+    function saveRewards(list) { localStorage.setItem('fp_rewards_v6', JSON.stringify(list)); }
 
     function loadEventState() {
       try {
@@ -1144,31 +1088,34 @@
       try {
         const rewards = loadRewards();
         const currentPts = getCurrentPts();
-        grid.className = 'gta-rewards-grid';
+        const customBgMap = loadCustomRewardBgMap();
+        grid.className = 'gta6-rewards-grid';
         grid.innerHTML = rewards.map(r => {
-          const artKey = detectRewardArtKey(r);
-          const p = GTA_REWARD_ARTS[artKey] || ART_PALETTES[artKey] || ART_PALETTES.vip;
           const cleanTitle = stripEmojis(r.title);
-          const cleanTag = stripEmojis(r.tag || p.tag || 'VIP');
+          const ageTag = stripEmojis(r.ageTag || 'Familia');
           const cost = Number(r.cost || 0);
           const canAfford = currentPts >= cost;
+          const bgSrc = getRewardBgImage(r);
           return `
-            <article class="gta-glass-card">
-              <img src="${makeGtaRewardPosterSvg(artKey)}" alt="${cleanTitle}" class="poster-img">
-              <div class="gta-glass-overlay"></div>
+            <article class="gta6-reward-card">
+              <div class="gta6-reward-inner">
+                <img src="${bgSrc}" alt="${cleanTitle}" class="gta6-reward-bg">
+                <div class="gta6-reward-scrim"></div>
 
-              <div class="relative z-10 flex items-start justify-between gap-1.5">
-                <span class="gta-store-ribbon">${p.tag || 'GTA'}</span>
-                <span class="px-1.5 py-0.5 bg-white/10 backdrop-blur-md border border-white/15 text-gta-cyan font-gta text-[11px] tracking-widest uppercase">${cleanTag}</span>
-              </div>
+                <div class="gta6-top-strip">
+                  <span class="gta6-vi-tag">VICE VI</span>
+                  <span class="gta6-age-tag">${ageTag}</span>
+                </div>
 
-              <div class="relative z-10 space-y-2 pt-4">
-                <h3 class="font-gta text-[25px] text-white text-shadow-gta leading-[0.95] tracking-wide uppercase">${cleanTitle}</h3>
-                <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
-                  <span class="font-gta text-lg text-gta-money leading-none">$${cost.toLocaleString('es-ES')}</span>
+                <div class="relative z-10 space-y-2 pt-8">
+                  <h3 class="font-gta text-[26px] text-white text-shadow-gta leading-[0.94] tracking-wide uppercase">${cleanTitle}</h3>
+                  <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="text-zinc-300 uppercase tracking-wider">Coste</span>
+                    <span class="font-gta text-xl text-gta-gold leading-none">$${cost.toLocaleString('es-ES')}</span>
+                  </div>
                   <button
                     onclick="redeemReward('${r.id}', ${cost}, '${cleanTitle.replace(/'/g, '')}')"
-                    class="gta-glass-btn px-3 py-1 text-sm uppercase leading-none ${canAfford ? '' : 'opacity-45'}"
+                    class="gta6-claim-btn ${canAfford ? '' : 'locked'}"
                   >Canjear</button>
                 </div>
               </div>
@@ -1178,15 +1125,19 @@
 
         const mgr = document.getElementById('rewardArtManagerList');
         if (mgr) {
-          const allArts = { ...GTA_REWARD_ARTS, ...ART_PALETTES };
           mgr.innerHTML = rewards.map((r, i) => {
-            const curArt = detectRewardArtKey(r);
+            const curUrl = customBgMap[r.id] || REWARD_BG_IMAGES[r.id] || '';
             return `
-              <div class="flex items-center justify-between gap-2 bg-black/40 px-2.5 py-1.5 rounded border border-white/10 text-xs">
-                <span class="truncate text-zinc-200">${stripEmojis(r.title)}</span>
-                <select onchange="changeRewardArt(${i}, this.value)" class="bg-zinc-900 border border-white/15 rounded px-1.5 py-1 text-[11px]">
-                  ${Object.keys(allArts).map(k => `<option value="${k}" ${curArt === k ? 'selected' : ''}>${k.toUpperCase()}</option>`).join('')}
-                </select>
+              <div class="bg-black/40 p-2 rounded border border-white/10 space-y-1.5 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="truncate text-zinc-200 font-bold">${stripEmojis(r.title)}</span>
+                  <select onchange="changeRewardArt(${i}, this.value)" class="bg-zinc-900 border border-white/15 rounded px-1.5 py-1 text-[11px]">
+                    ${Object.keys(ART_PALETTES).map(k => `<option value="${k}" ${r.art === k ? 'selected' : ''}>${k.toUpperCase()}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="flex gap-1.5">
+                  <input type="text" value="${curUrl}" placeholder="URL imagen fondo GTA6..." onchange="setRewardBgImage('${r.id}', this.value)" class="flex-1 bg-zinc-950 border border-white/15 rounded px-2 py-1 text-[11px]">
+                </div>
               </div>
             `;
           }).join('');
@@ -1203,13 +1154,23 @@
       saveRewards(list); renderRewards(); playSfx('click');
     }
 
+    function setRewardBgImage(rewardId, url) {
+      const map = loadCustomRewardBgMap();
+      const cleaned = (url || '').trim();
+      if (cleaned) map[rewardId] = cleaned;
+      else delete map[rewardId];
+      saveCustomRewardBgMap(map);
+      renderRewards();
+      playSfx('click');
+    }
+
     function addCustomReward() {
       const title = stripEmojis((document.getElementById('newRewardTitle').value || '').trim());
       const cost = Math.max(50, parseInt(document.getElementById('newRewardCost').value || '650', 10));
       const art = document.getElementById('newRewardArt').value || 'vip';
       if (!title) { alert('Escribe un nombre para el premio.'); return; }
       const list = loadRewards();
-      list.unshift({ id: 'r_' + Date.now(), title, tag: 'Premio Extra', cost, art });
+      list.unshift({ id: 'r_' + Date.now(), title, ageTag: 'Familia', cost, art });
       saveRewards(list);
       document.getElementById('newRewardTitle').value = '';
       renderRewards(); playSfx('win');
@@ -1376,6 +1337,7 @@
       if (pts < cost) { alert(`Te faltan ${cost - pts} PTS para ${title}.`); return; }
       addLocalPts(-cost, `Canje: ${title}`, false);
       triggerMissionCompleteAnim('PREMIO CANJEADO', -cost);
+      renderRewards();
     }
 
     function unlockLocalManager() {
@@ -1390,7 +1352,7 @@
       document.getElementById('pinUnlockedContent').classList.add('hidden');
     }
 
-    // ---------- ESCÁNER IA CON MOTIVO DE PUNTUACIÓN Y TOPE ----------
+    // ---------- ESCÁNER IA ----------
     let aiMission = { title: 'Misión', points: 100, base64: null, mime: 'image/jpeg' };
     function saveGeminiKey() {
       const key = document.getElementById('geminiKeyInput').value.trim();
@@ -1738,7 +1700,6 @@
       }
     }
 
-    // Guards sin bucles (repara emojis, falta de póster o pérdida de vidrio GTA)
     function installGuards() {
       window.renderRewards = () => renderRewards();
       const grid = document.getElementById('rewardsGrid');
@@ -1748,9 +1709,8 @@
           if (isRenderingRewards) return;
           clearTimeout(timer);
           timer = setTimeout(() => {
-            const hasPosterImg = !!grid.querySelector('img.poster-img');
-            const hasGlassCards = !!grid.querySelector('.gta-glass-card');
-            if (!grid.children.length || hasEmojiText(grid.textContent) || !hasPosterImg || !hasGlassCards) renderRewards();
+            const hasGta6Cards = !!grid.querySelector('.gta6-reward-card');
+            if (!grid.children.length || hasEmojiText(grid.textContent) || !hasGta6Cards) renderRewards();
           }, 180);
         }).observe(grid, { childList: true, subtree: true, characterData: true });
       }
