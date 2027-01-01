@@ -74,10 +74,12 @@
       box-shadow: 0 0 26px rgba(255, 45, 135, 0.24), 0 18px 40px rgba(0, 0, 0, 0.78);
     }
 
-    #rewardsGrid.gta6-rewards-grid {
+    /* Premios: fichas HUD estilo GTA VI / Vice */
+    #rewardsGrid.gta6-rewards-grid,
+    #rewardsGrid.gta-store-grid {
       display: grid !important;
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 0.9rem !important;
+      gap: 0.78rem !important;
     }
 
     #rewardsGrid .gta6-reward-card {
@@ -85,18 +87,26 @@
       overflow: hidden !important;
       display: flex !important;
       flex-direction: column !important;
-      justify-content: space-between !important;
-      min-height: 15.5rem !important;
-      padding: 0.7rem !important;
-      background: linear-gradient(155deg, #ff2d87 0%, #f59e0b 48%, #00d4ff 100%) !important;
-      border: 2px solid rgba(255, 255, 255, 0.28) !important;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.8) !important;
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%) !important;
-      transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+      min-height: 15.2rem !important;
+      background: #0a0c14 !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.82) !important;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%) !important;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+    }
+    #rewardsGrid .gta6-reward-card::after {
+      content: '' !important;
+      position: absolute !important;
+      inset: 0 auto 0 0 !important;
+      width: 3px !important;
+      z-index: 4 !important;
+      background: var(--reward-accent, #ff2d87) !important;
+      box-shadow: 0 0 12px var(--reward-accent, #ff2d87) !important;
     }
     #rewardsGrid .gta6-reward-card:hover {
       transform: translateY(-2px) !important;
-      box-shadow: 0 0 26px rgba(255, 45, 135, 0.42), 0 18px 38px rgba(0, 0, 0, 0.88) !important;
+      border-color: rgba(0, 212, 255, 0.72) !important;
+      box-shadow: 0 0 24px rgba(255, 45, 135, 0.28), 0 18px 36px rgba(0, 0, 0, 0.88) !important;
     }
     #rewardsGrid .gta6-reward-card:active { transform: scale(0.97) !important; }
 
@@ -107,9 +117,7 @@
       display: flex !important;
       flex-direction: column !important;
       justify-content: space-between !important;
-      padding: 0.65rem !important;
-      background: #0a0c14 !important;
-      clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%) !important;
+      padding: 0.65rem 0.65rem 0.65rem 0.8rem !important;
     }
 
     #rewardsGrid .gta6-reward-bg {
@@ -118,7 +126,8 @@
       width: 100% !important;
       height: 100% !important;
       object-fit: cover !important;
-      opacity: 0.72 !important;
+      opacity: 0.78 !important;
+      filter: saturate(1.18) contrast(1.06) !important;
       z-index: 0 !important;
     }
 
@@ -127,25 +136,53 @@
       inset: 0 !important;
       z-index: 1 !important;
       background:
-        linear-gradient(180deg, rgba(255, 45, 135, 0.24) 0%, rgba(10, 12, 20, 0.36) 44%, rgba(7, 8, 12, 0.96) 100%) !important;
+        linear-gradient(180deg, rgba(7, 8, 12, 0.14) 0%, rgba(7, 8, 12, 0.34) 48%, rgba(7, 8, 12, 0.97) 100%) !important;
     }
 
     .gta6-top-strip { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; }
-    .gta6-vi-tag { padding: 2px 6px; background: #07080c; border-left: 2px solid #00d4ff; color: #f5b800; font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 0.16em; }
-    .gta6-age-tag { padding: 2px 6px; background: rgba(255, 45, 135, 0.28); border: 1px solid rgba(255, 45, 135, 0.65); color: #ffd6e9; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .gta6-vi-tag {
+      padding: 2px 6px;
+      background: rgba(7, 8, 12, 0.88);
+      border: 1px solid rgba(0, 212, 255, 0.45);
+      color: #00d4ff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+    .gta6-age-tag {
+      padding: 2px 6px;
+      background: rgba(7, 8, 12, 0.85);
+      border: 1px solid rgba(255, 45, 135, 0.65);
+      color: #ffd6e9;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
 
     #rewardsGrid .gta6-claim-btn {
       width: 100% !important;
-      padding: 0.45rem 0.6rem !important;
+      padding: 0.48rem 0.6rem !important;
       background: linear-gradient(90deg, #ff2d87 0%, #f5b800 100%) !important;
       color: #07080c !important;
       font-family: 'Bebas Neue', sans-serif !important;
-      font-size: 16px !important;
-      letter-spacing: 0.1em !important;
+      font-size: 17px !important;
+      letter-spacing: 0.12em !important;
       text-transform: uppercase !important;
       clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%) !important;
+      cursor: pointer !important;
     }
-    #rewardsGrid .gta6-claim-btn.locked { background: rgba(255, 255, 255, 0.12) !important; color: #a1a1aa !important; }
+    #rewardsGrid .gta6-claim-btn.locked {
+      background: rgba(7, 8, 12, 0.84) !important;
+      color: #a1a1aa !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      font-family: 'Chakra Petch', sans-serif !important;
+      font-size: 10px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.06em !important;
+      clip-path: none !important;
+      border-radius: 4px !important;
+    }
 
     .poster-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.86; transition: transform 0.35s ease; }
     .poster-card:hover .poster-img { transform: scale(1.06); }
@@ -181,7 +218,7 @@
         <div id="headerBrandIcon" class="w-9 h-9 rounded-lg border border-gta-gold/60 overflow-hidden shrink-0 shadow-[0_0_14px_rgba(245,184,0,0.25)]"></div>
         <div class="min-w-0">
           <h1 class="font-gta text-2xl tracking-wider leading-none text-white">FAMILY<span class="text-gta-gold">POINTS</span></h1>
-          <p id="familyHeaderTitle" class="text-[9px] uppercase tracking-[0.22em] text-zinc-400 truncate">VICE FAMILY EDITION</p>
+          <p id="familyHeaderTitle" class="text-[9px] uppercase tracking-[0.22em] text-zinc-400 truncate">VICE VI</p>
         </div>
       </div>
 
@@ -191,8 +228,7 @@
         </button>
         <div class="flex items-center gap-1.5 bg-white/5 px-2 py-1 rounded border border-white/10">
           <div id="currentAvatar" class="w-7 h-7 rounded border border-gta-gold/50 bg-gta-gold/15 flex items-center justify-center overflow-hidden shrink-0"></div>
-          <span id="playerBadgeTag" class="px-1 py-0.5 rounded bg-gta-gold text-black font-gta text-xs leading-none tracking-wider">P1</span>
-          <select id="userSelect" onchange="if(window.handleUserSelectChange) handleUserSelectChange(this); syncUserAvatar(); syncHud(); syncArcadeBadges(); renderRewards();" class="bg-transparent text-xs font-bold uppercase outline-none cursor-pointer max-w-[82px] text-white">
+          <select id="userSelect" onchange="if(window.handleUserSelectChange) handleUserSelectChange(this); syncUserAvatar(); syncHud(); syncArcadeBadges(); renderRewards();" class="bg-transparent text-xs font-bold uppercase outline-none cursor-pointer max-w-[96px] text-white">
             <option value="papa">P1 · PAPÁ</option>
             <option value="mama">P2 · MAMÁ</option>
             <option value="joan">P3 · JOAN</option>
@@ -398,7 +434,7 @@
         <span id="userPointsRewardTab" class="relative z-10 font-gta text-2xl text-gta-gold text-shadow-gta">0 PTS</span>
       </div>
 
-      <div id="rewardsGrid" class="gta6-rewards-grid"></div>
+      <div id="rewardsGrid" class="gta6-rewards-grid gta-store-grid"></div>
     </section>
 
     <!-- 4. GESTOR -->
@@ -714,11 +750,12 @@
       const sel = document.getElementById('userSelect');
       const pKey = normalizePlayerKey(sel?.value || 'papa');
       const meta = PLAYERS_META[pKey];
-      const badge = document.getElementById('playerBadgeTag');
-      if (badge) { badge.textContent = meta.slot; badge.style.backgroundColor = meta.bg; badge.style.color = '#07080c'; }
       const map = loadUserAvatars();
       const box = document.getElementById('currentAvatar');
-      if (box) box.innerHTML = `<img src="${getPlayerAvatarSrc(pKey, map[pKey])}" alt="${meta.name}" onerror="this.src='${makePlayerPortraitSvg(pKey, pKey + '_gta')}'" class="w-full h-full object-cover">`;
+      if (box) {
+        box.style.borderColor = meta.bg;
+        box.innerHTML = `<img src="${getPlayerAvatarSrc(pKey, map[pKey])}" alt="${meta.name}" onerror="this.src='${makePlayerPortraitSvg(pKey, pKey + '_gta')}'" class="w-full h-full object-cover">`;
+      }
     }
 
     function renderAvatarManager() {
@@ -972,29 +1009,36 @@
         const rewards = loadRewards();
         const currentPts = getCurrentPts();
         const customBgMap = loadCustomRewardBgMap();
-        grid.className = 'gta6-rewards-grid';
-        grid.innerHTML = rewards.map(r => {
+        grid.className = 'gta6-rewards-grid gta-store-grid';
+        grid.innerHTML = rewards.map((r, idx) => {
           const cleanTitle = stripEmojis(r.title);
           const ageTag = stripEmojis(r.ageTag || 'Familia');
           const cost = Number(r.cost || 0);
-          const canAfford = currentPts >= cost;
+          const missing = Math.max(0, cost - currentPts);
+          const canAfford = missing === 0;
           const bgSrc = getRewardBgImage(r);
+          const pal = ART_PALETTES[r.art] || ART_PALETTES.vip;
+          const fileCode = `DROP ${String(idx + 1).padStart(2, '0')}`;
           return `
-            <article class="gta6-reward-card">
+            <article class="gta6-reward-card" style="--reward-accent:${pal.accent};">
+              <img src="${bgSrc}" alt="${cleanTitle}" onerror="this.src='${FALLBACK_BG}'" class="gta6-reward-bg">
+              <div class="gta6-reward-scrim"></div>
               <div class="gta6-reward-inner">
-                <img src="${bgSrc}" alt="${cleanTitle}" onerror="this.src='${FALLBACK_BG}'" class="gta6-reward-bg">
-                <div class="gta6-reward-scrim"></div>
                 <div class="gta6-top-strip">
-                  <span class="gta6-vi-tag">VICE VI</span>
+                  <span class="gta6-vi-tag">${fileCode}</span>
                   <span class="gta6-age-tag">${ageTag}</span>
                 </div>
                 <div class="relative z-10 space-y-2 pt-8">
                   <h3 class="font-gta text-[26px] text-white text-shadow-gta leading-[0.94] tracking-wide uppercase">${cleanTitle}</h3>
                   <div class="flex items-center justify-between text-xs font-bold">
-                    <span class="text-zinc-300 uppercase tracking-wider">Coste</span>
-                    <span class="font-gta text-xl text-gta-gold leading-none">$${cost.toLocaleString('es-ES')}</span>
+                    <span class="text-zinc-300 uppercase tracking-wider">${pal.tag}</span>
+                    <span class="font-gta text-xl text-gta-money leading-none">$${cost.toLocaleString('es-ES')}</span>
                   </div>
-                  <button onclick="redeemReward('${r.id}', ${cost}, '${cleanTitle.replace(/'/g, '')}')" class="gta6-claim-btn ${canAfford ? '' : 'locked'}">Canjear</button>
+                  <button
+                    ${canAfford ? '' : 'disabled'}
+                    onclick="redeemReward('${r.id}', ${cost}, '${cleanTitle.replace(/'/g, '')}')"
+                    class="gta6-claim-btn ${canAfford ? '' : 'locked'}"
+                  >${canAfford ? 'Canjear' : `Faltan $${missing.toLocaleString('es-ES')}`}</button>
                 </div>
               </div>
             </article>
