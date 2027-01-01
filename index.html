@@ -75,7 +75,7 @@
     .poster-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(7,8,12,0.20) 0%, rgba(7,8,12,0.62) 55%, rgba(7,8,12,0.95) 100%);
+      background: linear-gradient(180deg, rgba(7,8,12,0.18) 0%, rgba(7,8,12,0.58) 55%, rgba(7,8,12,0.95) 100%);
     }
 
     .hud-cut {
@@ -153,7 +153,7 @@
 
       <!-- HERO PÓSTER -->
       <div class="poster-card rounded-xl h-52 flex flex-col justify-end p-4" style="background: linear-gradient(135deg, #2a1040, #6d1f3a, #b85d19);">
-        <img src="img/hero.jpg" alt="" class="poster-img" onerror="this.style.display='none'">
+        <img id="posterHeroImg" alt="" class="poster-img">
         <div class="poster-overlay"></div>
         <div class="relative z-10 flex items-end justify-between gap-2">
           <div>
@@ -179,7 +179,7 @@
         <div id="posterMissionsGrid" class="grid grid-cols-1 gap-3">
           <!-- Póster 1 -->
           <div class="poster-card rounded-xl h-36 flex flex-col justify-end p-3.5" style="background: linear-gradient(135deg, #273c4f, #6e5a39);">
-            <img src="img/cama.jpg" alt="Hacer la cama" class="poster-img" onerror="this.style.display='none'">
+            <img id="posterBedImg" alt="Hacer la cama" class="poster-img">
             <div class="poster-overlay"></div>
             <div class="relative z-10 flex items-end justify-between gap-2">
               <div>
@@ -196,7 +196,7 @@
 
           <!-- Póster 2 -->
           <div class="poster-card rounded-xl h-36 flex flex-col justify-end p-3.5" style="background: linear-gradient(135deg, #3c2214, #875024);">
-            <img src="img/mesa.jpg" alt="Poner la mesa" class="poster-img" onerror="this.style.display='none'">
+            <img id="posterTableImg" alt="Poner la mesa" class="poster-img">
             <div class="poster-overlay"></div>
             <div class="relative z-10 flex items-end justify-between gap-2">
               <div>
@@ -213,7 +213,7 @@
 
           <!-- Póster 3 -->
           <div class="poster-card rounded-xl h-36 flex flex-col justify-end p-3.5" style="background: linear-gradient(135deg, #1b2238, #3d214e);">
-            <img src="img/hero.jpg" alt="Recoger habitación" class="poster-img" onerror="this.style.display='none'">
+            <img id="posterRoomImg" alt="Recoger habitación" class="poster-img">
             <div class="poster-overlay"></div>
             <div class="relative z-10 flex items-end justify-between gap-2">
               <div>
@@ -230,6 +230,7 @@
 
           <!-- Póster 4 -->
           <div class="poster-card rounded-xl h-32 flex flex-col justify-end p-3.5" style="background: linear-gradient(135deg, #102a2a, #1d5748);">
+            <img id="posterStudyImg" alt="Deberes completos" class="poster-img">
             <div class="poster-overlay"></div>
             <div class="relative z-10 flex items-end justify-between gap-2">
               <div>
@@ -245,7 +246,6 @@
           </div>
         </div>
 
-        <!-- Contenedor oculto/sincronizado para app.js -->
         <div id="tasksGrid" class="hidden grid grid-cols-2 gap-2.5 pt-2"></div>
       </div>
 
@@ -262,7 +262,7 @@
     <!-- 2. ARCADE: JUEGOS REALES EN CANVAS -->
     <section id="tab-arcade" class="space-y-4 hidden">
       <div class="poster-card rounded-xl h-40 flex flex-col justify-end p-4" style="background: linear-gradient(135deg, #2b1055, #751f6e);">
-        <img src="img/arcade.jpg" alt="Arcade" class="poster-img" onerror="this.style.display='none'">
+        <img id="posterArcadeImg" alt="Arcade" class="poster-img">
         <div class="poster-overlay"></div>
         <div class="relative z-10 flex items-end justify-between">
           <div>
@@ -457,6 +457,71 @@
   </nav>
 
   <script>
+    // ---------- PÓSTERES EMBEDIDOS (SIN CARPETA NI ARCHIVOS EXTERNOS) ----------
+    function makePosterSvgDataUri(c1, c2, accent, shape) {
+      let art = '';
+      if (shape === 'city') {
+        art = `
+          <circle cx="520" cy="110" r="56" fill="#f5b800" opacity="0.9"/>
+          <path d="M0 300 Q240 200 640 260 L640 360 L0 360 Z" fill="#0b0e17"/>
+          <polygon points="80,320 140,150 200,320" fill="#181e30" opacity="0.85"/>
+          <rect x="260" y="130" width="75" height="230" fill="#1d2438"/>
+          <rect x="370" y="175" width="95" height="185" fill="#141928"/>
+          <path d="M0 340 L640 295 L640 360 L0 360 Z" fill="${accent}" opacity="0.32"/>
+        `;
+      } else if (shape === 'bed') {
+        art = `
+          <rect x="90" y="175" width="460" height="125" rx="18" fill="#f4f4f5" opacity="0.18"/>
+          <rect x="125" y="138" width="160" height="58" rx="12" fill="${accent}" opacity="0.35"/>
+          <rect x="325" y="138" width="160" height="58" rx="12" fill="#ffffff" opacity="0.22"/>
+          <line x1="70" y1="305" x2="570" y2="305" stroke="${accent}" stroke-width="5" opacity="0.6"/>
+        `;
+      } else if (shape === 'table') {
+        art = `
+          <ellipse cx="320" cy="235" rx="220" ry="62" fill="#000000" opacity="0.35"/>
+          <circle cx="205" cy="228" r="34" fill="none" stroke="${accent}" stroke-width="4" opacity="0.7"/>
+          <circle cx="320" cy="228" r="34" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.55"/>
+          <circle cx="435" cy="228" r="34" fill="none" stroke="${accent}" stroke-width="4" opacity="0.7"/>
+        `;
+      } else if (shape === 'room') {
+        art = `
+          <polygon points="0,360 280,140 360,140 640,360" fill="${accent}" opacity="0.18"/>
+          <rect x="150" y="110" width="340" height="14" rx="4" fill="#f5b800" opacity="0.55"/>
+          <circle cx="470" cy="105" r="42" fill="#ff2d87" opacity="0.35"/>
+        `;
+      } else if (shape === 'study') {
+        art = `
+          <rect x="160" y="95" width="320" height="175" rx="10" fill="#ffffff" opacity="0.14"/>
+          <line x1="200" y1="145" x2="440" y2="145" stroke="#22c55e" stroke-width="6" opacity="0.6"/>
+          <line x1="200" y1="185" x2="390" y2="185" stroke="#f5b800" stroke-width="6" opacity="0.5"/>
+        `;
+      } else {
+        art = `
+          <rect x="110" y="80" width="110" height="195" rx="10" fill="none" stroke="#00d4ff" stroke-width="5" opacity="0.7"/>
+          <rect x="265" y="65" width="110" height="210" rx="10" fill="none" stroke="#ff2d87" stroke-width="5" opacity="0.75"/>
+          <rect x="420" y="85" width="110" height="190" rx="10" fill="none" stroke="#f5b800" stroke-width="5" opacity="0.7"/>
+        `;
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/>${art}</svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function applyEmbeddedPosters() {
+      const posters = {
+        posterHeroImg: makePosterSvgDataUri('#2a1040', '#b85d19', '#ff2d87', 'city'),
+        posterBedImg: makePosterSvgDataUri('#273c4f', '#6e5a39', '#f5b800', 'bed'),
+        posterTableImg: makePosterSvgDataUri('#3c2214', '#875024', '#00d4ff', 'table'),
+        posterRoomImg: makePosterSvgDataUri('#1b2238', '#3d214e', '#ff2d87', 'room'),
+        posterStudyImg: makePosterSvgDataUri('#102a2a', '#1d5748', '#22c55e', 'study'),
+        posterArcadeImg: makePosterSvgDataUri('#2b1055', '#751f6e', '#00d4ff', 'arcade')
+      };
+      Object.entries(posters).forEach(([id, src]) => {
+        const el = document.getElementById(id);
+        if (el) el.src = src;
+      });
+    }
+
     // ---------- AUDIO SFX ----------
     let sfxEnabled = true;
     function toggleSound() {
@@ -703,7 +768,6 @@
       modal.classList.remove('hidden');
       if (gameLoopId) cancelAnimationFrame(gameLoopId);
 
-      // 1) HIGHWAY RUN
       if (kind === 'highway') {
         title.textContent = 'Highway Run';
         let lane = 1, score = 0, speed = 4.2, alive = true;
@@ -732,7 +796,6 @@
             enemies.push({ lane: Math.floor(Math.random() * 3), y: -50 });
           }
 
-          // Coche jugador
           const px = laneX(lane);
           ctx.fillStyle = '#ff2d87';
           ctx.fillRect(px - 20, 285, 40, 56);
@@ -762,7 +825,6 @@
         loop();
       }
 
-      // 2) NEON BREAKER
       if (kind === 'breaker') {
         title.textContent = 'Neon Breaker';
         controls.innerHTML = `
@@ -804,7 +866,6 @@
         loop();
       }
 
-      // 3) SNIPER RANGE
       if (kind === 'sniper') {
         title.textContent = 'Sniper Range';
         controls.innerHTML = `<div class="col-span-2 text-center text-[11px] text-zinc-400">Toca las dianas antes de que se acabe el tiempo</div>`;
@@ -840,6 +901,7 @@
     }
 
     window.addEventListener('load', () => {
+      applyEmbeddedPosters();
       const k = localStorage.getItem('fp_gemini_key');
       if (k) document.getElementById('geminiKeyInput').value = k;
       syncHud();
